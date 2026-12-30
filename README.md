@@ -14,6 +14,7 @@ Biblioteca pública de investigación y descubrimiento de producto para Tracker.
 | [Un QR por proyecto](https://adriandgn.github.io/tracker-explore/exploraciones/qr-expediente/) | Flujo propuesto, necesidades de datos y dos expedientes de muestra comprobados con el perfil genérico de Minespider. | [Kit para el piloto](docs/exploraciones/qr-expediente/kit-piloto.zip) |
 | [Del taller a la tienda](https://adriandgn.github.io/tracker-explore/exploraciones/historias-del-taller/) | 10 historias y 30 viñetas. Las siete primeras representan el MVP y las tres últimas exploran ampliaciones. | [Guiones](docs/exploraciones/historias-del-taller/guiones.md) · [PDF](docs/exploraciones/historias-del-taller/storyboards.pdf) · [Láminas](docs/exploraciones/historias-del-taller/laminas) · [Ilustraciones](docs/exploraciones/historias-del-taller/imagenes) |
 | [Del taller al escaneo](https://adriandgn.github.io/tracker-explore/exploraciones/etiqueta-qr/) | Prototipo interactivo. Edita un proyecto, elige qué publicar, genera su etiqueta y escanea la historia. | [QR de los bolsos](docs/exploraciones/etiqueta-qr/bolsos-qr.png) · [Historia de ejemplo](https://adriandgn.github.io/tracker-explore/exploraciones/etiqueta-qr/#p1.WyJiIix7fV0) |
+| [Del prototipo a Tracker V2](https://adriandgn.github.io/tracker-explore/exploraciones/de-prototipo-a-mvp/) | Plan de implementación. Simula cinco estados del mismo QR y compara lo publicado con una copia ya descargada. | [10 tareas en CSV](docs/exploraciones/de-prototipo-a-mvp/plan-trabajo.csv) · [Decisión técnica propuesta](docs/exploraciones/de-prototipo-a-mvp/decision-qr.md) |
 
 Los personajes y los datos de las muestras son ficticios. El QR del kit de la propuesta inicial abre la metodología de Tracker. El QR del prototipo abre la historia de la pieza. Las ilustraciones representan hipótesis de uso y sus códigos son decorativos. El expediente es una propuesta de producto y la validación del paquete no acredita conformidad regulatoria.
 
@@ -27,6 +28,10 @@ Los personajes y los datos de las muestras son ficticios. El QR del kit de la pr
 Cada QR representa un proyecto entero. Los datos públicos se incluyen en el [fragmento de la URL](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment). Quien reciba el enlace puede copiar o modificar los datos. No hay cuentas ni registro central. Al cambiar una historia hay que imprimir el nuevo código. Las etiquetas anteriores conservan la versión que se compartió. Usa exclusivamente datos ficticios.
 
 El ZIP es una copia independiente para el taller. Incluye las cifras aunque se oculten en el QR. El tiempo de reparación nunca se incorpora al enlace. Para reproducir las comprobaciones y conocer las bibliotecas, consulta las [notas del prototipo](scripts/etiqueta/README.md).
+
+## Plan de implementación en Tracker V2
+
+[Consultar el plan](https://adriandgn.github.io/tracker-explore/exploraciones/de-prototipo-a-mvp/). La propuesta reserva una URL por proyecto y consulta la publicación vigente con cada escaneo. La vista de etiqueta respeta las preferencias del taller, mientras el ZIP conserva la captura entregada. El plan incluye un inventario del código, contratos, dependencias, estimaciones y criterios de aceptación. Las rutas propuestas aún no están implementadas en Tracker V2.
 
 ## Añadir una exploración
 
