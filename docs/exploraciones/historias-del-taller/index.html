@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracker V2 · Del taller a la tienda · Storyboards</title>
+<meta name="description" content="Diez guiones ilustrados para explorar la experiencia del QR y el expediente de proyecto en Tracker V2.">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<style>@font-face{font-family:Manrope;font-weight:300 700;src:url(../../assets/fonts/Manrope.ttf) format("truetype")}@font-face{font-family:SpaceGrotesk;font-weight:300 700;src:url(../../assets/fonts/SpaceGrotesk.ttf) format("truetype")}
+*{box-sizing:border-box}
+:root{--ink:#221e20;--muted:#665d5c;--berry:#a10e46;--berrybg:#fff0f3;--line:#e4dad6;--teal:#086050;--sage:#edf6f1;--title:SpaceGrotesk,Arial,sans-serif;--body:Manrope,Arial,sans-serif;scroll-padding-top:88px}
+body{margin:0;color:var(--ink);background:#fff;font:500 15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--berry);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #16629e;outline-offset:3px}
+::selection{background:#ffcadb;color:#290012}
+.skip:not(:focus){clip-path:inset(50%);white-space:nowrap;position:absolute;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:fixed;top:8px;left:8px;z-index:8;background:white;padding:10px}
+.wrap{width:min(94%,1510px);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar,.brand,.tools,.last,.folio,.over,.folioR,footer,.frame h3,nav a{display:flex;align-items:center}
+.bar{min-height:70px;gap:26px}
+.brand{font:700 17px/1 var(--title);color:var(--ink);letter-spacing:-.04em;text-decoration:none;gap:12px}
+.brand svg{width:93px}.brand b{padding:5px 0 5px 12px;border-left:1px solid #dbcfcb}
+.topname{font:500 16px/1.25 var(--title);color:var(--muted);letter-spacing:-.03em}.topname span{margin:0 6px;color:#b5948e}
+.tools{gap:20px;margin-left:auto}
+.tools a,.tools button,.save{font:700 14px/1.4 var(--body);text-decoration:none}
+button,select{cursor:pointer;background:white;font:inherit;color:var(--ink);border:1px solid #c0afa9;padding:10px 15px}
+.tools a:hover,.save:hover{text-decoration:underline}
+.tools button:hover{border-color:var(--berry);color:var(--berry)}
+.mobile,.printBrand,.printOnly,.detailPic{display:none}
+.layout{display:grid;grid-template-columns:clamp(216px,18.3vw,270px) minmax(0,1fr);gap:clamp(25px,3vw,58px);align-items:start}
+aside{position:sticky;top:70px;max-height:calc(100vh - 70px);overflow-y:auto;scrollbar-width:thin;padding:30px 19px 30px 0;border-right:1px solid var(--line)}
+h1,h2{font:700 1em/1.05 var(--title);letter-spacing:-.055em}
+h1{font-size:clamp(32px,2.4vw,40px)}
+aside>p{font-size:14px;color:var(--muted);margin:7px 0 28px}
+nav h2,.over,.shot,.turn strong,.observation h4,.sound-title,.mobile label{font:700 11px/1.4 var(--body);letter-spacing:.094em;text-transform:uppercase}
+nav h2{color:var(--berry);margin:23px 0 9px 10px}
+nav h2:nth-of-type(2){color:var(--teal)}
+nav a{color:var(--ink);text-decoration:none;gap:13px;font-size:14px;min-height:41px;padding:8px 9px;border-left:3px solid transparent}
+nav a span{font:500 14px/1 var(--title);color:#756d6a}
+nav a b{font-weight:600}
+nav a:hover{background:#faf6f4}
+nav a[aria-current]{background:var(--berrybg);color:var(--berry);border-color:var(--berry)}
+nav a[aria-current] span{color:inherit}
+nav h2:nth-of-type(2)~a[aria-current]{background:var(--sage);color:var(--teal);border-color:var(--teal)}
+.disclaimer{font-size:12px;color:var(--muted);margin:24px 4px 0 10px;line-height:1.55;border-top:1px solid var(--line);padding-top:15px}
+article{--accent:var(--berry);--tint:var(--berrybg);margin-block:30px 45px;padding-bottom:38px;border-bottom:1px solid #d5c6c1}
+article.later{--accent:var(--teal);--tint:var(--sage)}
+.folio,.frame h3,.last,footer{justify-content:space-between}
+.folio{gap:14px}
+.over{color:var(--accent);gap:10px;font-size:12px}
+.num{display:inline-grid;place-items:center;min-height:27px;min-width:36px;font:700 15px/1 var(--title);letter-spacing:-.01em;background:var(--accent);color:white}
+.over i{display:inline-block;width:19px;height:1px;background:var(--accent)}
+.folioR{color:var(--muted);font-size:13px;font-weight:600}
+article h2{font-size:clamp(35px,3vw,49px);margin:12px 0 8px;text-wrap:balance}
+.goal{color:#4b4546;font-size:16px;line-height:1.5}
+.goal b,.goal span{color:var(--ink);font-weight:700}
+.goal em{display:inline-block;height:.88em;width:1px;background:#a99390;vertical-align:-1px;margin:0 12px}
+.strip{width:100%;height:auto;display:block;margin:20px 0 0;background:#f9f2ee}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.frame{padding:18px 22px 18px 21px;border-left:1px solid var(--line)}
+.frame:first-child{padding-left:0;border-left:none}
+.frame:last-child{padding-right:0}
+.frame h3{gap:10px;font:700 24px/1.16 var(--title);letter-spacing:-.04em}
+.frame time{font:500 14px/1.1 var(--title);letter-spacing:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.frame.f1 h3 span{color:var(--accent)}
+.shot{font-size:11px;color:var(--muted);margin:8px 0 10px;letter-spacing:.05em}
+.action,.voice{font-size:15px;line-height:1.5}
+.voice{color:var(--accent);font-weight:700;margin-top:12px}
+.voice span{color:var(--ink);font-weight:700;margin-right:3px}
+.turn,.observation{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.turn{background:var(--tint);padding:17px 22px;border-left:4px solid var(--accent)}
+.turn strong{display:block;color:var(--accent);margin-bottom:5px}
+.turn p{font:600 17px/1.4 var(--title);letter-spacing:-.018em}
+.observation{padding:20px 0;font-size:14px;color:#4e4546}
+.observation h4{color:var(--ink);margin-bottom:5px}
+.last{border-top:1px solid var(--line);padding-top:13px;gap:14px;font-size:13px;color:var(--muted)}
+.sound-title{color:var(--ink);margin-right:5px}
+.save{flex:none;color:var(--accent)}
+footer{padding:0 0 30px;font-size:14px;color:var(--muted)}
+@media screen and (max-width:1180px){
+.layout{grid-template-columns:213px minmax(0,1fr);gap:23px}
+.folioR{font-size:12px}
+.over{font-size:11px}
+.goal{font-size:15px}
+.frame{padding:15px}
+.action,.voice{font-size:14px}
+nav a{gap:9px;font-size:13px}
+}
+@media screen and (max-width:960px){
+aside,.topname{display:none}
+.layout{display:block}
+.bar{flex-wrap:wrap;gap:8px 18px;padding:10px 0}
+.mobile{display:flex;align-items:center;gap:12px;width:100%;min-width:0}
+.mobile select{flex:auto;min-width:0;max-width:100%;padding:7px;font-size:15px;min-height:40px}
+:root{scroll-padding-top:126px}
+article{margin-top:22px}
+.folio{flex-wrap:wrap;gap:6px}
+.goal em{display:block;width:0;height:3px}
+}
+@media screen and (max-width:700px){
+.wrap{width:91%}
+.brand{font-size:15px;gap:8px}.brand svg{width:75px}.brand b{padding-left:8px}
+.tools{gap:6px}.tools button{padding:8px 10px;font-size:13px}
+.tools a,.tools button span{display:none}
+article{margin:22px 0 32px;padding-bottom:25px}
+.folioR{display:block;width:100%;font-size:13px}
+.over{gap:8px;font-size:10px}
+.strip{display:none}
+.three{display:block}
+.frame,.frame:first-child,.frame:last-child{border:0;padding:16px 0 10px}
+.frame h3{font-size:22px;margin-bottom:10px}
+.shot{margin:12px 0 6px}
+.action,.voice{font-size:15px}
+article h2{font-size:34px;margin-top:13px}
+.detailPic{display:block;position:relative;overflow:hidden;width:100%;max-width:400px;margin:auto}
+.detailPic img{display:block;width:300%;height:auto;max-width:none}
+.f1 .detailPic img{margin-left:-100%}
+.f2 .detailPic img{margin-left:-200%}
+.turn,.observation{grid-template-columns:1fr;gap:16px}
+.turn{padding:15px 16px;margin-top:15px}
+.last,footer{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@page{size:A3 landscape;margin:9mm 22mm}
+@media print{
+html,body{background:white;color:var(--ink);font-size:12pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header,aside,.save,footer,.screenPlace,.skip{display:none!important}
+.wrap,.layout,main{display:block;width:100%;max-width:none}
+article{margin:0;border:0;padding:0;break-after:page;break-inside:avoid}
+article:last-child{break-after:auto}
+.printOnly{display:inline}
+.folioR .screenPlace{display:inline!important;margin-left:4pt}.printBrand{display:inline-flex;align-items:center;gap:8pt}
+.printBrand svg{width:52pt;color:var(--ink)}
+.over,.folioR{font-size:10pt}.num{font-size:11pt;min-width:25pt;min-height:18pt}
+article h2{font-size:27pt;margin:6pt 0 4pt}
+.goal{font-size:12pt;line-height:1.3}
+.strip{margin:7pt 0 0}
+.frame{padding:7pt 12pt}
+.frame h3{font-size:16pt}.frame time{font-size:10pt}
+.shot,.observation h4,.turn strong,.sound-title{font-size:8.6pt;letter-spacing:.05em}
+.shot{margin:3pt 0 4pt}
+.action,.voice{font-size:11pt;line-height:1.34}
+.voice{margin-top:4pt}
+.turn,.observation{gap:20pt}
+.turn{padding:6pt 10pt}
+.turn p{font-size:11.5pt;line-height:1.27}
+.turn strong,.observation h4{margin-bottom:2pt}
+.observation{padding:6pt 0;font-size:10pt;line-height:1.32}
+.last{padding-top:4pt;font-size:9pt}
+.last .printOnly{flex:none}
+}
+
+.explore-nav{background:#242025;color:white;display:flex;align-items:center;justify-content:space-between;padding:11px 5%;font:600 13px/1.5 Manrope,Arial,sans-serif;gap:12px}
+.explore-nav div{display:flex;gap:18px;flex-wrap:wrap}
+.explore-nav a{color:white;text-decoration:none}
+.explore-nav a:hover,.explore-nav a:focus-visible{color:white;text-decoration:underline;outline-color:white}
+@media(max-width:680px){.explore-nav{font-size:12px;padding:10px 4%}.explore-nav div a:not(:last-child){display:none}}
+@media print{.explore-nav{display:none!important}}
+</style></head>
+<body id="portada"><a class="skip" href="#caso-01">Ir a la primera historia</a>
+<div class="explore-nav" role="navigation" aria-label="Exploraciones de producto"><a href="../../index.html">← Tracker Explore</a><div><a href="../pasaportes-digitales/index.html">Estudio</a><a href="../qr-expediente/index.html">Propuesta</a><a href="storyboards.pdf">Ver PDF ↗</a></div></div>
+<header><div class="wrap bar">
+<a class="brand" href="#portada" aria-label="RIVED Tracker V2 · Inicio"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg><b>Tracker V2</b></a>
+<p class="topname">Del taller a la tienda <span> / </span> Guiones ilustrados</p>
+<div class="tools"><a target="_blank" rel="noopener" href="guiones.md">Guion editable ↗</a><button type="button" id="print" aria-label="Imprimir todas las historias">Imprimir<span> historias</span></button></div>
+<div class="mobile"><label for="picker">Historia</label><select id="picker"><option value="caso-01">01 &nbsp; Etiquetar tres bolsos</option>
+<option value="caso-02">02 &nbsp; Escanear en la feria</option>
+<option value="caso-03">03 &nbsp; Mostrar el arreglo</option>
+<option value="caso-04">04 &nbsp; Abrir el expediente</option>
+<option value="caso-05">05 &nbsp; Explicar dos pesos</option>
+<option value="caso-06">06 &nbsp; Corregir la portada</option>
+<option value="caso-07">07 &nbsp; Retirar una foto</option>
+<option value="caso-08">08 &nbsp; Distinguir las fibras</option>
+<option value="caso-09">09 &nbsp; Aportar evidencia</option>
+<option value="caso-10">10 &nbsp; Reconocer una pieza</option></select></div>
+</div></header>
+<div class="wrap layout">
+<aside>
+<h1>Del taller<br> a la tienda</h1>
+<p>10 historias · 30 escenas</p>
+<nav aria-label="Índice de guiones"><h2>MVP propuesto</h2><a href="#caso-01"><span>01</span><b>Etiquetar tres bolsos</b></a>
+<a href="#caso-02"><span>02</span><b>Escanear en la feria</b></a>
+<a href="#caso-03"><span>03</span><b>Mostrar el arreglo</b></a>
+<a href="#caso-04"><span>04</span><b>Abrir el expediente</b></a>
+<a href="#caso-05"><span>05</span><b>Explicar dos pesos</b></a>
+<a href="#caso-06"><span>06</span><b>Corregir la portada</b></a>
+<a href="#caso-07"><span>07</span><b>Retirar una foto</b></a>
+<h2>Exploraciones futuras</h2><a href="#caso-08"><span>08</span><b>Distinguir las fibras</b></a>
+<a href="#caso-09"><span>09</span><b>Aportar evidencia</b></a>
+<a href="#caso-10"><span>10</span><b>Reconocer una pieza</b></a></nav>
+<div class="disclaimer">Personajes y diálogos ficticios. Las emociones son hipótesis para validar. Los QR dibujados son ilustrativos.</div>
+</aside>
+<main><article class="pilot" id="caso-01" aria-labelledby="tit01">
+ <div class="folio"><span class="over"><span class="num">01</span>MVP propuesto <i></i> TracePass</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Taller · La víspera de la feria</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit01">Tres bolsos, una sola historia</h2>
+ <p class="goal"><b>Mara</b> <span>· Creadora de accesorios</span> <em></em>Imprimir etiquetas para tres bolsos iguales a partir del proyecto que ya publicó en Tracker.</p>
+ <img fetchpriority="high" class="strip" alt="Mara pasa de agobio a orgullo. La vista previa confirma que el mismo QR cubre las tres piezas." width="1942" height="809" src="imagenes/01-taller.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/01-taller.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano medio &nbsp; · &nbsp; Agobio</p>
+  <p class="action">Mara intenta resumir a mano la historia de tres bolsos hechos con vaqueros. Ya contó esa historia en Tracker.</p><p class="voice"><span>Mara</span> «¿Otra vez lo mismo, en cada tarjeta?»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/01-taller.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano detalle &nbsp; · &nbsp; Sorpresa</p>
+  <p class="action">En la publicación elige «Etiqueta y expediente». Revisa «3 piezas · 1 proyecto» y manda tres copias a la impresora.</p><p class="voice"><span>Mara</span> «Una para cada bolso. El mismo proyecto.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/01-taller.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano abierto &nbsp; · &nbsp; Orgullo</p>
+  <p class="action">Ata la última tarjeta. Levanta el bolso para ver cómo queda y sonríe. En la mesa quedan los otros dos.</p><p class="voice"><span>Mara</span> «Listo. Mañana puedo dedicarme a la gente.»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>La vista previa confirma que el mismo QR cubre las tres piezas.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 12</strong><p>Mara sonríe al colgar la tercera etiqueta. Solo ha escrito la historia una vez.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>Imprime tres copias por su cuenta y explica que las tres abren el mismo proyecto.</p></div><div><h4>Límite del producto</h4><p>Si el proyecto sigue en borrador, primero debe publicarlo. Las etiquetas comparten historia y cifras de conjunto.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Roce de tela, rodillo de la impresora, nudo de hilo.</div><span class="save"><a href="laminas/01-taller.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/01-taller.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 01 de 10</span></div>
+ </article>
+<article class="pilot" id="caso-02" aria-labelledby="tit02">
+ <div class="folio"><span class="over"><span class="num">02</span>MVP propuesto <i></i> Transpareo Time Machine</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Puesto de diseño circular · Sábado</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit02">El bolsillo que lo explica todo</h2>
+ <p class="goal"><b>Inés</b> <span>· Visitante de la feria</span> <em></em>Entender de dónde salió el bolso mientras la creadora atiende a otra persona.</p>
+ <img loading="lazy" class="strip" alt="Inés pasa de curiosidad a alegría. La costura del bolsillo coincide con la que aparece en el móvil." width="1942" height="809" src="imagenes/02-feria.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/02-feria.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano medio &nbsp; · &nbsp; Curiosidad</p>
+  <p class="action">Inés acaricia el bolsillo de un bolso. Mira hacia el puesto, ocupado, y vuelve a mirar la etiqueta.</p><p class="voice"><span>Inés</span> «¿Qué parte de esto era un pantalón?»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/02-feria.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano sobre el hombro &nbsp; · &nbsp; Descubrimiento</p>
+  <p class="action">Escanea el QR sin registrarse. En la pantalla ve los vaqueros originales y el bolso terminado. Acerca la foto del bolsillo.</p><p class="voice"><span>Inés</span> «Un momento… conozco esa costura.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/02-feria.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Primer plano &nbsp; · &nbsp; Alegría</p>
+  <p class="action">Alterna la vista entre el teléfono y la tela. Recorre con el índice la V de hilo ocre y se ríe.</p><p class="voice"><span>Inés</span> «¡Es el mismo bolsillo!»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>La costura del bolsillo coincide con la que aparece en el móvil.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 11</strong><p>Reconoce la misma costura en V en la foto y bajo sus dedos. Su curiosidad se convierte en entusiasmo.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>Señala un detalle que se conservó y distingue los 300 g por bolso de los 900 g del conjunto.</p></div><div><h4>Límite del producto</h4><p>La ficha usa las imágenes públicas disponibles. Si falta la imagen del material original, se omite esa comparación.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Murmullo de feria. La voz de Inés tapa el bullicio al final.</div><span class="save"><a href="laminas/02-feria.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/02-feria.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 02 de 10</span></div>
+ </article>
+<article class="pilot" id="caso-03" aria-labelledby="tit03">
+ <div class="folio"><span class="over"><span class="num">03</span>MVP propuesto <i></i> Transpareo · DPP-core</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Mostrador de arreglos · Entrega</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit03">Una reparación que se puede ver</h2>
+ <p class="goal"><b>Julián</b> <span>· Sastre de barrio</span> <em></em>Mostrar qué cambió en dos camisetas y cuánto tiempo dedicó al encargo completo.</p>
+ <img loading="lazy" class="strip" alt="Julián pasa de inquietud a reconocimiento. La clienta reconoce el arreglo al comparar el antes con el después." width="1942" height="809" src="imagenes/03-reparacion.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/03-reparacion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano medio &nbsp; · &nbsp; Inquietud</p>
+  <p class="action">Julián levanta el bajo deshilachado de una camiseta. Una vez arreglado apenas se distinguirá el trabajo.</p><p class="voice"><span>Julián</span> «Cuando queda bien, cuesta ver lo que hice.»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/03-reparacion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano detalle &nbsp; · &nbsp; Claridad</p>
+  <p class="action">Al entregar las prendas abre la ficha de reparación. En el móvil aparecen el hilo suelto y la nueva costura. Señala el tiempo total.</p><p class="voice"><span>Julián</span> «Estas dos me llevaron 45 minutos.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/03-reparacion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano de los dos &nbsp; · &nbsp; Reconocimiento</p>
+  <p class="action">La clienta compara las imágenes con el borde de las dos camisetas dobladas. Pasa el pulgar por el remate. Julián sonríe.</p><p class="voice"><span>Clienta</span> «¡Ahora veo cómo quedó el bajo!»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>La clienta reconoce el arreglo al comparar el antes con el después.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 13</strong><p>La clienta reconoce el arreglo sin que Julián tenga que explicarlo. Él se endereza y sonríe.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>La clienta identifica el bajo reparado y entiende que 45 minutos cubren las dos camisetas.</p></div><div><h4>Límite del producto</h4><p>Se muestran solo fotos existentes. Si falta el cálculo, el taller aún puede enseñar el trabajo y la ficha indica que no hay estimación.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Máquina de coser, pausa y roce del algodón.</div><span class="save"><a href="laminas/03-reparacion.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/03-reparacion.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 03 de 10</span></div>
+ </article>
+<article class="pilot" id="caso-04" aria-labelledby="tit04">
+ <div class="folio"><span class="over"><span class="num">04</span>MVP propuesto <i></i> Open DPP Packager · Minespider</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Trastienda · Recepción de la colección</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit04">La ficha abre sin conexión</h2>
+ <p class="goal"><b>Vera</b> <span>· Responsable de una tienda</span> <em></em>Conservar la información recibida del taller y encontrarla cuando la necesite.</p>
+ <img loading="lazy" class="strip" alt="Vera pasa de frustración a tranquilidad. El archivo se abre en el portátil incluso sin conexión." width="1942" height="809" src="imagenes/04-tienda.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/04-tienda.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano general &nbsp; · &nbsp; Frustración</p>
+  <p class="action">Vera alterna entre fotos del pedido, conversaciones y una carpeta de papeles. El taller ya le pasó los datos.</p><p class="voice"><span>Vera</span> «¿Dónde estaba la versión que me mandó Mara?»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/04-tienda.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano sobre el hombro &nbsp; · &nbsp; Alivio</p>
+  <p class="action">Con el ZIP que le envió Mara ya descargado, Vera lo descomprime y abre «ficha.html». El navegador muestra la copia aunque se haya caído la red.</p><p class="voice"><span>Vera</span> «Aquí están las tres piezas y su fecha.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/04-tienda.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano medio &nbsp; · &nbsp; Tranquilidad</p>
+  <p class="action">Vera cierra el portátil y archiva una impresión junto al pedido. Deja el móvil boca abajo y vuelve al mostrador.</p><p class="voice"><span>Vera</span> «La próxima vez abro la carpeta y listo.»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>El archivo se abre en el portátil incluso sin conexión.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 12</strong><p>El resumen se abre con la red caída. Vera ve juntos la fecha, los materiales y el método y deja de buscar mensajes.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>Con la conexión apagada localiza el proyecto y la fecha en menos de un minuto. Observar si prefiere la ficha suelta o el ZIP.</p></div><div><h4>Límite del producto</h4><p>Solo la titular genera el expediente y decide enviarlo. Si falla la preparación, se ofrece reintentar sin entregar una copia incompleta.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Avisos del móvil, silencio y cierre de las anillas.</div><span class="save"><a href="laminas/04-tienda.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/04-tienda.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 04 de 10</span></div>
+ </article>
+<article class="pilot" id="caso-05" aria-labelledby="tit05">
+ <div class="folio"><span class="over"><span class="num">05</span>MVP propuesto <i></i> DPP-core · Odal Node</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Cooperativa · Cierre del informe</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit05">Por qué hay dos pesos</h2>
+ <p class="goal"><b>Nadia</b> <span>· Coordinadora de impacto</span> <em></em>Explicar las cifras de los tres bolsos sin mezclar textil recuperado y peso final.</p>
+ <img loading="lazy" class="strip" alt="Nadia pasa de duda a confianza. Las dos cifras aparecen junto al concepto que mide cada una." width="1942" height="809" src="imagenes/05-impacto.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/05-impacto.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano medio &nbsp; · &nbsp; Duda</p>
+  <p class="action">Nadia mira el tejido de entrada y el bolso terminado. En su borrador aparecen dos cifras que parecían hablar de lo mismo.</p><p class="voice"><span>Nadia</span> «¿Anoto 900 gramos o 1 020?»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/05-impacto.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Detalle de la ficha &nbsp; · &nbsp; Comprensión</p>
+  <p class="action">La ficha separa los 300 g recuperados por bolso de los 340 g que pesa terminado. Nadia multiplica cada valor por tres.</p><p class="voice"><span>Nadia</span> «Ah, uno es lo recuperado y otro lo que pesa el bolso.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/05-impacto.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano compartido &nbsp; · &nbsp; Confianza</p>
+  <p class="action">Levanta el retal y el bolso para explicárselo a su compañera. Recupera la sonrisa y señala la línea del informe que quiere completar.</p><p class="voice"><span>Nadia</span> «Textil reutilizado, 900 gramos. Ya puedo explicarlo.»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>Las dos cifras aparecen junto al concepto que mide cada una.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 12</strong><p>Nadia reconoce qué mide cada cifra. Deja de borrar el informe y puede explicarlo con sus propias palabras.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>Usa 0,90 kg como textil reutilizado y 1,02 kg como base de las estimaciones. No suma ambos pesos ni atribuye al taller un ahorro medido.</p></div><div><h4>Límite del producto</h4><p>Las cifras son ilustrativas. Si no puede reconstruirse la base de un cálculo antiguo, se indica la carencia y se evita inferirla.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Lápiz sobre papel. Un golpe suave al apoyar la báscula.</div><span class="save"><a href="laminas/05-impacto.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/05-impacto.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 05 de 10</span></div>
+ </article>
+<article class="pilot" id="caso-06" aria-labelledby="tit06">
+ <div class="folio"><span class="over"><span class="num">06</span>MVP propuesto <i></i> QR estable · Transpareo</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Taller · Con las etiquetas ya impresas</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit06">Corregir sin volver a imprimir</h2>
+ <p class="goal"><b>Mara</b> <span>· Titular del proyecto</span> <em></em>Corregir la portada publicada sin desperdiciar una tirada de etiquetas ni alterar las copias enviadas.</p>
+ <img loading="lazy" class="strip" alt="Mara pasa de alarma a alivio. La etiqueta de ayer ya muestra la portada nueva." width="1942" height="809" src="imagenes/06-correccion.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/06-correccion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano medio &nbsp; · &nbsp; Alarma</p>
+  <p class="action">Mara ve un bolso rojo en la portada del proyecto azul. A su lado están todas las tarjetas que imprimió ayer.</p><p class="voice"><span>Mara</span> «¿Y ahora qué hago con toda esta tirada?»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/06-correccion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano detalle &nbsp; · &nbsp; Expectativa</p>
+  <p class="action">Desde «Mis proyectos» revisa la edición, sustituye la imagen por la del bolso azul y confirma la publicación. La dirección del QR se conserva.</p><p class="voice"><span>Mara</span> «Voy a probar con una de ayer.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/06-correccion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Primer plano &nbsp; · &nbsp; Alivio</p>
+  <p class="action">Escanea la misma tarjeta que ya cuelga del bolso. En el móvil aparece la foto correcta. Guarda el resto de las etiquetas para usarlas.</p><p class="voice"><span>Mara</span> «¡La de ayer sigue sirviendo!»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>La etiqueta de ayer ya muestra la portada nueva.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 13</strong><p>En la pantalla aparece el bolso azul. Mara comprueba que puede aprovechar la tirada entera y suelta el aire.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>Prueba la etiqueta anterior sin pedir otra y sabe que debe enviar un expediente nuevo si la copia anterior necesita una corrección.</p></div><div><h4>Límite del producto</h4><p>Si otra pestaña cambió el proyecto, Tracker debe pedir revisar la versión vigente antes de descargar. Una copia entregada conserva los datos de su fecha.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Papel que cruje y una exhalación de alivio.</div><span class="save"><a href="laminas/06-correccion.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/06-correccion.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 06 de 10</span></div>
+ </article>
+<article class="pilot" id="caso-07" aria-labelledby="tit07">
+ <div class="folio"><span class="over"><span class="num">07</span>MVP propuesto <i></i> Permisos y publicación de Tracker</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Taller compartido · Revisión de privacidad</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit07">Parar la publicación a tiempo</h2>
+ <p class="goal"><b>Lidia</b> <span>· Creadora de un colectivo</span> <em></em>Retirar una foto accidentalmente publicada y decidir cuándo vuelve a estar visible el proyecto.</p>
+ <img loading="lazy" class="strip" alt="Lidia pasa de preocupación a tranquilidad. El enlace vuelve a mostrar el estuche después de revisar y publicar." width="1942" height="809" src="imagenes/07-privacidad.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/07-privacidad.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Primer plano &nbsp; · &nbsp; Preocupación</p>
+  <p class="action">Al abrir el proyecto público, Lidia descubre en la foto del estuche un sobre con datos de envío al fondo.</p><p class="voice"><span>Lidia</span> «¡Ese sobre no debería estar ahí!»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/07-privacidad.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano sobre el hombro &nbsp; · &nbsp; Control</p>
+  <p class="action">Archiva el proyecto y comprueba que el QR ya no abre la ficha. Restaura el borrador y cambia la foto antes de volver a publicar.</p><p class="voice"><span>Lidia</span> «Puedo arreglarlo antes de volver a publicar.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/07-privacidad.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano medio &nbsp; · &nbsp; Tranquilidad</p>
+  <p class="action">Acepta reactivar la etiqueta y vuelve a publicar. Escanea sin sesión. Solo ve el estuche, en una mesa despejada. Sonríe.</p><p class="voice"><span>Lidia</span> «Ahora sí. Esto es lo que quiero enseñar.»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>El enlace vuelve a mostrar el estuche después de revisar y publicar.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 14</strong><p>Lidia comprueba, desde fuera de su cuenta, que solo aparece el estuche. Vuelve a respirar tranquila.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>Verifica el estado archivado sin sesión, distingue restaurar de publicar y confirma qué vuelve a mostrar un QR antiguo.</p></div><div><h4>Límite del producto</h4><p>Archivar detiene el acceso a la página desde Tracker. Las capturas, descargas y otras copias de la imagen pueden seguir existiendo.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Ruido ambiente que se apaga al archivar y vuelve al terminar.</div><span class="save"><a href="laminas/07-privacidad.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/07-privacidad.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 07 de 10</span></div>
+ </article>
+<article class="later" id="caso-08" aria-labelledby="tit08">
+ <div class="folio"><span class="over"><span class="num">08</span>Exploración futura <i></i> TracePath · TracePass</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Estudio · Solicitud de una marca</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit08">Lo que sabemos del tejido</h2>
+ <p class="goal"><b>Aina</b> <span>· Diseñadora que trabaja con descartes</span> <em></em>Distinguir el aprovechamiento de la prenda de su composición al preparar una entrega comercial.</p>
+ <img loading="lazy" class="strip" alt="Aina pasa de inseguridad a seguridad. La ficha de intervención se puede compartir con la composición pendiente." width="1942" height="809" src="imagenes/08-composicion.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/08-composicion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano detalle &nbsp; · &nbsp; Inseguridad</p>
+  <p class="action">Aina sostiene medio pantalón y lee una etiqueta desgastada. La marca le pide el porcentaje de algodón.</p><p class="voice"><span>Aina</span> «Usé la mitad. ¿Qué puedo decir sobre la fibra?»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/08-composicion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Detalle de pantalla &nbsp; · &nbsp; Claridad</p>
+  <p class="action">La revisión de datos separa «Aprovechamiento · 50 %» y «Composición · Sin evidencia». El expediente de la intervención queda disponible.</p><p class="voice"><span>Aina</span> «Sé cuánto aproveché. Me falta la composición.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/08-composicion.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano compartido &nbsp; · &nbsp; Seguridad</p>
+  <p class="action">Muestra el corte de la tela a la compradora y le entrega la ficha del trabajo. Acuerdan consultar la etiqueta original al proveedor.</p><p class="voice"><span>Aina</span> «Esto sí te lo puedo documentar.»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>La ficha de intervención se puede compartir con la composición pendiente.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 12</strong><p>Descubre que puede compartir el trabajo documentado y pedir por separado la evidencia que falta. Su gesto se relaja.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>Deja composición como desconocida, conserva el expediente básico y solicita a la marca una fuente válida antes del envío especializado.</p></div><div><h4>Límite del producto</h4><p>El MVP conserva la ficha básica. Una futura entrega comercial debería exigir evidencia y comprobar que la suma de fibras sea el 100 %.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Tijeras, tacto del tejido y conversación en voz baja.</div><span class="save"><a href="laminas/08-composicion.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/08-composicion.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 08 de 10</span></div>
+ </article>
+<article class="later" id="caso-09" aria-labelledby="tit09">
+ <div class="folio"><span class="over"><span class="num">09</span>Exploración futura <i></i> THREAD</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Cooperativa · Preparación de una colección</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit09">Dos talleres, una respuesta concreta</h2>
+ <p class="goal"><b>Nuria</b> <span>· Coordinadora de una red de talleres</span> <em></em>Saber qué taller confirmó la procedencia de un tejido y con qué evidencia.</p>
+ <img loading="lazy" class="strip" alt="Nuria pasa de saturación a confianza compartida. La evidencia llega vinculada a la muestra correcta y a quien la aportó." width="1942" height="809" src="imagenes/09-talleres.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/09-talleres.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano general &nbsp; · &nbsp; Saturación</p>
+  <p class="action">Nuria ordena mensajes, dos carpetas y muestras parecidas de denim. Los dos talleres participaron en la misma colección.</p><p class="voice"><span>Nuria</span> «¿Quién confirmó de dónde salió esta tela?»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/09-talleres.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano sobre el hombro &nbsp; · &nbsp; Reconocimiento</p>
+  <p class="action">Pide al segundo taller evidencia para esa muestra. Su compañera entrega la referencia y el documento. Nuria coteja el tejido con el registro.</p><p class="voice"><span>Nuria</span> «Esta referencia coincide con la muestra.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/09-talleres.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano de las dos &nbsp; · &nbsp; Confianza compartida</p>
+  <p class="action">Revisan juntas el aporte. Nuria encuentra el documento, la fecha y el taller responsable en el mismo sitio. Se miran y sonríen.</p><p class="voice"><span>Nuria</span> «Ya sé a quién preguntar si cambia el dato.»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>La evidencia llega vinculada a la muestra correcta y a quien la aportó.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 13</strong><p>Nuria encuentra el aporte junto a la muestra correcta. Ambas responsables pueden explicarlo y dejan de reenviarse archivos.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>Una tercera persona localiza el dato, quién lo aportó, la fecha y la evidencia. La invitación permite editar únicamente la aportación solicitada.</p></div><div><h4>Límite del producto</h4><p>Participar en un grupo no acredita el origen del material ni da permiso para exportar proyectos ajenos. El aporte requiere revisión.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Avisos superpuestos que cesan con el intercambio de las muestras.</div><span class="save"><a href="laminas/09-talleres.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/09-talleres.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 09 de 10</span></div>
+ </article>
+<article class="later" id="caso-10" aria-labelledby="tit10">
+ <div class="folio"><span class="over"><span class="num">10</span>Exploración futura <i></i> Identidad por pieza · Transpareo</span><span class="folioR"><span class="printBrand"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg> Tracker V2 &nbsp; / &nbsp; Guiones &nbsp; / &nbsp;</span><span class="screenPlace">Taller · Meses después de la feria</span> &nbsp;·&nbsp; 18 s</span></div>
+ <h2 id="tit10">El bolso que volvió</h2>
+ <p class="goal"><b>Bruno</b> <span>· Responsable de posventa y arreglos</span> <em></em>Asociar un arreglo a una sola unidad de una serie de tres bolsos del mismo modelo.</p>
+ <img loading="lazy" class="strip" alt="Bruno pasa de desconcierto a satisfacción. La ficha individual muestra la misma presilla roja que tiene delante." width="1942" height="809" src="imagenes/10-pieza.png" decoding="async">
+ <div class="three"><section class="frame f0"><h3><span>Antes</span><time>0–5 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/10-pieza.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano general &nbsp; · &nbsp; Desconcierto</p>
+  <p class="action">Bruno tiene frente a él tres bolsos de la misma serie. Una clienta trae uno con el asa deshilachada. El QR de proyecto solo le muestra el conjunto.</p><p class="voice"><span>Bruno</span> «¿Cuál de los tres ha vuelto al taller?»</p></section><section class="frame f1"><h3><span>El cambio</span><time>5–11 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/10-pieza.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano detalle &nbsp; · &nbsp; Certeza</p>
+  <p class="action">En este escenario cada bolso recibió además un código propio al crearse. Bruno escanea el del asa, coteja la foto y registra el arreglo.</p><p class="voice"><span>Bruno</span> «Aquí está. Este es el de la presilla roja.»</p></section><section class="frame f2"><h3><span>Después</span><time>11–18 s</time></h3>
+  <div class="detailPic" aria-hidden="true"><img src="imagenes/10-pieza.png" alt="" loading="lazy" width="1942" height="809"></div>
+  <p class="shot">Plano de entrega &nbsp; · &nbsp; Satisfacción</p>
+  <p class="action">Bruno comprueba que el arreglo figura solo en la ficha individual. La clienta recibe el bolso y prueba el asa reforzada.</p><p class="voice"><span>Bruno</span> «Tu bolso ya tiene su propio historial.»</p></section></div>
+ <div class="turn"><div><strong>El giro</strong><p>La ficha individual muestra la misma presilla roja que tiene delante.</p></div><div><strong>La sonrisa &nbsp; · &nbsp; Segundo 12</strong><p>Bruno reconoce el bolso correcto y confirma que los otros dos historiales quedan intactos. Devuelve la pieza reparada con una sonrisa.</p></div></div>
+ <div class="observation"><div><h4>Qué observar en la prueba</h4><p>El taller identifica una única unidad, registra el cambio de asa y verifica que las otras dos no muestran esa intervención.</p></div><div><h4>Límite del producto</h4><p>Escenario futuro. Requiere identificar cada unidad desde el inicio. Un QR de proyecto anterior no permite averiguar por sí solo cuál de los tres bolsos regresó.</p></div></div>
+ <div class="last"><div><span class="sound-title">Sonido</span> Crujido del asa, máquina de coser y un tirón final.</div><span class="save"><a href="laminas/10-pieza.jpg" target="_blank" rel="noopener">Lámina con guion ↗</a> · <a href="imagenes/10-pieza.png" target="_blank" rel="noopener">Ilustración ↗</a></span><span class="printOnly">Historia ficticia · QR ilustrativo &nbsp; / &nbsp; 10 de 10</span></div>
+ </article></main></div>
+<footer class="wrap"><span>RIVED Tracker V2 · QR y expediente digital</span><a href="guiones.md">Guion editable</a><a href="#portada">Volver al inicio ↑</a></footer>
+<script>
+const chapters=Array.from(document.querySelectorAll('article'));
+const links=Array.from(document.querySelectorAll('nav a'));
+const picker=document.querySelector('#picker');
+let last=-1;
+function mark() {
+  const index=chapters.reduce((n,el,i)=>el.getBoundingClientRect().top<Math.min(265,window.innerHeight*0.35)?i:n,0);
+  if(last===index)return;
+  last=index;
+  picker.value=chapters[index].id;
+  links.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+}
+picker.addEventListener('change',()=>{location.hash=picker.value});
+document.querySelector('#print').onclick=()=>window.print();
+window.addEventListener('scroll',mark,{passive:true});
+window.addEventListener('resize',mark);
+mark();
+window.addEventListener('beforeprint',()=>document.querySelectorAll('img.strip').forEach(image=>image.loading='eager'));
+</script><!--
+Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+--></body></html>

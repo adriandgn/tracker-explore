@@ -1,0 +1,3577 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaportes digitales de producto · Tracker V2 y CIRPASS-2</title>
+<meta name="description" content="Estudio de viabilidad. Explora los proyectos OpenDPP de CIRPASS-2, su uso en Tracker V2, sus costes técnicos y las oportunidades para talleres y organizaciones textiles.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#221e20;--muted:#645d5e;--line:#ded9d8;--soft:#f8f6f5;--pink:#ae104d;--deep:#88073c;--blush:#fff3f5;--green:#006647;--display:SpaceGrotesk,Arial,sans-serif;--body:Manrope,Arial,sans-serif;--paper:#fff;--warm:#fef8f6}
+body{margin:0;color:var(--ink);background:var(--paper);font:500 15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+#content:focus,#ejemplo:focus{outline:none}
+::selection{background:#ffdae7;color:#250510}
+.sr,.skip:not(:focus){position:absolute;white-space:nowrap;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip:focus{position:fixed;top:8px;left:8px;background:#fff;z-index:10;padding:10px}
+a{color:var(--deep);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit;border:1px solid #cfc8c8;background:white;border-radius:0}
+button,select{cursor:pointer}
+button{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;font-weight:700;font-size:14px;line-height:1.35}
+button:hover:not(:disabled),select:hover{border-color:var(--ink);background-color:var(--soft)}
+button:disabled{color:#736d6e;background:#faf9f9;border-color:var(--line);cursor:default}
+.primary{color:white;background:var(--pink);border-color:var(--pink)}
+.primary:hover:not(:disabled){background:var(--deep);border-color:var(--deep)}
+.bare,.ref,.rowTitle,.textbtn{min-height:0;border:0;text-align:left;background:none;padding:0}
+.bare{height:40px;width:40px;flex-shrink:0}
+.bare svg{height:21px;width:21px}
+.textbtn,.link,.ref{color:var(--pink);font-weight:700}
+.link,.links a,.ref{display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+.link svg,.ref svg,.links a svg{width:16px;height:16px;flex:none}
+[data-icon]{display:inline-flex}
+.textbtn:hover:not(:disabled),a:hover,.ref:hover:not(:disabled),.rowTitle:hover:not(:disabled){text-decoration:underline;text-underline-offset:3px;background:none;color:var(--deep)}
+.wrap{width:min(90%,1376px);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.head,.foot,nav,.logo,.buttons,.selection,.summary,.heading,.kicker,.tags,.sorting{display:flex;align-items:center}
+.head{gap:clamp(20px,4vw,80px);height:74px;justify-content:space-between}
+.logo{gap:13px;font:700 17px/1 var(--display);letter-spacing:-.6px;color:var(--ink);white-space:nowrap}
+.logo svg{width:83px}
+.logo span{color:var(--pink);border-left:1px solid var(--line);padding-left:12px}
+.logo,.logo:hover,nav a,nav a:hover{text-decoration:none}
+nav{height:100%;gap:clamp(16px,2.1vw,36px);white-space:nowrap}
+nav a{border-bottom:3px solid transparent;padding-top:3px;display:flex;align-items:center;height:100%;font-size:14px;letter-spacing:-.15px;font-weight:700;color:var(--muted)}
+nav a[aria-current]{color:var(--pink);border-color:var(--pink)}
+.hero{background:var(--warm);border-bottom:1px solid #ebdfdb}
+.heroInner{display:grid;grid-template-columns:1fr minmax(255px,29%);gap:24px;align-items:center;padding-block:36px 38px}
+.kicker,.eyebrow{font-size:11.5px;line-height:1.5;text-transform:uppercase;letter-spacing:1.6px;font-weight:700;color:var(--muted)}
+.kicker{gap:12px;flex-wrap:wrap}
+.kicker b,.eyebrow{color:var(--pink)}
+.kicker b{border-right:1px solid #c8b6b7;padding-right:12px}
+.kicker time{letter-spacing:1px;color:#766769}
+.kicker time:before{content:'·';margin-right:12px}
+h1,h2,h3,h4,.display,.em{font-family:var(--display);font-weight:700;color:var(--ink);margin:0;line-height:1.14;letter-spacing:-.04em;text-wrap:balance}
+h1,.display{font-size:clamp(36px,3.55vw,56px);margin:12px 0 14px;letter-spacing:-.055em}
+h2{font-size:30px}
+h3{font-size:24px}
+h4{font-size:19px}
+p{margin:10px 0 16px}
+.hero p{font-size:clamp(16px,1.3vw,19px);line-height:1.55;letter-spacing:-.18px;max-width:730px;margin:0 0 16px;color:#4f4546}
+.hero .link{font-size:15px;gap:9px}
+.sample{display:block;width:100%;max-width:390px;justify-self:end}
+.sample svg{width:100%;display:block}
+.space{padding:32px 0 56px}
+.heading{justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.hint,small{font-size:13px;color:var(--muted);font-weight:500;line-height:1.48}
+.hint a{font-weight:700}
+.heading p{margin:5px 0 0}
+.buttons{gap:10px;flex-wrap:wrap}
+.phases{display:flex;gap:clamp(16px,2.6vw,42px);border-bottom:1px solid var(--line);margin-bottom:20px;overflow:auto;scrollbar-width:thin}
+.phases button{border:0;border-bottom:3px solid transparent;flex:none;min-height:46px;color:var(--muted);padding:4px 0 11px;background:none;gap:9px;white-space:nowrap}
+.phases button:hover:not(:disabled){background:none;color:var(--ink)}
+.phases button[aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
+.phases b{font:700 13px/1.5 var(--display);padding:1px 6px;min-width:24px;color:var(--ink);background:var(--soft)}
+.phases [aria-pressed=true] b{color:#fff;background:var(--pink)}
+.now,.stateA{--tone:#006749;--wash:#e1f6ec;--dot:#008565}
+.partner,.stateT{--tone:#244e91;--wash:#e9f1ff;--dot:#4674be}
+.learn,.stateN{--tone:#834908;--wash:#fdf0dc;--dot:#b56a08}
+.wait,.stateE{--tone:#544d52;--wash:#eeeef0;--dot:#787078}
+.any,.stateB{--tone:#931644;--wash:#fff0f4;--dot:var(--pink)}
+.phases i,.badge:before{display:inline-block;width:7px;height:7px;background:var(--dot);border-radius:100%}
+.controls,.advanced{display:grid;gap:10px;grid-template-columns:minmax(260px,2.3fr) repeat(3,minmax(130px,1fr)) auto}
+select,input[type=search]{height:44px;font:600 14px var(--body);padding:0 36px 0 13px;min-width:0;width:100%}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7 5 5 5-5' stroke='%23372f30' stroke-width='1.8'/%3E%3C/svg%3E") right 10px center/18px no-repeat;text-overflow:ellipsis}
+select.changed,#more[aria-expanded=true]{border-color:var(--pink);color:var(--deep)}
+.search{position:relative;display:block}
+.search [data-icon]{position:absolute;left:14px;top:13px;color:var(--muted)}
+input[type=search]{padding-inline:42px 12px;appearance:none}
+input::placeholder{font-weight:500;color:#6b6265}
+.advanced{margin-top:12px;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--soft);padding:15px;border:1px solid var(--line)}
+.advanced label{font-size:12px;color:var(--muted);font-weight:700}
+.advanced select{margin-top:6px;color:var(--ink)}
+.summary{gap:16px;font-size:13px;color:var(--muted);min-height:54px;font-weight:600;flex-wrap:wrap;padding:6px 0}
+.sorting{margin-left:auto;white-space:nowrap;gap:6px}
+.sorting select{width:auto;padding:0 25px 0 0;background-position:right center;color:var(--ink);font-weight:700;font-size:13px;border:0;height:32px;field-sizing:content;max-width:170px}
+.summary .textbtn{font-size:13px}
+.selection{gap:8px;padding:12px;margin:0 0 12px;flex-wrap:wrap;background:var(--blush);color:var(--deep);font-size:13px}
+.remove{overflow-wrap:anywhere;min-height:30px;text-align:left;padding:5px 8px;font-size:13px}
+.remove svg{flex:none}
+#emptySel{margin-left:auto}
+table{width:100%;text-align:left;border-spacing:0;border-collapse:separate;color:var(--ink)}
+th,td{font-size:14px;padding:15px 14px;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:middle}
+thead th{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#5d5355;background:var(--soft);border-top:1px solid var(--line);padding-block:12px}
+tbody th{font-weight:700}
+small{display:block;margin-top:3px}
+.inventory{table-layout:fixed}
+.inventory th,.inventory td{padding-inline:10px}
+.inventory th:first-child{width:42px}
+.inventory th:nth-child(2){width:29%}
+.inventory th:nth-child(3){width:14%}
+.inventory th:nth-child(4){width:15%}
+.inventory th:nth-child(5){width:16%}
+.inventory th:nth-child(6){width:12%}
+.inventory th:last-child{width:34px}
+.inventory thead th{position:sticky;top:0;z-index:2}
+.inventory td{font-weight:600;font-size:13px}
+.inventory td:last-child{color:#766a6d}
+.inventory tbody tr{cursor:pointer}
+.inventory tbody tr:hover,.matrix tbody tr:hover{background:#fef9f8}
+.inventory tbody tr:hover .rowTitle{color:var(--pink)}
+.inventory tr.picked{background:#fff5f8}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:2px;accent-color:var(--pink);cursor:pointer}
+.rowLabel{display:flex;align-items:center;gap:13px}
+.tile{display:grid;place-items:center;flex:none;background:var(--warm);border:1px solid #f1dfdd;color:var(--deep);height:38px;width:38px}
+.tile svg{width:21px;height:21px}
+.rowTitle{font-size:15px;font-weight:700;line-height:1.38;letter-spacing:-.28px;display:block}
+.badge,.flag{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;color:var(--tone);background:var(--wash);font-size:12px;font-weight:700;line-height:1.5}
+.badge:before{content:"";flex:none;width:6px;height:6px}
+.level{display:inline-flex;gap:7px;align-items:center;white-space:nowrap;font-size:13px;font-weight:650}
+.level>i{display:inline-flex;gap:2px;align-items:flex-end}
+.level i i{width:5px;height:13px;display:block;background:var(--line)}
+.level .on{background:#443b3c}
+.mob{display:none}
+.empty{padding:48px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.tail{margin-top:18px}
+footer{padding:22px 0;border-top:1px solid var(--line);background:var(--warm)}
+.foot{flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}
+.foot b{color:var(--ink)}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:none;overflow:auto;padding:0;max-height:90dvh;width:min(680px,94%);max-width:94%;color:var(--ink);overscroll-behavior:contain}
+dialog.wide{width:min(1160px,96%)}
+dialog::backdrop{background:rgb(24 16 22 / .48)}
+.dialogHead{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 24px 10px 32px;display:flex;align-items:center;justify-content:space-between;z-index:1}
+#modalBody{padding:26px 32px 32px}
+#modalBody h2{font-size:32px}
+#modalBody h3{font-size:19px;margin-top:24px}
+#modalBody p{margin:8px 0 0}
+#modalBody .em{font-size:22px;margin-top:24px;letter-spacing:-.5px}
+.tags{margin-top:13px;gap:12px;font-size:14px}
+.note{padding:18px 22px;background:var(--warm);border-left:3px solid var(--pink);margin:24px 0 0}
+.facts,.glossary{display:grid;grid-template-columns:minmax(130px,30%) 1fr;font-size:14px}
+dt,dd{margin:0;border-bottom:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
+dt{font-weight:700;padding-right:12px}
+.links{overflow-wrap:anywhere}
+.links a{font-size:13px;font-weight:700;margin:5px 12px 3px 0;max-width:100%}
+.links a svg,.ref svg{width:14px;height:14px}
+.bottom{margin-top:24px}
+.reading{padding-block:48px 72px}
+.display{margin-bottom:14px}
+.intro{font-size:19px;line-height:1.55;max-width:920px;color:#504547;margin-bottom:32px;letter-spacing:-.18px}
+.reading>h3,.example h3{margin:36px 0 12px;font-size:27px}
+.reading>p{max-width:1000px}
+.reading .heading{margin-top:30px}
+.reading .hint{font-size:14px}
+.lead{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;padding:32px;background:var(--warm);border-top:2px solid var(--pink)}
+.lead h3{margin:10px 0 16px;font-size:27px}
+.steps{padding-left:28px;border-left:1px solid #e6d3d4}
+.steps ol{padding-left:20px;margin-block:8px}
+.steps li{margin-top:12px}
+.steps li::marker{font-family:var(--display);font-weight:bold;color:var(--pink)}
+.steps li span{font-weight:700;font-size:14px}
+[data-refs]{display:flex;gap:7px 15px;flex-wrap:wrap;margin-top:6px}
+.ref{font-size:13px;line-height:1.45}
+.ref:hover:not(:disabled){background:none}
+.scroll{overflow:auto;max-width:100%;margin-top:18px}
+.matrix{min-width:740px}
+.matrix td,.matrix th{vertical-align:top}
+.matrix tbody th{width:20%}
+.matrix small{overflow-wrap:anywhere}
+.matrix td{color:#453e3f}
+.matrix th,.matrix td{overflow-wrap:anywhere}
+.projects{min-width:920px}
+.projects thead th:last-child{width:28%}
+.projects tbody th{width:17%}
+.projects tbody td:first-of-type{width:28%}
+.compareTable{table-layout:fixed}
+.compareTable thead th{color:var(--ink);letter-spacing:0;text-transform:none;font-weight:700;font-size:15px}
+.compareTable thead th:first-child{width:16%}
+.columns,.process,.figures{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 32px;gap:18px}
+.columns article{border-top:2px solid var(--ink);padding:20px 16px 16px 0;font-size:14px}
+.columns h3,.columns h4{font-size:19px}
+.columns h4{margin-block:8px}
+.columns p{margin-bottom:10px}
+.timeline{list-style:none;padding:0;counter-reset:timeline}
+.timeline li{display:flex;gap:22px;counter-increment:timeline;padding:20px 0 4px;border-top:1px solid var(--line);max-width:1050px}
+.timeline li:before{content:counter(timeline,decimal-leading-zero);font:700 32px/1 var(--display);color:var(--pink)}
+.timeline b{font:700 19px/1.3 var(--display);letter-spacing:-.5px}
+.process,.figures,.four{grid-template-columns:repeat(4,1fr)}
+.process,.figures{gap:0}
+.process div{border-top:2px solid var(--pink);background:var(--warm);padding:18px 20px;font-size:14px;border-right:2px solid #fff}
+.process b,.figures strong{display:block;font:700 18px/1.2 var(--display);letter-spacing:-.6px;margin-bottom:10px}
+.figures strong{font-size:32px;color:var(--deep);letter-spacing:-1px}
+.figures div{padding:8px 18px;border-left:2px solid #e8c4ce}
+.example{background:var(--warm);padding:32px;margin-top:40px}
+.example h3{margin-top:10px}
+pre{font:500 14px/1.7 ui-monospace,monospace;background:var(--soft);padding:22px;overflow:auto}
+code{font:500 13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+#areaTable{min-width:880px}
+#areaTable td,#areaTable th{vertical-align:middle;text-align:center}
+#areaTable th:first-child,#areaTable td:last-child,#areaTable th:last-child{text-align:left}
+#areaTable td:last-child{width:31%}
+#areaTable .ref{margin-right:10px;font-size:12px}
+.heat{min-height:34px;width:54px;background:var(--wash);color:var(--tone);border:1px solid transparent;font:700 16px/1 var(--display)}
+.heat:hover:not(:disabled){border-color:var(--tone);background:var(--wash)}
+.fields{grid-template-columns:1.65fr 1fr 1fr auto}
+.cross th:first-child,.cross td:last-child{width:23%}
+.cross td:nth-child(2){width:19%}
+.resources td:first-child{width:80px}
+.resources a{font-size:13px}
+#deployRows button{padding-block:5px}
+#extraNumber:empty{display:none}
+@media(max-width:1320px){
+ .wrap{width:93%}.inventory th:nth-child(2){width:27%}.inventory th:nth-child(5){width:15%}
+ .tile{width:32px;height:32px}.rowLabel{gap:9px}
+}
+@media(max-width:1140px){
+ .head{height:auto;flex-wrap:wrap;gap:0;padding:12px 0 0}.logo{order:1}nav{width:100%;order:3;gap:30px;overflow-x:auto;height:49px;scrollbar-width:thin}#print{order:2}
+ .heroInner{padding-block:26px}.hero p{font-size:16px}
+ .inventory th,.inventory td{padding-inline:7px}.inventory th:first-child{width:36px}.inventory th:last-child{width:23px}
+ .inventory thead th{font-size:10px;letter-spacing:.3px}.tile{display:none}
+ .controls{grid-template-columns:repeat(4,minmax(0,1fr))}.controls .search{grid-column:1/-1}
+ .fields{grid-template-columns:1fr 1fr auto}.advanced{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .process,.figures,.four{grid-template-columns:1fr 1fr;row-gap:15px}
+}
+@media(max-width:940px){
+ .inventory,.inventory tbody{display:block;width:100%}
+ .inventory thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .inventory tr{display:grid;grid-template-columns:32px 1.1fr 1fr 1fr 1fr 24px;row-gap:14px;padding-block:16px;border-bottom:1px solid var(--line);align-items:start}
+ .inventory tbody{border-top:1px solid var(--line)}
+ .inventory th,.inventory td{display:block;border:0;padding:0 6px 0 0;grid-row:2;overflow-wrap:anywhere;min-width:0;font-size:13px}
+ .inventory tr th:nth-child(2){width:auto;grid-area:1/2/2/5}
+ .inventory td:first-child{grid-area:1/1}
+ .inventory td:nth-child(3){grid-area:1/5}
+ .inventory td:nth-child(4){grid-column:2}
+ .inventory td:nth-child(5){grid-column:3}
+ .inventory td:nth-child(6){grid-column:4}
+ .inventory td:nth-child(7){grid-column:5}
+ .inventory td:last-child{grid-area:1/6}
+ .mob{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+ .tile{display:grid}
+ .phases{gap:22px}
+ .lead{grid-template-columns:1fr;gap:20px}
+ .steps{padding:18px 0 0;border-left:none;border-top:1px solid var(--line)}
+ .columns:not(.four){grid-template-columns:1fr;gap:4px}
+ .heroInner{grid-template-columns:1fr minmax(200px,28%);gap:10px}
+ .heading h2{font-size:27px}
+}
+@media(max-width:740px){
+ .wrap{width:calc(100% - 36px)}
+ .head{padding-top:6px}nav{gap:22px;height:46px}.logo svg{width:74px}
+ .heroInner{display:block;padding-block:26px}
+ .hero p{font-size:16px}.sample{display:none}
+ .kicker{font-size:10px;letter-spacing:1px;gap:8px}.kicker time:before{margin-right:8px}.kicker b{padding-right:8px}
+ .space{padding-top:24px}.heading{margin-bottom:12px}
+ .heading .buttons{width:100%}.buttons button{flex:1;font-size:13px;padding:8px 10px}
+ .phases{gap:20px;margin-bottom:14px}.phases button{font-size:13px;gap:7px}
+ .controls,.fields,.advanced{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .fields button{grid-column:1/-1}
+ select,input[type=search],.controls button{font-size:13px;letter-spacing:-.25px}
+ .controls button{padding-inline:6px}.controls select{padding-inline:10px 24px;background-position:right 5px center}
+ .summary{font-size:12px;gap:6px 10px;padding-block:10px}
+ .sorting select{font-size:12px;max-width:125px}
+ .summary .textbtn{order:3}
+ .inventory tr{grid-template-columns:27px 1fr 1fr 19px;row-gap:12px;align-items:start;padding-block:19px}
+ .inventory tr th:nth-child(2){grid-area:1/2/2/4}
+ .inventory td:nth-child(3){grid-area:2/2/3/4;display:flex;align-items:center;gap:9px}
+ .inventory td:nth-child(3) small{margin-top:0}
+ .inventory td:nth-child(4){grid-area:3/2}
+ .inventory td:nth-child(5){grid-area:3/3}
+ .inventory td:nth-child(6){grid-area:4/2}
+ .inventory td:nth-child(7){grid-area:4/3}
+ .inventory td:last-child{grid-area:1/4}.tile{display:none}
+ .inventory .rowTitle{font-size:16px}
+ .reading{padding-block:28px 42px}.reading>h3,.example h3{font-size:23px}
+ .intro{font-size:17px}
+ .lead,.example,.note{padding:18px 16px}
+ .figures,.four,.process{grid-template-columns:1fr 1fr;gap:16px 8px}
+ .process div{padding:12px}.figures div{padding:0 10px;font-size:13px}.figures strong{font-size:24px}
+ .dialogHead{padding:5px 12px 5px 18px}
+ #modalBody{padding:18px}
+ #modalBody h2{font-size:26px}
+ dialog{width:96%;max-height:95dvh}
+ .facts,.glossary{display:block}.facts dt,.glossary dt{border:0;padding-bottom:0}
+ .facts dd,.glossary dd{padding-top:3px}
+ .links a{margin:4px 10px 4px 0}.timeline li{gap:13px}
+ .bottom{display:grid;grid-template-columns:1fr}
+ .compareTable{min-width:690px}
+}
+@media(max-width:420px){
+ .buttons button{gap:5px;padding-inline:5px;letter-spacing:-.3px}.buttons{gap:6px}
+ .sorting{font-size:0}.sorting select{font-size:13px}
+ .kicker time{letter-spacing:0}.kicker{letter-spacing:.6px}
+ h1,.display{font-size:32px}
+ .process,.figures,.four{grid-template-columns:1fr}
+ .hero p{font-size:15px}
+ .level{gap:5px}.level i i{width:4px}
+ .advanced{padding:10px;grid-template-columns:1fr}
+ .foot{font-size:12px}
+ .controls input{font-size:12.5px}
+}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body{font-size:11pt}nav,#print,.buttons,.controls,.advanced,.summary .sorting,.selection,.summary button,.phases,.sample,.tail,.foot a,.heading button,.skip,.mob,.inventory tr>*:first-child,.inventory tr>*:last-child{display:none!important}
+ .wrap{width:100%}.head{height:40px;padding:0}.heroInner{display:block;padding-block:14px}.space,.reading{padding-block:14px}
+ .scroll{overflow:visible}.matrix{min-width:0}.inventory,.matrix{display:table!important}.inventory tbody{display:table-row-group!important}
+ .inventory thead{position:static;clip-path:none;width:auto;height:auto;display:table-header-group}
+ .inventory tr{display:table-row;border:0}
+ .inventory th,.inventory td{display:table-cell;position:static!important;padding:7px;border-bottom:1px solid var(--line)}
+ th,td,.inventory td,.rowTitle,small,.ref,.badge,.level,.matrix th,.matrix td,code{font-size:9pt!important}
+ tr,article,.note,.lead{break-inside:avoid}
+ .lead,.figures,.columns,.process{display:flex;gap:16px}.lead>*,.columns>*,.process>*{flex:1}
+ h1,.display{font-size:25pt}.reading h3{break-after:avoid}
+}
+
+.simulator{padding:26px 30px;background:var(--warm);border-left:3px solid var(--pink);margin:32px 0}
+.simulator h3{margin:8px 0 12px}
+.simInputs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.simInputs label{font-size:13px;font-weight:700;display:flex;flex-direction:column;justify-content:space-between}
+.simInputs input{width:100%;margin-top:8px;height:42px;padding:8px 12px;font-size:16px}
+.simulator output{display:block;font:700 20px/1.35 var(--display);letter-spacing:-.4px;margin:20px 0 8px}
+.caveats{border:1px solid var(--line);padding:16px 18px;max-width:1000px}
+.caveats summary{cursor:pointer;font-weight:700;color:var(--deep)}
+.caveats li{margin-bottom:9px}
+.advanced{grid-template-columns:repeat(3,minmax(0,1fr))}
+#modalBody{overflow-wrap:anywhere}
+#areaTable .ref{margin-block:3px}
+@media screen and (max-width:940px){
+ .simInputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:800px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr);height:auto;overflow:visible;gap:0;margin-top:3px}
+ nav a{min-height:37px;justify-content:center;text-align:center;white-space:normal;line-height:1.15;letter-spacing:-.3px;font-size:clamp(11px,3vw,14px)}
+ nav a[aria-current]{background:var(--warm);border-width:2px}
+ .phases{flex-wrap:wrap;gap:4px 16px}
+ .phases button{min-height:36px;padding:5px 0;gap:6px}
+ .advanced{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .buttons button{min-height:44px}
+ .simulator{padding:20px 16px}
+ .simulator output{font-size:18px}
+ .scroll{overflow:visible}
+ .matrix thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .matrix,#areaTable,.compareTable,.projects,.matrix tbody{display:block;width:100%;min-width:0}
+ .matrix tr{display:block;padding:18px 0;border-top:1px solid var(--line)}
+ .matrix tr>:is(th,td):nth-child(n){display:block;width:auto;border:0;padding:5px 0;text-align:left;overflow-wrap:anywhere}
+ .matrix tr>th:nth-child(n){font:700 19px/1.3 var(--display);letter-spacing:-.3px;padding-bottom:7px}
+ .matrix tr>td[data-caption]::before{content:attr(data-caption);display:block;text-transform:uppercase;letter-spacing:.7px;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:4px}
+ .matrix tr>td:first-child::before{display:inline-block;margin:0 6px 0 0}
+ .matrix small{font-family:var(--body);letter-spacing:0}
+ .compareTable tr>td[data-caption]::before{font-size:13px;letter-spacing:0;color:var(--deep);text-transform:none}
+ #areaTable tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-block:10px}
+ #areaTable tr th,#areaTable tr td:last-child{grid-column:1/-1;width:100%;text-align:left}
+ #areaTable tr td:not(:last-child){text-align:center;align-self:stretch}
+ #areaTable tr td[data-caption]::before{height:28px;display:grid;align-content:center;line-height:1.2;font-size:11px;text-transform:none;letter-spacing:0}
+ #areaTable tr td:last-child::before{display:none}
+ .heat{width:100%;padding-inline:1px}
+ #areaTable td .hint{display:block;padding-top:7px}
+}
+@media screen and (max-width:480px){
+ .phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;border:none}
+ .phases button{font-size:12px;min-height:36px;border:1px solid var(--line);padding:4px 7px;gap:5px}
+ .phases button:first-child{grid-column:1/-1}
+ .phases button b{margin-left:auto;font-size:12px;padding:0 4px;min-width:20px}
+ .phases button[aria-pressed=true]{border:1px solid var(--pink);background:var(--blush)}
+ .phases button:first-child[aria-pressed=true]{border:1px solid #deb0bf}
+ .advanced{grid-template-columns:1fr}
+ .hero p{margin-bottom:10px}.heroInner{padding-block:20px}
+}
+@media print{.textbtn{display:none} .heroInner,.space{padding-block:6px} .simulator{break-inside:avoid}}
+
+@font-face{font-family:Manrope;font-weight:300 700;src:url(../../assets/fonts/Manrope.ttf) format("truetype")}
+@font-face{font-family:SpaceGrotesk;font-weight:300 700;src:url(../../assets/fonts/SpaceGrotesk.ttf) format("truetype")}
+
+
+.explore-nav{background:#242025;color:white;display:flex;align-items:center;justify-content:space-between;padding:11px 5%;font:600 13px/1.5 Manrope,Arial,sans-serif;gap:12px}
+.explore-nav div{display:flex;gap:18px;flex-wrap:wrap}
+.explore-nav a{color:white;text-decoration:none}
+.explore-nav a:hover,.explore-nav a:focus-visible{color:white;text-decoration:underline;outline-color:white}
+@media(max-width:680px){.explore-nav{font-size:12px;padding:10px 4%}.explore-nav div a:not(:last-child){display:none}}
+@media print{.explore-nav{display:none!important}}
+</style>
+</head>
+<body>
+<a href="#content" class="skip">Saltar al contenido</a>
+<div class="explore-nav" role="navigation" aria-label="Exploraciones de producto"><a href="../../index.html">← Tracker Explore</a><div><a href="../historias-del-taller/index.html">Historias</a><a href="../qr-expediente/index.html">Ver propuesta →</a></div></div>
+<header><div class="wrap head">
+<a class="logo" href="#explorar" aria-label="RIVED Tracker V2 · Explorador"><svg viewBox="0 0 1434 406" fill="currentColor" aria-hidden="true">
+          <path d="M16.36 205.02 c-0.07 -102.47 -0.15 -186.79 -0.22 -187.24 -0.07 -0.75 18.30 -0.97 89.55 -0.97 82.98 0 90.22 0.07 97.84 1.34 35.33 5.83 59.53 19.79 75.29 43.47 7.54 11.28 11.73 22.18 14.49 36.97 1.79 9.86 1.79 32.56 -0.07 42.95 -1.64 9.26 -5.68 21.66 -9.04 27.71 -8.51 15.24 -22.70 28.31 -38.91 35.85 l-7.10 3.36 0.22 4.63 0.22 4.63 4.56 0.52 c16.28 1.79 28.23 9.93 34.95 23.90 5.83 12.10 5.68 9.86 5.68 83.87 l0 65.35 -34.51 -0.15 -34.58 -0.22 -0.22 -59 c-0.22 -62.96 -0.15 -62.59 -3.88 -69.83 -2.02 -3.96 -7.39 -8.51 -12.40 -10.53 l-4.41 -1.79 -53.92 -0.22 -54 -0.22 0 71.03 0 70.95 -34.73 0 -34.73 0 -0.07 -186.35z m172.08 -20.69 c25.84 -7.10 38.61 -26.36 36.90 -55.87 -1.42 -24.05 -13.82 -40.03 -36 -46.38 -5.90 -1.72 -6.50 -1.72 -54.67 -2.02 l-48.77 -0.22 0 53.48 0 53.48 47.65 -0.22 47.58 -0.30 7.32 -1.94z" />
+          <path d="M356.78 390.84 c-0.30 -0.22 -0.52 -84.62 -0.52 -187.47 l0 -186.94 32.12 0 32.12 0 0 187.47 0 187.47 -31.59 0 c-17.40 0 -31.89 -0.22 -32.12 -0.52z" />
+          <path d="M563.97 355.74 c-5.45 -19.64 -17.92 -64.46 -27.71 -99.56 -9.78 -35.10 -21.36 -76.48 -25.62 -91.87 -13.29 -47.43 -28.68 -102.55 -39.44 -141.61 -0.75 -2.84 -1.42 -5.45 -1.42 -5.75 0 -0.30 13.37 -0.52 29.73 -0.52 l29.65 0 4.03 15.16 c4.26 16.21 13.97 51.83 22.85 84.55 2.99 11.13 8.59 31.59 12.32 45.56 3.73 13.97 9.11 33.98 11.95 44.44 2.84 10.46 7.84 29.28 11.20 41.83 3.36 12.55 9.41 34.88 13.44 49.67 3.96 14.79 9.04 33.83 11.28 42.35 l4.03 15.53 3.73 0 3.73 0 5.08 -18.90 c2.76 -10.31 10.23 -38.31 16.58 -62.14 6.42 -23.83 14.27 -53.25 17.55 -65.35 3.21 -12.10 9.11 -34.13 13.07 -48.92 3.96 -14.79 9.19 -34.28 11.58 -43.32 5.45 -20.39 26.07 -97.39 26.59 -99.11 0.37 -1.27 2.46 -1.34 30.17 -1.34 l29.80 0 -2.09 7.69 c-1.20 4.18 -5.08 18.22 -8.66 31.14 -3.59 12.92 -9.11 32.94 -12.32 44.44 -3.14 11.50 -8.51 30.85 -11.88 42.95 -6.42 23.08 -13.37 48.02 -23.23 83.65 -7.10 25.84 -13.89 50.12 -18.37 66.10 -1.87 6.57 -5.23 18.52 -7.39 26.51 -2.17 7.99 -7.24 26.36 -11.20 40.70 -4.03 14.41 -7.62 27.41 -7.99 28.98 l-0.75 2.76 -50.19 0 -50.19 0 -9.93 -35.63z" />
+          <path d="M833.51 203.90 l0 -187.47 115.39 0 115.39 0 -0.15 19.94 -0.22 20.02 -93.21 0.22 -93.14 0.15 0.15 62.96 0.22 62.89 85.37 0.22 85.29 0.15 -0.15 19.64 -0.22 19.57 -85.29 0.22 -85.37 0.15 0 63.04 c0 34.73 0.22 63.56 0.45 64.23 0.45 1.05 9.41 1.20 94.48 1.20 l94.03 0 0 20.17 0 20.17 -116.51 0 -116.51 0 0 -187.47z" />
+          <path d="M1118.82 376.05 l0 -15.31 26.89 0 26.89 0 0 -156.84 0 -156.84 -26.89 0 -26.89 0 0 -15.31 0 -15.39 83.50 0.30 c90.97 0.30 88.65 0.15 109.19 4.71 56.39 12.55 90.15 47.05 100.83 102.99 3.44 18.07 3.88 25.62 4.26 69.31 0.45 44.74 -0.22 63.78 -2.76 81.56 -2.84 19.72 -7.10 33.46 -15.01 48.99 -5.68 10.98 -12.02 19.42 -21.44 28.46 -17.18 16.51 -40.26 28.08 -67.07 33.76 -21.66 4.56 -18.67 4.41 -108.75 4.71 l-82.75 0.30 0 -15.39z m168.42 -17.03 c42.72 -6.80 67.74 -22.48 82.16 -51.68 6.72 -13.52 10.08 -26.29 12.40 -47.05 1.20 -10.98 1.27 -102.92 0 -113.15 -4.63 -39.06 -17.10 -63.71 -39.88 -79.09 -10.31 -6.95 -23.15 -12.55 -35.70 -15.61 -15.53 -3.81 -18.90 -4.11 -60.57 -4.41 l-39.44 -0.37 0 156.62 0 156.62 36.82 -0.37 c28.46 -0.22 38.46 -0.60 44.22 -1.49z" />
+        </svg><span>Tracker V2</span></a>
+<nav aria-label="Secciones del estudio">
+<a href="#explorar">Explorador</a><a href="#oportunidades">Oportunidades</a><a href="#mapa">Mapa de Tracker</a><a href="#textil">Datos textiles</a><a href="#infra">Infraestructura</a><a href="#fuentes">Fuentes y método</a>
+</nav>
+<button id="print" class="bare" title="Imprimir esta sección o guardar en PDF" aria-label="Imprimir sección"><span data-icon="print"></span></button>
+</div></header>
+<main id="content" tabindex="-1">
+<section id="explorar" class="page" aria-label="Explorador">
+<div class="hero"><div class="wrap heroInner">
+<div><div class="kicker"><b>CIRPASS-2</b><span>Estudio de viabilidad</span><time datetime="2026-12-29">29 dic 2026</time></div>
+<h1>Pasaportes digitales de producto</h1>
+<p>Empezaría con una ficha por proyecto, un QR y una descarga para el taller. Seguir cada prenda requiere un identificador propio.</p>
+<a class="link" href="#oportunidades">Ver el piloto recomendado <span data-icon="arrow"></span></a></div>
+<a class="sample" href="#ejemplo" aria-label="Ver ejemplo de cálculo para tres bolsos, con 0,90 kg de textil recuperado">
+<svg viewBox="0 0 385 200" role="img" aria-label="Etiqueta ilustrada de ejemplo para tres bolsos">
+<defs>
+<pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H2M2 2H4" stroke="#fff" stroke-width="1" opacity=".23"/></pattern>
+<pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M4 3v2" stroke="#a30b48" opacity=".24" stroke-width="2"/></pattern>
+</defs>
+<path d="M30 30h320v144H30z" fill="url(#dots)"/>
+<g transform="translate(24,18) rotate(-8 84 80)"><path d="M56 59V32C56-2 111-2 111 32V62" fill="none" stroke="#761333" stroke-width="12"/><path d="M16 50H151L159 165H8z" fill="#b71552"/><path d="M16 50H151L159 165H8z" fill="url(#weave)"/>
+<path d="M15 61H151M15 151H158M32 51L25 164M135 53l7 110M56 51V36Q56 16 84 16T111 36V51" stroke="#fff" fill="none" stroke-dasharray="4 3" opacity=".75"/><path d="M57 67H111V109L85 122L57 109Z" fill="#89123b" stroke="#ffd3df" stroke-dasharray="3 2"/></g>
+<g transform="translate(162,31) rotate(7 86 72)">
+<path d="M0 28L27 0H194V136H27L0 108Z" fill="#fffdfb" stroke="#241d1c" stroke-width="1.5"/>
+<circle cx="23" cy="68" r="7" stroke="#201b19" fill="#f3c7d2" stroke-width="2"/>
+<path d="M44 21V115" stroke="#bcaba8" stroke-dasharray="3 3"/>
+<g font-family="SpaceGrotesk, sans-serif" fill="#201b19"><text x="60" y="28" font-size="10" font-weight="700" letter-spacing="1.5">EJEMPLO  /  01</text>
+<text x="60" y="58" font-weight="700" font-size="24">3 bolsos</text><text x="60" y="81" font-size="17" font-weight="700" fill="#ac1047">0,90 kg</text><text x="60" y="98" font-family="Manrope,sans-serif" font-size="11">de textil recuperado</text></g>
+<path d="M60 113h114" stroke="#201b19" stroke-width="8" stroke-dasharray="2 2 4 3 1 4 2 2 3 2 1 1 5 2 1 4 2 1 1 1 4 3 2 2 2 3"/>
+</g>
+<path d="M185 90C167 51 115 24 93 47S139 98 182 91C148 84 110 67 114 42S174 45 185 90Z" fill="none" stroke="#331e22" stroke-width="2.4" stroke-linecap="round"/>
+</svg></a>
+</div></div>
+<div class="wrap space">
+<div class="heading"><div><h2>Explorar proyectos</h2><p class="hint">58 fichas del catálogo agrupadas en 56 análisis. <a href="#fuentes">Cómo se agruparon</a></p></div>
+<div class="buttons"><button id="compare" disabled><span data-icon="compare"></span><span id="cmpLabel">Comparar (0)</span></button><button class="primary" id="export"><span data-icon="download"></span>Exportar CSV</button></div></div>
+<div id="phases" class="phases" role="group" aria-label="Prioridad recomendada"></div>
+<div class="controls">
+<label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar por nombre, tecnología o uso…" aria-label="Buscar proyectos"></label>
+<select id="area" aria-label="Área de Tracker"></select><select id="kind" aria-label="Tipo técnico"></select><select id="role" aria-label="Uso recomendado"></select>
+<button id="more" aria-controls="extra" aria-expanded="false"><span data-icon="tune"></span>Más filtros<span id="extraNumber"></span></button>
+</div>
+<div id="extra" class="advanced" hidden>
+<label>Complejidad<select id="effort"></select></label><label>Despliegue en Hetzner<select id="host"></select></label>
+<label>Categoría CIRPASS-2<select id="cat"></select></label><label>Estado en captura<select id="state"></select></label><label>Licencia en captura<select id="lic"></select></label><label>Evidencia<select id="evidence"></select></label>
+</div>
+<div class="summary"><span role="status" id="found"></span><button class="textbtn" id="clear" hidden>Limpiar filtros</button><label class="sorting">Ordenar por <select id="order"><option value="priority">Prioridad</option><option value="source">N.º de captura</option><option value="name">Nombre</option><option value="effort">Menor complejidad</option><option value="host">Menor despliegue</option></select></label></div>
+<div id="selection" class="selection" hidden></div>
+<div class="tablebox"><table class="inventory"><caption class="sr">Proyectos de CIRPASS-2 y su aplicación a Tracker V2. Selecciona de dos a tres para comparar.</caption><thead><tr><th><span class="sr">Comparar</span></th><th>Proyecto y aplicación</th><th>Prioridad y uso</th><th>Área de Tracker</th><th>Tipo y tecnología</th><th>Complejidad</th><th>Despliegue</th><th><span class="sr">Detalle</span></th></tr></thead><tbody id="items"></tbody></table></div>
+<div class="empty" id="noRows" hidden><h3>No hay coincidencias</h3><p>Prueba con un área más amplia o elimina los filtros.</p><button>Mostrar todos</button></div>
+<p class="hint tail">Abre una fila para ver la prueba propuesta y las fuentes. Marca de dos a tres proyectos para comparar. El CSV incluye todos los resultados filtrados.</p>
+</div></section>
+<section class="page wrap reading" id="oportunidades" aria-label="Oportunidades" hidden>
+<div class="kicker"><b>01</b>Decisión de producto</div>
+<h2 class="display">Qué probaría primero</h2>
+<p class="intro">Daría a cada taller una forma de contar qué transformó y entregar los datos que lo respaldan. Empezaría por proyectos que sus autores ya han publicado y mediría si el destinatario utiliza la información.</p>
+<div class="lead">
+<div><div class="eyebrow">Piloto recomendado · 8 a 15 días-persona</div>
+<h3>Una etiqueta por proyecto y un expediente para llevar</h3>
+<p>El creador revisa la ficha, imprime un QR y el visitante abre la historia sin registrarse. Si una tienda o entidad le pide evidencia, el creador descarga una copia fechada con materiales, fotografías autorizadas, estimaciones y método.</p>
+<p><strong>La primera decisión es qué identifica la etiqueta.</strong> Tres bolsos hechos juntos pueden compartir el relato del proyecto. Si uno vuelve para un arreglo, hace falta identificar ese bolso y enlazar su intervención antes de afirmar que conocemos toda su vida útil.</p>
+<a class="link" href="#ejemplo">Ver los números del ejemplo →</a></div>
+<div class="steps"><b>Qué usar de cada proyecto</b>
+<ol><li><span>Preparar los campos</span><div data-refs="15 8"></div></li><li><span>Mostrar la historia y el método</span><div data-refs="12 6"></div></li><li><span>Entregar y recibir pruebas</span><div data-refs="7 16"></div></li></ol></div>
+</div>
+<h3>Cuatro decisiones de inversión</h3>
+<p>Los esfuerzos son orientativos para un prototipo, con una persona técnica que conoce Tracker y acceso puntual a diseño y a un taller. Hay trabajo compartido entre opciones. Las cifras no se deben sumar.</p>
+<div class="scroll"><table class="matrix projects"><thead><tr><th>Opción y usuario</th><th>Ventaja frente a lo que hace hoy</th><th>Hipótesis de ingresos y coste</th><th>Señal para avanzar o parar</th></tr></thead><tbody>
+<tr><th>01 · Extensión de Tracker<br>Etiqueta de proyecto</th><td>La creadora comparte con una tienda el trabajo ya cargado en /p/[slug]. El QR abre la historia y una versión imprimible resume el método. La alternativa actual es enviar la URL o fotos sueltas.</td><td>Lectura pública gratuita. Probar si un colectivo pagaría por gestionar una tirada de etiquetas. Ensayo de 3 a 5 días con enlace propio, sin códigos GS1.<div data-refs="12 36 10"></div></td><td>Enseñar la URL actual y el nuevo formato en orden alterno. Avanzar si 4 de 5 visitantes identifican qué se hizo y qué cifra es estimada, y 3 de 5 autores reutilizan la etiqueta en una segunda pieza.</td></tr>
+<tr><th>02 · Producto paralelo<br>Informe de talleres y eventos</th><td>Una organización rinde cuentas a financiadores. Reúne, por periodo, proyectos publicados, piezas, personas únicas, participación, reparaciones, kilos y vigencia del método. Evita rehacer una hoja de cálculo y sumar grupos solapados.</td><td>Ensayar cuota por organización o por convocatoria. El coste real será la revisión de evidencias y el soporte. Prototipo de 5 a 10 días con un informe generado manualmente y un ZIP.<div data-refs="7 6 16"></div></td><td>Pedir el último informe de dos entidades, medir el tiempo previo y repetir el encargo. Seguir si ambas reducen al menos un 30 % el trabajo, cuadran los totales y una acuerda un segundo piloto con presupuesto.</td></tr>
+<tr><th>03 · Producto paralelo<br>Intercambio de retales</th><td>Un grupo ofrece remanentes a otro taller y registra entregas y uso posterior. La diferencia frente a una lista de mensajes es saber qué quedó, quién lo recibió y en qué pieza terminó.</td><td>Empezar como servicio de coordinación financiado por una red de talleres. Costes de clasificación, retirada y moderación. Prueba manual de 5 a 8 días. Inventario automático fuera de esta estimación.<div data-refs="16 35 44 18"></div></td><td>Probar diez ofertas. Pedir al menos tres recepciones confirmadas y dos usos enlazados. Detener si el coste de recogida supera el valor declarado o el saldo no cuadra. No comunicar como aprovechado lo que sigue en depósito.</td></tr>
+<tr><th>04 · Alianza B2B<br>Conector para marcas</th><td>Una marca recibe información de reparación y reutilización desde varios talleres sin transcribirla a su gestor de pasaportes. Tracker sería la fuente de las intervenciones.</td><td>Cobro por incorporación y mantenimiento del conector. 10 a 20 días para un formato, un receptor y datos sintéticos, una vez acordado el contrato. No incluye acreditación ni operación continua.<div data-refs="2 13 9 45 11"></div></td><td>Exigir un socio con identificadores y receptor de pruebas. Repetir alta, cambio y retirada con diez ejemplos sin duplicados. Si pide inventar composición u origen, limitar la entrega al informe de intervención.</td></tr>
+</tbody></table></div>
+<div class="simulator">
+<div class="eyebrow">Simulación · Informe de talleres y eventos</div>
+<h3>¿Cuántas horas ahorraría la organización?</h3>
+<p>Usa los tiempos de la última entrega para estimar si vale la pena automatizarla. Los valores iniciales son ficticios. El resultado representa tiempo de trabajo, sin ventas, cuotas, costes de desarrollo ni gastos de servidor.</p>
+<div class="simInputs"><label>Informes por mes<input id="batches" type="number" min="0" max="10000" value="4"></label><label>Horas por informe hoy<input id="prior" type="number" min="0" max="1000" step="0.1" value="3"></label><label>Horas con Tracker<input id="later" type="number" min="0" max="1000" step="0.1" value="1.5"></label><label>Soporte mensual en horas<input id="support" type="number" min="0" max="1000" step="0.1" value="1"></label></div>
+<output for="batches prior later support" id="saved"></output><button class="textbtn" id="defaults">Restaurar ejemplo</button></div>
+<h3>Qué medir en materia social, económica y de descartes</h3>
+<div class="columns"><article><h4>Participación</h4><p>Separar personas únicas de participaciones. Una persona en dos eventos cuenta una vez como creadora y dos como participante. Informar cobertura y periodo. No inferir empleo, inclusión ni condiciones laborales por pertenencia.</p></article>
+<article><h4>Valor del trabajo</h4><p>El tiempo de reparación es opcional y corresponde al proyecto completo. Pedir coste de materiales, precio, moneda y horas por separado si la entidad quiere medir margen. No deducir ingresos de una reacción o de kilos recuperados.</p></article>
+<article><h4>Destino físico</h4><p>Registrar masa recibida, usada, devuelta, descartada y en stock, con fecha, unidad, origen y responsable. La fracción que no se utilizó podría seguir disponible. Una intervención posterior no demuestra otro desvío de vertedero.</p></article></div>
+<h3>Plan de descubrimiento y prueba</h3>
+<ol class="timeline">
+<li><div><b>Semana 1 · Reconstruir el último caso</b><p>Hablar con tres personas que transforman prendas, dos que reparan y dos responsables de colectivos. Pedir el último encargo documentado, qué tuvieron que volver a escribir y qué prueba rechazó el destinatario. Cronometrar la tarea actual. Si nadie vuelve a pedir esos datos, priorizar solo la comunicación pública.</p></div></li>
+<li><div><b>Semana 2 · Preparar diez expedientes</b><p>Elegir cinco transformaciones y cinco reparaciones con autorización. Medir campos disponibles, tiempo nuevo y correcciones por expediente. Probar con cinco visitantes si se entiende pieza frente a proyecto y estimación frente a medida. Mantener el trabajo adicional por debajo de tres minutos de mediana.</p></div></li>
+<li><div><b>Semana 3 · Entregar fuera de Tracker</b><p>Dos entidades abren el archivo sin cuenta, verifican las unidades y comparan los totales con el resumen anterior. Registrar qué archivo se reutiliza, qué dato falta y si hay un compromiso de repetir. Parar ante una filtración, un doble conteo o una cifra ambiental mal interpretada.</p></div></li>
+</ol>
+<p class="note">Son hipótesis de producto y umbrales propuestos. No se entrevistó a participantes, no se midió demanda ni se consultaron datos de producción. Para estudiar precios conviene pedir una orden de prueba o una partida presupuestaria antes de extrapolar ingresos.</p></section>
+
+<section class="page wrap reading" id="mapa" aria-label="Mapa de Tracker" hidden>
+<div class="kicker"><b>02</b>Puntos de integración</div><h2 class="display">Dónde encaja cada proyecto</h2>
+<p class="intro">Elige una cifra para filtrar el explorador por área y prioridad. Cada análisis puede intervenir en varias áreas. Los totales por fila se solapan.</p>
+<div class="scroll"><table id="areaTable" class="matrix"><caption class="sr">Número de análisis por área de Tracker y prioridad</caption></table></div>
+<h3>De la prenda al informe</h3>
+<div class="process"><div><b>1 · Registrar</b>Una producción, sus unidades y componentes o sus datos de reparación.</div><div><b>2 · Calcular</b>Peso utilizado, peso de referencia, factores, versión y estimaciones.</div><div><b>3 · Publicar</b>Validar permisos, estado y alcance. Separar autor, grupo y entidad emisora.</div><div><b>4 · Entregar</b>Proponemos una proyección mínima para QR, JSON o ZIP, con revisión propia.</div></div>
+<div class="scroll"><table class="matrix"><thead><tr><th>Activo de Tracker</th><th>Qué se puede aprovechar</th><th>Límite y cambio propuesto</th></tr></thead><tbody>
+<tr><th>Persona y perfil<small>User · Profile · Keycloak</small></th><td>Sesión y propiedad de proyectos. Para crédito público, usar solo el nombre y enlace del perfil si existe y hay permiso.</td><td>Separar autor personal, taller, emisor y fabricante. No exportar email, subject de Keycloak, lista de miembros ni identificadores internos.</td></tr>
+<tr><th>Transformación<small>ProductProduction · ProductComponent</small></th><td>Nombre, categoría, fecha, unitsProduced, fuente del peso y proporción aprovechada. El peso de la pieza final puede faltar en registros históricos.</td><td>Identificar expresamente si la revisión publicada corresponde al proyecto, al lote o a una pieza. Para piezas seriadas, vincular cada una con una intervención y su fecha. Registrar fibras y origen en campos nuevos con evidencia.</td></tr>
+<tr><th>Reparación<small>ProductRepairDetail · ProductImage</small></th><td>Peso por prenda, cantidad, categoría, tiempo opcional del proyecto, material adicional descriptivo e imágenes de antes y después.</td><td>El texto libre no cuantifica insumos. Aceptar enlaces a piezas previas solo con confirmación de la persona responsable. Fotografías de proceso y personas requieren revisión antes de redistribuirlas.</td></tr>
+<tr><th>Inventario<small>SourceMaterial · SourceMaterialGroup</small></th><td>El esquema conserva material, cantidad, peso medio y relación con grupos. Su presencia en Prisma no acredita uso actual ni balances.</td><td>ProductComponent no apunta a un SourceMaterial concreto. Para trazabilidad de descartes hacen falta movimientos documentados y asignación del peso consumido a proyectos.</td></tr>
+<tr><th>Grupos y eventos<small>GroupMembership · ProductGroup · EventContribution</small></th><td>El vínculo entre proyecto y grupo atribuye crédito. Un mismo proyecto puede tener varios grupos y como máximo una contribución de evento en el modelo actual.</td><td>Separar atribución, permiso de lectura y poder de firmar. Para un informe conjunto deduplicar por productId internamente antes de sumar. Revalidar visibilidad pública y estado del evento.</td></tr>
+<tr><th>Organizaciones<small>User.superOrganizer · organizationOwnerId</small></th><td>El cálculo agregado distingue eventos propios y de miembros actuales, participantes y proyectos publicados. Aprovechar la última estimación por proyecto.</td><td>La habilitación depende de configuración. Miembros actuales y cifras antiguas pueden cambiar. Congelar el alcance al cerrar un informe y especificar cálculos ausentes o versiones mixtas.</td></tr>
+<tr><th>Publicación y difusión<small>/p/[slug] · /groups/[slug] · /events/[slug] · /widget</small></th><td>Galería, créditos, historia, tarjetas y vistas públicas. Perfil y grupo tienen widgets. La galería pública ya excluye proyectos sin publicar.</td><td>Introducir una URL estable para etiquetas duraderas. Resolver al último destino autorizado y mostrar retirada sin exponer la versión anterior. Revisar también copias y enlaces directos a medios.</td></tr>
+<tr><th>Intercambio<small>/api/explore/projects · /api/mcp</small></th><td>Hay consultas públicas para explorar y un MCP interno con lecturas y escritura opcional. Se pueden reutilizar validaciones y lógica de acceso del servidor.</td><td>Crear una lista explícita de campos por destinatario. Evitar exponer el MCP como API de socios. Reintentos por destinatario y revisión, con registro de retirada y caducidad.</td></tr>
+</tbody></table></div>
+<article id="ejemplo" tabindex="-1" class="example">
+<div class="eyebrow">Ejercicio comprobado con datos sintéticos</div><h3>Una etiqueta, tres bolsos y dos pesos distintos</h3>
+<p>Por bolso se aprovecha el 50 % de dos prendas de 300 g. Cada bolso acabado pesa 340 g. La función de Tracker aplica los factores al peso final cuando está disponible y usa el textil aprovechado como base alternativa cuando falta.</p>
+<div class="figures"><div><strong>0,90 kg</strong>Textil recuperado<small>3 × 2 × 300 g × 50 %</small></div><div><strong>1,02 kg</strong>Peso final total<small>3 × 340 g</small></div><div><strong>22,746 kg</strong>CO₂e evitado estimado<small>1,02 × 22,3 kg CO₂e/kg</small></div><div><strong>24.276 L</strong>Agua evitada estimada<small>1,02 × 23.800 L/kg</small></div></div>
+<p><b>Reparación.</b> Al reparar dos prendas de 200 g, la función usa 0,40 kg y estima 8,92 kg de CO₂e y 9.520 L de agua evitados. El supuesto es que las piezas iban a desecharse. No acredita su destino alternativo ni la duración adicional.</p>
+<p class="hint">Resultados de calculateProductImpact y calculateRepairImpact con factores predeterminados del código, no una lectura de los factores activos en producción. Una versión de metodología identifica el cálculo. Al editar, Tracker puede sobrescribir el cálculo de esa misma versión. Para mantener un historial completo se necesita una revisión por publicación.</p>
+</article>
+<h3>Cómo lo entregaría a un tercero</h3>
+<p>Ejemplo conceptual de un fichero de intercambio RIVED para los tres bolsos. Los nombres de campos son una propuesta. La versión publicada, el identificador público persistente y el permiso específico de exportación requerirían desarrollo.</p>
+<pre aria-label="Ejemplo de proyección pública" tabindex="0">{
+  "scope": "project", "revision": 1, "units": 3,
+  "activity": "UPCYCLING", "recoveredTextileKg": 0.9,
+  "basis": { "finishedKg": 1.02, "source": "illustrative" },
+  "avoidedEstimate": { "co2eKg": 22.746, "waterL": 24276 },
+  "method": "rived-upcycling-2026.1",
+  "unverified": ["fiberComposition", "countryOfManufacture"]
+}</pre>
+<p class="note">El fichero conservaría la procedencia de cada dato y los permisos aplicables. Los valores ausentes se declaran desconocidos. No se sustituye una incógnita por cero ni se crea un GTIN a partir de un slug. <a href="#textil">Consultar el cruce textil →</a></p>
+</section>
+<section class="page wrap reading" id="textil" aria-label="Datos textiles" hidden>
+<div class="kicker"><b>03</b>Compatibilidad de datos</div><h2 class="display">Qué información se puede reutilizar</h2>
+<p class="intro">De los 60 campos de la plantilla textil de TracePass, tres admiten una propuesta a partir del proyecto. Ninguno se debería publicar automáticamente. El valor diferencial de Tracker está en documentar intervenciones, materiales recuperados y el método de cálculo.</p>
+<div class="columns"><article><h3>TracePass · 60 campos</h3><p>El nombre, la categoría y la descripción pueden alimentar un borrador. El catálogo describe 12 categorías. La revisión consultada incluye 13 y la plantilla textil v2 marca cero campos obligatorios. Es una lista orientativa.</p><div data-refs="15"></div></article>
+<article><h3>TracePath · 7 requisitos</h3><p>El nombre es el candidato más cercano. Hay que aportar identificador de pasaporte, GTIN, SKU, marca, composición y origen. Las propiedades de huella y consumo tienen un significado distinto al de ahorro estimado.</p><div data-refs="8"></div></article>
+<article><h3>THREAD · 5 bloques</h3><p>Exige pasaporte, producto, lote, materiales y fabricación. Podemos sugerir nombre, fecha y cantidad si corresponden al lote. Faltan, entre otros, GTIN, código GPC, fibras, país, instalación y proceso.</p><div data-refs="16"></div></article></div>
+<div class="heading"><h3>Cruce de campos textiles</h3><button id="fieldExport"><span data-icon="download"></span>Exportar campos</button></div>
+<div class="controls fields"><label class="search"><span data-icon="search"></span><input id="fieldSearch" type="search" placeholder="Buscar un campo o un dato de Tracker…" aria-label="Buscar campos textiles"></label><select id="mapStatus" aria-label="Disponibilidad en Tracker"></select><select id="ont" aria-label="Relación con CIRPASS-2"></select><button id="resetFields">Restablecer</button></div>
+<div class="summary"><span role="status" id="fcount"></span></div>
+<p class="hint">La correspondencia con CIRPASS-2 procede del <a href="https://github.com/malinoto/tracepass-dpp-schemas/blob/3a6cd7ce0ed8986b72c7b47296c624366af7615e/alignment/cirpass2-textile.md">cruce publicado por TracePass</a>. Cuatro correspondencias son exactas, 21 requieren estructura y 35 carecen de término en esa revisión. El diagnóstico de Tracker es propio y se refiere al esquema, no al porcentaje de datos completos en producción.</p>
+<div class="scroll"><table class="matrix cross"><thead><tr><th>Concepto y clave</th><th>Situación en Tracker</th><th>Fuente necesaria o criterio de revisión</th><th>En la ontología CIRPASS</th></tr></thead><tbody id="fieldRows"></tbody></table></div>
+<p id="noFields" class="empty" hidden>No hay campos para estos filtros. Prueba otra combinación.</p>
+</section>
+<section class="page wrap reading" id="infra" aria-label="Infraestructura" hidden>
+<div class="kicker"><b>04</b>Hetzner y Coolify</div><h2 class="display">Qué cabe en la arquitectura actual</h2>
+<p class="intro">El primer piloto puede funcionar dentro de Tracker. Reservaría el servidor compartido para la aplicación y sus tareas pequeñas. Antes de sumar servicios persistentes hay que medir los picos del servidor, incluidos los despliegues.</p>
+<div class="process"><div><b>Interfaz</b>Next.js 16.4.6 y React 19.2.4. App Router, TypeScript y Zod 4.</div><div><b>Aplicación</b>Node 22 configurado en Railpack. Prisma 6.19.x y procesos de imágenes y vídeo.</div><div><b>Persistencia</b>PostgreSQL 16 privado y medios en almacenamiento compatible con S3. Keycloak aparte.</div><div><b>Operación</b>Coolify en Hetzner, Traefik, compilación en servidor y despliegues manuales.</div></div>
+<h3>Seis escenarios de despliegue</h3>
+<p>Selecciona un grupo para ver sus proyectos. La clasificación corresponde a la vía estudiada, que puede consistir en aprovechar una parte. Probar una idea de interfaz suele ser más barato que operar el producto original.</p>
+<div class="scroll"><table class="matrix"><thead><tr><th>Vía técnica</th><th>Uso en RIVED</th><th>Qué exige</th><th>Decisión</th></tr></thead><tbody id="deployRows"></tbody></table></div>
+<h3>Cuánto trabajo supone</h3><p>Rangos orientativos en días-persona para una prueba técnica aislada, con ejemplos disponibles, sin contratación ni puesta en producción. La complejidad describe la vía propuesta. La prioridad incorpora además el valor para el usuario y la dependencia de socios.</p>
+<div class="columns four" id="effortScale"></div>
+<h3>Arquitectura de la primera prueba</h3>
+<div class="lead">
+<div><h4>Dentro de Next.js</h4><p>Una función de servidor comprueba estado y permisos y crea una copia con los campos permitidos. El mismo documento alimenta ficha, descarga JSON y adaptador ZIP. Zod comprueba el contrato local. Los esquemas externos se validan aparte con soporte explícito de su versión.</p>
+<p>Para la primera demostración, usar /p/[slug] y una etiqueta de prueba. Antes de imprimir una tirada, conservar un identificador público persistente, revisión, fecha, fuente y criterio de retirada. Al archivar, invalidar el destino y separar la disponibilidad de los adjuntos.</p>
+<p>Si la descarga interfiere con la web, pasar a un trabajo asíncrono con estado, identificador de reintento y vencimiento, dentro de PostgreSQL. Un proceso separado puede generar el archivo por flujo y guardarlo temporalmente en un depósito privado.</p></div>
+<div class="steps"><h4>Fuera de la ruta de publicación</h4><p>Separar validadores, conversores y conectores de red. Un fallo de tercero debe poder reintentarse y no impedir que la persona guarde su proyecto.</p><p>Usar datos sintéticos en staging, URL de destino permitida, límites de tiempo y tamaño y credenciales acotadas por servicio. Ningún socio necesita acceso SQL directo.</p><p>El recurso de identidad está separado. No tocar el inicio de sesión para probar un QR, una exportación o una declaración local.</p></div>
+</div>
+<h3>Qué medir antes de compartir el servidor</h3>
+<div class="scroll"><table class="matrix"><thead><tr><th>Prueba propuesta</th><th>Cómo decidir</th><th>Qué hacer si falla</th></tr></thead><tbody>
+<tr><th>Capacidad base</th><td>Observar siete días de CPU, RAM, disco, E/S, conexiones, latencia p95 y reinicios. Incluir una compilación y una generación de vídeo. Documentar diferencias entre staging y producción.</td><td>Si faltan datos o no hay holgura en los picos, aplazar servicios permanentes. La guía no acredita vCPU ni RAM libres.</td></tr>
+<tr><th>Exportaciones</th><td>Ensayar 1, 5 y 10 descargas concurrentes con datos sintéticos. El límite de carga del formulario es 40 MiB totales y 15 archivos. Diez lotes al límite equivalen a 400 MiB de entradas antes de procesar. Es volumen, no una predicción de RAM.</td><td>Como umbral propio, detener si la latencia p95 de lectura sube más del 10 %, hay falta de memoria o fallos de salud. Limitar concurrencia y pasar a procesamiento en segundo plano.</td></tr>
+<tr><th>Persistencia y recuperación</th><td>La guía local documenta copias en el mismo servidor. Confirmar la situación actual, definir retención por destinatario y ensayar restauración externa de base y archivos. Medir tiempo hasta recuperar la etiqueta.</td><td>No prometer disponibilidad prolongada mientras no se haya probado restauración fuera del servidor y una estrategia de retirada.</td></tr>
+<tr><th>Servicio nuevo</th><td>Aplicar límites por contenedor, almacenamiento separado y comprobaciones de salud. Como criterio inicial, conservar al menos 30 % de RAM libre o recuperable en el pico medido. Comparar el coste mensual de infraestructura, egreso, soporte y guardias con el beneficio del piloto.</td><td>Retirar el servicio sin afectar a Tracker o aislarlo en otro servidor. Si necesita una red externa, pedir entorno y costes al socio antes de provisionar.</td></tr>
+</tbody></table></div>
+<p class="note">La plataforma identificada es Coolify. Estos límites son propuestas de aceptación, no requisitos del proveedor. Se revisó la documentación de <a href="https://coolify.io/docs/applications/configuration/resource-limits">límites y métricas de Coolify</a> y <a href="https://coolify.io/docs/services/configuration/docker-compose">servicios Compose</a>. No se desplegó software ni se midió el servidor real.</p>
+</section>
+<section class="page wrap reading" id="fuentes" aria-label="Fuentes y método" hidden>
+<div class="kicker"><b>05</b>Lectura crítica</div><h2 class="display">Fuentes y método</h2>
+<p class="intro">La captura del 29 de diciembre de 2026 fija el alcance. El <a href="https://cirpass2.eu/open-source-dpp-catalogue/">catálogo OpenDPP de CIRPASS-2</a> es un directorio para explorar soluciones. La inclusión de un proyecto no implica respaldo, certificación ni vigencia.</p>
+<h3>De 58 tarjetas a 56 análisis</h3>
+<p>Se numeraron de izquierda a derecha y de arriba abajo. <a href="https://cirpass2.eu/open-source-dpp-catalogue/?_s=transpareo">Las fichas 12 y 14</a> apuntan al mismo Transpareo con distinto detalle. Las 27 y 55, rotuladas como «Spehereon DID-JWT», se estudian juntas por nombre y función. Sus etiquetas técnicas difieren y no se ha demostrado una segunda implementación. Las 56 filas son unidades de análisis, no un recuento de repositorios únicos.</p>
+<div data-refs="12 27"></div>
+<h3>Cómo se tomó cada decisión</h3>
+<div class="columns"><article><h4>Encaje de producto</h4><p>Se contrastó la tarea de quien crea, coordina, compra o recibe un informe con la información que ya conserva Tracker. Se favorece una prueba reversible que tenga un destinatario y un resultado medible.</p></article>
+<article><h4>Viabilidad técnica</h4><p>Se revisaron fuentes de los proyectos, documentación, esquemas y ejemplos de despliegue. Los requisitos no publicados, el rendimiento, el coste y la compatibilidad efectiva de versiones siguen pendientes de ensayo.</p></article>
+<article><h4>Confianza en la fuente</h4><p>Directa indica documentación o código del proyecto identificado. Parcial señala un vínculo ambiguo, una familia o varios componentes. Documental indica una copia pública o página del autor sin revisión fijada. La captura por sí sola no contiene los destinos de los botones.</p></article></div>
+<p><b>Prioridad.</b> Probar ahora aporta valor con el modelo actual o ilustra una decisión inmediata. Con socio depende de demanda, un contrato de datos o un receptor. Referencia aporta patrones a estudiar. Posponer refleja duplicación, dependencia operativa o falta de un caso actual. Una prueba técnica sencilla puede tener prioridad baja.</p>
+<p><b>Licencias y vigencia.</b> La ficha compara la etiqueta original y la licencia detectada en el repositorio de referencia o declarada por el editor. La fecha de actividad es el último envío reportado por GitHub al consultar, no una entrega estable. Un repositorio histórico puede haber migrado. Confirmar archivo LICENSE, subcomponentes, avisos y versión antes de distribuir, alojar o adaptar código, en especial si hay copyleft o discrepancias.</p>
+<details class="caveats"><summary>Qué enlaces y licencias conviene reconfirmar</summary>
+<p>Se consultaron 49 referencias directas, 6 correspondencias parciales y 1 documental. La evidencia mira el proyecto público más cercano a la descripción. No prueba adónde dirigía cada botón del catálogo.</p>
+<ul><li>Validar el fork de Keycloak, la segunda ficha DID-JWT y la variante de TrustBloc Wallet. En TrustBloc integral y VCC se identificaron componentes relacionados. El repositorio de Spherity conserva un estudio, sin despliegue reproducible.</li>
+<li>En OpenDPP OKF se consultaron la página pública indexada y el sitio del editor. La API de GitHub no devolvió el repositorio. No asumir que sigue descargable.</li>
+<li>Los archivos de licencia del <a href="https://github.com/energywebfoundation/ddhub-message-broker/blob/93a66262ccca67c6d1281cfd3459ac12bfcb9ab7/LICENSE">broker</a> y la <a href="https://github.com/energywebfoundation/ddhub-client-gateway/blob/06b113bec86832d1f160ab29a09bf9c6b5a79978/LICENSE">pasarela DDHUB</a> muestran GPL v3 en la revisión consultada. El catálogo indica MIT. Confirmar la versión concreta antes de reutilizarlos.</li></ul>
+<div data-refs="17 20 27 35 42 43 54 52 53"></div></details>
+<h3>Qué se sabe sobre pasaportes textiles</h3>
+<p>El <a href="https://eur-lex.europa.eu/legal-content/ES/ALL/?uri=CELEX%3A02024R1781-20240628">Reglamento (UE) 2024/1781, artículos 9 a 11</a> establece el marco del pasaporte digital de producto (DPP). El alcance de modelo, lote o artículo y los datos específicos dependen de la norma aplicable. La <a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/textile-apparel_en">Comisión Europea</a> sitúa la adopción prevista del acto delegado de prendas textiles en el cuarto trimestre de 2027, sujeta a cambios. No es una fecha general de obligación.</p>
+<p>La propuesta es un expediente voluntario de circularidad. Que un JSON sea válido, un QR funcione o una firma sea correcta no demuestra el origen declarado ni el cumplimiento sectorial. Revisar separadamente información pública, autorización de redistribución, conservación y requisitos por mercado. Aplicar <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679">minimización y finalidad de datos</a> en cada intercambio.</p>
+<h3>Referencias de Tracker V2</h3>
+<p>El estudio contrasta el catálogo con el modelo de proyectos, los flujos de publicación y los cálculos de Tracker V2 revisados en diciembre de 2026. La configuración de referencia puede diferir del entorno desplegado. El análisis se limita al diseño del sistema y a ejemplos sintéticos.</p>
+<p><a href="https://tracker.rived.community/methodology">Metodología pública de Tracker</a> · <a href="../qr-expediente/index.html">Propuesta de etiqueta y expediente</a></p>
+<h3>Glosario de lectura</h3>
+<dl class="glossary">
+<dt>GTIN y GS1 Digital Link</dt><dd>Una referencia comercial y una forma estándar de expresarla en una URL junto con otros datos. Un QR también puede contener un enlace web corriente. <a href="https://ref.gs1.org/standards/digital-link/uri-syntax/">Sintaxis GS1</a>.</dd>
+<dt>VC y DID</dt><dd>Una credencial verificable contiene afirmaciones de un emisor. Un identificador descentralizado permite localizar información de identidad según un método. Ver <a href="https://www.w3.org/TR/vc-data-model-2.0/">VC 2.0</a> y <a href="https://www.w3.org/TR/did-core/">DID Core</a>.</dd>
+<dt>OID4VCI y OID4VP</dt><dd>Protocolos para emitir credenciales a una cartera y para presentarlas a quien necesita comprobarlas. Confirmar las versiones, empezando por <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html">OpenID4VCI 1.0</a>.</dd>
+<dt>Esquema y ontología</dt><dd>Un esquema permite validar la forma de un dato. Una ontología define significado y relaciones. JSON-LD enlaza términos, RDF los representa como grafo y SHACL expresa restricciones. Ver la <a href="https://github.com/CIRPASS-2/ontologie-textiles">ontología textil de CIRPASS-2</a>.</dd>
+<dt>UNTP y AAS</dt><dd>UNTP describe declaraciones y sucesos de trazabilidad. AAS organiza datos de activos industriales en submodelos. Conviene acordar primero cuál sabe leer el receptor.</dd>
+<dt>API, CLI y SDK</dt><dd>Interfaz para conectar sistemas, herramienta por línea de comandos y biblioteca o conjunto de desarrollo. Una especificación OpenAPI describe operaciones que otro software debe implementar.</dd>
+</dl>
+<h3>Índice de fuentes por ficha</h3><p class="hint">Los enlaces externos requieren conexión. Cada detalle incluye la limitación relevante, la revisión consultada cuando se pudo fijar y pruebas adicionales. En el caso de OpenDPP OKF se conserva el enlace histórico junto al del editor.</p>
+<div class="scroll"><table class="matrix resources"><thead><tr><th>Nº</th><th>Ficha del estudio</th><th>Fuentes primarias o relacionadas</th><th>Evidencia</th></tr></thead><tbody id="sourceRows"></tbody></table></div>
+</section>
+
+</main>
+<footer><div class="wrap foot"><b>RIVED Tracker V2 · Investigación de producto</b><span>29 de diciembre de 2026 · <a href="#fuentes">Alcance y fuentes</a></span><a id="topLink" href="#content">Volver arriba ↑</a></div></footer>
+<dialog id="detail" aria-labelledby="modalHeading"><div class="dialogHead"><span class="eyebrow" id="modalMeta"></span><button aria-label="Cerrar" id="close" class="bare" autofocus><span data-icon="close"></span></button></div><div id="modalBody"></div></dialog>
+<noscript>Para consultar y filtrar el catálogo, abre este archivo en un navegador con JavaScript habilitado. Todo el contenido se incluye en el archivo.</noscript>
+<script id="records" type="application/json">
+[
+ {
+  "id": 1,
+  "name": "OwnYourData DPP Conformance Toolkit",
+  "phase": "2",
+  "role": "I",
+  "kind": "BWF",
+  "area": "QXP",
+  "effort": "2",
+  "host": "2",
+  "tech": "Ruby · Python · REST · Docker · SHACL",
+  "action": "Comprobar el enlace como lo haría un visitante",
+  "desc": "dpplint obtiene un pasaporte desde su identificador o recibe JSON. dpp-criteria publica las reglas y dpp-validator ejecuta pruebas de servicio. Distingue resultados negativos de pruebas omitidas.",
+  "fit": "Aplicarlo en pruebas a una futura vista estructurada de /p/[slug]. Comparar la URL anónima con el documento exportado y mostrar el motivo de cada fallo al editor.",
+  "risk": "La página HTML actual no promete ese contrato. Un POST omite las pruebas de resolución. El resultado depende de la versión de las reglas y no acredita cumplimiento.",
+  "test": "Probar una URL pública sintética, una retirada y un JSON incompleto en un contenedor aislado. Exigir tres diagnósticos distinguibles y guardar la versión del comprobador.",
+  "url": "https://github.com/OwnYourData/dpplint",
+  "links": [
+   [
+    "Revisión f5adcda",
+    "https://github.com/OwnYourData/dpplint/tree/f5adcda36b3fab1d89f219a7617ef12bc4061492"
+   ],
+   [
+    "Criterios versionados",
+    "https://github.com/OwnYourData/dpp-criteria"
+   ],
+   [
+    "Validador de servicios",
+    "https://github.com/OwnYourData/dpp-validator"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-17",
+  "evidence": "Directa",
+  "cat": "Other",
+  "cards": [
+   1
+  ]
+ },
+ {
+  "id": 2,
+  "name": "OwnYourData DPP Service + DPP Manager",
+  "phase": "2",
+  "role": "V",
+  "kind": "BW",
+  "area": "PXGOQ",
+  "effort": "3",
+  "host": "2",
+  "tech": "Ruby on Rails · PostgreSQL · OpenAPI · cliente de escritorio",
+  "action": "Comparar un servicio de emisión externo",
+  "desc": "Da de alta, versiona, sirve y finaliza pasaportes. El Manager es el cliente del operador. El servicio publica un modelo de API y políticas de lectura por atributo.",
+  "fit": "Una organización que emite en nombre de un taller enviaría una copia seleccionada del proyecto. Mantener el ID externo, la revisión y el estado de sincronización en Tracker y dejar las ediciones en un único sistema.",
+  "risk": "El autor lo identifica como software de investigación. El registro europeo no está conectado en el código consultado. El histórico de accesos depende de la base. Faltan mandato del emisor e identificador persistente.",
+  "test": "Crear, modificar y retirar un ejemplo en su propia base en staging. Verificar qué sigue visible como visitante y qué ocurre al reintentar un envío.",
+  "url": "https://github.com/OwnYourData/dpp-service-public",
+  "links": [
+   [
+    "Revisión 71f1f5f",
+    "https://github.com/OwnYourData/dpp-service-public/tree/71f1f5fca769e5e778f0d4f5e63ef1644e0a0c2f"
+   ],
+   [
+    "Limitaciones del servicio",
+    "https://github.com/OwnYourData/dpp-service-public#open-items-before-production-use"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-16",
+  "evidence": "Directa",
+  "cat": "Full Digital Product Passport",
+  "cards": [
+   2
+  ]
+ },
+ {
+  "id": 3,
+  "name": "DIDlint",
+  "phase": "3",
+  "role": "T",
+  "kind": "BWF",
+  "area": "UX",
+  "effort": "2",
+  "host": "2",
+  "tech": "Ruby · JSON-LD · SHACL · Docker",
+  "action": "Diagnosticar identificadores de socios",
+  "desc": "Resuelve identificadores descentralizados o valida un documento proporcionado. Aplica reglas de estructura y comprueba el contexto JSON-LD por separado.",
+  "fit": "Útil en el alta técnica de una entidad que ya tenga un DID. Vincular el resultado a la configuración del emisor de la organización, fuera del perfil personal.",
+  "risk": "Una estructura válida no demuestra que la persona controle el identificador ni que el taller esté autorizado. La resolución remota añade dependencia de red.",
+  "test": "Con un socio, contrastar un documento válido y otro sin contexto en modo local. Mostrar el campo que debe corregir sin bloquear el acceso normal a Tracker.",
+  "url": "https://github.com/OwnYourData/didlint",
+  "links": [
+   [
+    "Revisión a5ee1ff",
+    "https://github.com/OwnYourData/didlint/tree/a5ee1ff74501c652ac0972505cedfd364ea8d7a4"
+   ],
+   [
+    "DID Core",
+    "https://www.w3.org/TR/did-core/"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-11-27",
+  "evidence": "Directa",
+  "cat": "DID Resolver",
+  "cards": [
+   3
+  ]
+ },
+ {
+  "id": 4,
+  "name": "SOyA · Semantic Overlay Architecture",
+  "phase": "3",
+  "role": "T",
+  "kind": "DFB",
+  "area": "MIPX",
+  "effort": "2",
+  "host": "0",
+  "tech": "YAML · RDF · SHACL · CLI · Ruby",
+  "action": "Separar captura, vocabulario y validación",
+  "desc": "Define una estructura base con capas para describir, validar, transformar o presentar los mismos datos. Dispone de herramienta de línea de comandos y repositorio opcional.",
+  "fit": "Modelar peso, unidad, origen y etiqueta traducida una sola vez. Comparar una capa para formularios de creador y otra para el fichero que recibe un socio.",
+  "risk": "Mantener además reglas Zod y formularios manuales duplicaría mantenimiento. Incorporar RDF solo si hay un consumidor que lo requiera.",
+  "test": "Expresar una regla sobre gramos y otra sobre porcentaje. Comparar errores con los actuales en seis casos límite antes de pensar en alojar el repositorio.",
+  "url": "https://github.com/OwnYourData/soya",
+  "links": [
+   [
+    "Revisión 077b704",
+    "https://github.com/OwnYourData/soya/tree/077b7049a64634f50c080179a987674f066ca043"
+   ],
+   [
+    "Licencia",
+    "https://github.com/OwnYourData/soya/blob/077b7049a64634f50c080179a987674f066ca043/LICENSE"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-11-07",
+  "evidence": "Directa",
+  "cat": "Ontology",
+  "cards": [
+   4
+  ]
+ },
+ {
+  "id": 5,
+  "name": "OYDID · Own Your Decentralized Identifier",
+  "phase": "4",
+  "role": "D",
+  "kind": "LB",
+  "area": "UGX",
+  "effort": "3",
+  "host": "4",
+  "tech": "did:oyd · Ruby · JSON-LD · registro público",
+  "action": "Evaluar identidad persistente de una entidad",
+  "desc": "Su método enlaza el identificador a un documento y sus cambios a un registro público para localizar la versión vigente. Ofrece utilidades de gestión y resolución.",
+  "fit": "Solo tendría sentido para una entidad que firma declaraciones fuera de RIVED. Conservar separado el inicio de sesión de Keycloak y el identificador de la entidad.",
+  "risk": "Hay que acordar qué métodos entiende el receptor y quién rota, recupera o revoca las claves. No introducir datos de personas en el registro.",
+  "test": "Pedir a un receptor que resuelva la identidad de una organización ficticia tras un cambio de responsable. Sin receptor compatible, cerrar la exploración.",
+  "url": "https://github.com/OwnYourData/oydid",
+  "links": [
+   [
+    "Revisión e1eaed3",
+    "https://github.com/OwnYourData/oydid/tree/e1eaed3f4ec1209b2d4002b04fe51386518f9175"
+   ],
+   [
+    "Licencia",
+    "https://github.com/OwnYourData/oydid/blob/e1eaed3f4ec1209b2d4002b04fe51386518f9175/LICENSE"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-08",
+  "evidence": "Directa",
+  "cat": "DID",
+  "cards": [
+   5
+  ]
+ },
+ {
+  "id": 6,
+  "name": "DPP-core by Odal Node",
+  "phase": "1",
+  "role": "T",
+  "kind": "LF",
+  "area": "IRMX",
+  "effort": "2",
+  "host": "0",
+  "tech": "Rust · JSON Schema · Wasm · dpp-calc",
+  "action": "Hacer reproducible cada estimación",
+  "desc": "Bibliotecas sin servidor para datos, reglas, firmas y exportación. dpp-calc separa parámetros, proveedor de factores y justificante de cálculo. Incluye modelos de huella y reparabilidad con ámbitos distintos.",
+  "fit": "Aplicar el patrón en TypeScript a ProductImpactSnapshot. Guardar entradas usadas, unidad, fuente del peso, factor, versión y redondeo por revisión. Conservar la fórmula RIVED.",
+  "risk": "Huella de fabricación y emisiones evitadas responden a preguntas distintas. Su índice reglado de reparabilidad cubre teléfonos y tabletas. Los factores de inventario no vienen incluidos. El soporte Wasm de ciertas reglas no convierte dpp-calc en paquete para Node.",
+  "test": "Recalcular una transformación y una reparación después de cambiar el catálogo. Las cifras históricas deben reproducirse con las entradas originales. Evaluar Rust aparte si se necesita exportar AAS.",
+  "url": "https://github.com/odal-node/dpp-core",
+  "links": [
+   [
+    "Revisión d909cb3",
+    "https://github.com/odal-node/dpp-core/tree/d909cb382776f2ba1e39907b7e3268b3d0eb5b17"
+   ],
+   [
+    "Cálculos y límites",
+    "https://github.com/odal-node/dpp-core/blob/d909cb382776f2ba1e39907b7e3268b3d0eb5b17/crates/dpp-calc/README.md"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-29",
+  "evidence": "Directa",
+  "cat": "Interoperability Frameworks",
+  "cards": [
+   6
+  ]
+ },
+ {
+  "id": 7,
+  "name": "Open DPP Packager by Minespider",
+  "phase": "1",
+  "role": "I",
+  "kind": "LF",
+  "area": "PXOGI",
+  "effort": "2",
+  "host": "1",
+  "tech": "TypeScript · Node.js · CLI · JSON Schema · ZIP",
+  "action": "Entregar un expediente descargable",
+  "desc": "La biblioteca crea y lee un ZIP con manifiesto, documentos, recursos y relaciones. Valida referencias e integridad y admite exportación por flujos. El primer perfil específico es para baterías.",
+  "fit": "Proyectar ProductProduction, fotografías autorizadas y cálculo fechado a PassportExportInput. Usar extensiones con espacio de nombres propio para métricas RIVED. Empezar por descarga del responsable.",
+  "risk": "El registro de paquetes es GitLab. Confirmar versión, límites y perfil neutro en Node 22. Empaquetar no resuelve permisos, veracidad, importación ni validez textil. Una copia descargada no se puede retirar a distancia.",
+  "test": "Exportar dos ejemplos sin datos personales. Abrirlos fuera de RIVED, cambiar un adjunto y comprobar que el validador avisa. Si obliga a simular una batería, conservar JSON propio.",
+  "url": "https://gitlab.com/minespider/dpp-package.minespider.com",
+  "links": [
+   [
+    "README técnico",
+    "https://gitlab.com/minespider/dpp-package.minespider.com/-/raw/main/README.md"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "",
+  "evidence": "Directa",
+  "cat": "Interoperability Frameworks",
+  "cards": [
+   7
+  ]
+ },
+ {
+  "id": 8,
+  "name": "TracePath DPP Open Schemas",
+  "phase": "1",
+  "role": "A",
+  "kind": "DF",
+  "area": "MPQX",
+  "effort": "1",
+  "host": "0",
+  "tech": "JSON Schema 2020-12 · Python · GS1",
+  "action": "Detectar datos ausentes antes de exportar",
+  "desc": "Esquemas iniciales de moda y calzado, con una utilidad Python para un subconjunto de enlaces GS1. El textil exige siete propiedades de primer nivel, entre ellas composición, GTIN, SKU y origen.",
+  "fit": "Mapear name a product_name cuando describa el artículo. En una vista de preparación señalar por separado marca, país, fibras, identificadores y emisor. Validar en TypeScript o en pruebas, sin introducir Python en producción.",
+  "risk": "utilizationPercent mide aprovechamiento de una entrada. Copiarlo a porcentaje de fibra falsearía el dato. El esquema limita cada porcentaje pero deja la suma al programa. La utilidad de URI cubre solo algunos patrones.",
+  "test": "Probar fibras 70 + 40, una marca desconocida y un proyecto con tres unidades. Bloquear el envío incompatible, conservar el borrador y explicar cada campo vacío.",
+  "url": "https://github.com/TracePath-eu/tracepath-dpp-open-schemas",
+  "links": [
+   [
+    "Revisión 19a9cb4",
+    "https://github.com/TracePath-eu/tracepath-dpp-open-schemas/tree/19a9cb4aefdae0a87dff9d6939fb2b95b8633cba"
+   ],
+   [
+    "Esquema textil",
+    "https://github.com/TracePath-eu/tracepath-dpp-open-schemas/blob/19a9cb4aefdae0a87dff9d6939fb2b95b8633cba/schemas/textile_fashion_dpp.json"
+   ],
+   [
+    "Validador parcial",
+    "https://github.com/TracePath-eu/tracepath-dpp-open-schemas/blob/19a9cb4aefdae0a87dff9d6939fb2b95b8633cba/validators/gs1_digital_link_validator.py"
+   ],
+   [
+    "Licencia",
+    "https://github.com/TracePath-eu/tracepath-dpp-open-schemas/blob/19a9cb4aefdae0a87dff9d6939fb2b95b8633cba/LICENSE"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-09-02",
+  "evidence": "Directa",
+  "cat": "Ontology",
+  "cards": [
+   8
+  ]
+ },
+ {
+  "id": 9,
+  "name": "Eclipse BaSyx DPP API",
+  "phase": "3",
+  "role": "V",
+  "kind": "B",
+  "area": "XPOM",
+  "effort": "3",
+  "host": "3",
+  "tech": "Go · REST · AAS · PostgreSQL 16+ · OIDC",
+  "action": "Publicar hacia un gemelo digital industrial",
+  "desc": "Ofrece una API de pasaportes sobre Asset Administration Shell, el modelo de activo y submodelos usado en industria. El conjunto BaSyx gestiona repositorios, descubrimiento y servicios auxiliares.",
+  "fit": "Si un comprador ya usa AAS, traducir una producción y sus materiales a los submodelos que especifique. Mantener la edición y la metodología en Tracker.",
+  "risk": "Compartir versión de PostgreSQL facilita la operación, pero BaSyx necesita su propio esquema, configuración y permisos. El contrato de submodelos depende del socio.",
+  "test": "Pedir un AAS de ejemplo. Probar solo el servicio y dependencias que necesite ese escenario, y verificar que el receptor recupera unidad, origen y revisión.",
+  "url": "https://github.com/eclipse-basyx/basyx-go-components",
+  "links": [
+   [
+    "Revisión 0b42596",
+    "https://github.com/eclipse-basyx/basyx-go-components/tree/0b425960855a36dae39eaf6b0428a9bcf6f96744"
+   ],
+   [
+    "Configuración",
+    "https://wiki.basyx.org/en/latest/content/user_documentation/basyx_components/go/dpp_api/setup.html"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "MIT",
+  "repoLic": "MIT",
+  "archived": false,
+  "push": "2026-12-29",
+  "evidence": "Directa",
+  "cat": "Full Digital Product Passport",
+  "cards": [
+   9
+  ]
+ },
+ {
+  "id": 10,
+  "name": "OpenEPCIS Digital Link Toolkit",
+  "phase": "2",
+  "role": "I",
+  "kind": "LBF",
+  "area": "QXMP",
+  "effort": "2",
+  "host": "2",
+  "tech": "Java · Quarkus · REST · CLI · GS1",
+  "action": "Validar códigos de marcas que ya usan GS1",
+  "desc": "Convierte identificadores entre notación EPC y URI de GS1 Digital Link, valida reglas como el dígito de control y genera códigos QR. No es un repositorio de sucesos EPCIS.",
+  "fit": "En el alta de un lote de una marca, guardar identificador recibido y representación normalizada. Invocar la herramienta por lotes o por HTTP aparte de Next.js.",
+  "risk": "No asigna un GTIN a un creador. El sufijo de una URL de Tracker no es un número de serie GS1. La compilación indicada usa Java 25 y Maven, ajenos a Railpack actual.",
+  "test": "Con identificadores de prueba del socio, convertir en ambos sentidos, rechazar un dígito erróneo y distinguir dos seriales del mismo producto. Para un enlace RIVED basta un QR web.",
+  "url": "https://github.com/openepcis/openepcis-epc-digitallink-translator",
+  "links": [
+   [
+    "Revisión 3448ed1",
+    "https://github.com/openepcis/openepcis-epc-digitallink-translator/tree/3448ed10406b9b3b3d24fd4ee0413aca7303d35e"
+   ],
+   [
+    "Sintaxis GS1",
+    "https://ref.gs1.org/standards/digital-link/uri-syntax/"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-18",
+  "evidence": "Directa",
+  "cat": "ID",
+  "cards": [
+   10
+  ]
+ },
+ {
+  "id": 11,
+  "name": "TracePass DPP-VC Profile",
+  "phase": "2",
+  "role": "A",
+  "kind": "D",
+  "area": "XPGI",
+  "effort": "2",
+  "host": "0",
+  "tech": "JSON-LD · JSON Schema · UNTP · W3C VC",
+  "action": "Traducir campos a declaraciones de un emisor",
+  "desc": "Genera contextos y esquemas de credencial por categoría sobre UNTP. Distingue vocabulario existente, términos propios y referencias normativas.",
+  "fit": "Para un socio que reciba credenciales, mapear un subconjunto del expediente a datos con significado explícito. Distinguir al emisor del autor y citar la versión del cálculo.",
+  "risk": "El perfil aporta semántica. Faltan servicio de emisión, confianza, claves y estado de la credencial. No incorporar una cifra de ahorro como huella de producto.",
+  "test": "Resolver localmente los términos usados en un ejemplo textil, validar el esquema y pedir que dos receptores interpreten igual emisor, sujeto y unidad.",
+  "url": "https://github.com/malinoto/tracepass-dpp-vc",
+  "links": [
+   [
+    "Revisión e8ab4cf",
+    "https://github.com/malinoto/tracepass-dpp-vc/tree/e8ab4cf3dcd4c77a44fcbfef20d9a0ad5309e0ab"
+   ],
+   [
+    "Plantillas",
+    "https://github.com/malinoto/tracepass-dpp-schemas/blob/3a6cd7ce0ed8986b72c7b47296c624366af7615e/templates/textile.json"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-22",
+  "evidence": "Directa",
+  "cat": "Verifiable Credentials Schema",
+  "cards": [
+   11
+  ]
+ },
+ {
+  "id": 12,
+  "name": "Transpareo Time Machine",
+  "phase": "1",
+  "role": "U",
+  "kind": "W",
+  "area": "QRPW",
+  "effort": "2",
+  "host": "1",
+  "tech": "Web Component · TypeScript · manifiesto · EPCIS",
+  "action": "Mostrar cómo cambió una prenda",
+  "desc": "Visor web que interpreta versiones de un pasaporte, eventos y pruebas en el navegador. El usuario puede volver a un estado anterior y examinar su verificación.",
+  "fit": "En /p/[slug], ensayar un relato con antes, intervención, después y método. Aprovechar fotos de reparación y widgets. Para historial real, registrar revisiones de publicación y vincular cada intervención a una pieza.",
+  "risk": "El cálculo por metodología se actualiza y no conserva cada edición. No inventar fechas intermedias ni insignias de verificación. Para embeber el componente revisar GPL, formato y pruebas exigidas.",
+  "test": "Comparar la página actual con una secuencia hecha en RIVED. Pedir a cinco visitantes que distingan evidencia, estimación y autor. Exigir cuatro respuestas correctas sin ayuda.",
+  "url": "https://github.com/transpareo/transpareo-time-machine",
+  "links": [
+   [
+    "Revisión f88177d",
+    "https://github.com/transpareo/transpareo-time-machine/tree/f88177d7f949d4956bebdb71fae842b4c70d4f78"
+   ],
+   [
+    "Ejemplos",
+    "https://transpareo.com/en/transpareo-time-machine"
+   ],
+   [
+    "Doble ficha",
+    "https://cirpass2.eu/open-source-dpp-catalogue/?_s=transpareo"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "GPL-3.0",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-12-09",
+  "evidence": "Directa",
+  "cat": "Full Digital Product Passport",
+  "cards": [
+   12,
+   14
+  ]
+ },
+ {
+  "id": 13,
+  "name": "Open-dpp platform",
+  "phase": "2",
+  "role": "V",
+  "kind": "WB",
+  "area": "PGOXQ",
+  "effort": "3",
+  "host": "3",
+  "tech": "TypeScript · Vue · MongoDB · almacenamiento S3",
+  "action": "Comparar una plataforma de gestión completa",
+  "desc": "Plataforma web de pasaportes con modelos de datos, gestión y API. Su ejemplo local orquesta aplicación, MongoDB en réplica, RustFS, inicialización de depósitos y correo de prueba.",
+  "fit": "Probar como sistema de entrega a una marca que administra muchos artículos. Sincronizar una copia publicada y guardar el vínculo externo. Mantener creación, grupos y métricas en RIVED.",
+  "risk": "Se duplica la gestión de permisos, datos y borrado. El Compose está marcado para desarrollo y la licencia es AGPL. Compartir TypeScript no hace intercambiables Vue, React ni sus bases.",
+  "test": "Comparar con OwnYourData usando el mismo proyecto. Medir campos que hay que volver a introducir y si se puede retirar y recuperar la información sin intervención del proveedor.",
+  "url": "https://github.com/open-dpp/open-dpp",
+  "links": [
+   [
+    "Revisión b457de9",
+    "https://github.com/open-dpp/open-dpp/tree/b457de919ca4d60f05c968c547f9715c5e19498a"
+   ],
+   [
+    "Ejemplo Compose",
+    "https://github.com/open-dpp/open-dpp/blob/b457de919ca4d60f05c968c547f9715c5e19498a/docker-compose.yml"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "AGPL-3.0",
+  "repoLic": "AGPL-3.0",
+  "archived": false,
+  "push": "2026-12-29",
+  "evidence": "Directa",
+  "cat": "Full Digital Product Passport",
+  "cards": [
+   13
+  ]
+ },
+ {
+  "id": 15,
+  "name": "TracePass DPP Schemas",
+  "phase": "1",
+  "role": "A",
+  "kind": "D",
+  "area": "PMRIX",
+  "effort": "1",
+  "host": "0",
+  "tech": "JSON · plantillas multilingües · trazas normativas",
+  "action": "Crear una lista de preparación textil",
+  "desc": "Diccionario por sectores con campos, versiones, unidades y referencias. La revisión consultada tiene 13 categorías y una plantilla de textiles con 60 campos. Incluye un cruce propio con la ontología CIRPASS-2.",
+  "fit": "Derivar un formulario progresivo desde una copia fijada. Proponer nombre, categoría y descripción, pedir solo datos relevantes al receptor y mostrar qué requiere evidencia del taller o proveedor.",
+  "risk": "La captura cita 12 categorías. En la plantilla textil revisada ningún campo figura como obligatorio. Esto describe esa versión del conjunto de datos y no una obligación legal. Las fechas son indicativas.",
+  "test": "Usar el cruce de este informe con diez proyectos voluntarios. Medir cuántos campos aceptan sus autores sin editar, los minutos extra y las respuestas que solo puede dar el proveedor.",
+  "url": "https://github.com/malinoto/tracepass-dpp-schemas",
+  "links": [
+   [
+    "Revisión 3a6cd7c",
+    "https://github.com/malinoto/tracepass-dpp-schemas/tree/3a6cd7ce0ed8986b72c7b47296c624366af7615e"
+   ],
+   [
+    "Plantilla textil",
+    "https://github.com/malinoto/tracepass-dpp-schemas/blob/3a6cd7ce0ed8986b72c7b47296c624366af7615e/templates/textile.json"
+   ],
+   [
+    "Cruce con CIRPASS",
+    "https://github.com/malinoto/tracepass-dpp-schemas/blob/3a6cd7ce0ed8986b72c7b47296c624366af7615e/alignment/cirpass2-textile.md"
+   ],
+   [
+    "Ontología textil de CIRPASS-2",
+    "https://github.com/CIRPASS-2/ontologie-textiles/tree/68082e6443ea231467491ad9a4522475722d7646"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-22",
+  "evidence": "Directa",
+  "cat": "Full Digital Product Passport",
+  "cards": [
+   15
+  ]
+ },
+ {
+  "id": 16,
+  "name": "THREAD",
+  "phase": "1",
+  "role": "S",
+  "kind": "D",
+  "area": "MGOXP",
+  "effort": "2",
+  "host": "0",
+  "tech": "OpenAPI · JSON Schema · Astro · datos por lote",
+  "action": "Coordinar evidencias entre varios talleres",
+  "desc": "Especifica un pasaporte textil por lote y operaciones para aportes, invitaciones, completitud, publicación y sustitución. Define procedencia por campo. El repositorio publica documentación y contratos.",
+  "fit": "Probar un expediente compartido para una colección. ProductGroup sugiere colaboradores, el responsable invita a aportar una evidencia concreta y confirma los datos antes de publicar.",
+  "risk": "El esquema pide GTIN, lote, mercado, origen, fibras e instalaciones. Group y Event no prueban una cadena de suministro. La API descrita no viene como servicio listo para desplegar.",
+  "test": "Simular un lote con dos talleres y una corrección. Recuperar autor, fecha, evidencia y revisión por campo. Detener la exportación THREAD si no hay lote real o falta una etapa de fabricación.",
+  "url": "https://github.com/hestiatechnology/THREAD",
+  "links": [
+   [
+    "Revisión 8e4cea4",
+    "https://github.com/hestiatechnology/THREAD/tree/8e4cea4bee71db02f0be943089c1f8622d4d22f4"
+   ],
+   [
+    "Contrato por lote",
+    "https://github.com/hestiatechnology/THREAD/blob/8e4cea4bee71db02f0be943089c1f8622d4d22f4/public/schema.json"
+   ],
+   [
+    "Operaciones de API",
+    "https://github.com/hestiatechnology/THREAD/blob/8e4cea4bee71db02f0be943089c1f8622d4d22f4/public/openapi.yaml"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "MIT",
+  "repoLic": "MIT",
+  "archived": false,
+  "push": "2026-06-01",
+  "evidence": "Directa",
+  "cat": "Interoperability Frameworks",
+  "cards": [
+   16
+  ]
+ },
+ {
+  "id": 17,
+  "name": "OpenDPP Knowledge Bundle (OKF)",
+  "phase": "3",
+  "role": "T",
+  "kind": "D",
+  "area": "XPM",
+  "effort": "1",
+  "host": "0",
+  "tech": "Markdown · JSON · OpenAPI · JavaScript",
+  "action": "Documentar el contrato para otros equipos",
+  "desc": "Publica la API de OpenDPP como conceptos enlazados, uno por operación, esquema o notificación. Es documentación para personas y agentes y se genera desde una especificación.",
+  "fit": "Aplicar el patrón a los contratos de exportación y a las herramientas MCP. Describir ejemplos sintéticos, permisos, unidades permitidas y significado de errores.",
+  "risk": "Es distinto de open-dpp. El índice del editor y la página pública documentan el paquete, pero no se pudo fijar su revisión vía API. No dar acceso al MCP interno ni incluir tokens en guías.",
+  "test": "Generar tres fichas desde un contrato local y pedir a otro equipo que distinga leer, crear borrador y publicar. Detectar cambios de campos en la siguiente generación.",
+  "url": "https://github.com/OpenDPP/opendpp-knowledge",
+  "links": [
+   [
+    "Fuente del editor",
+    "https://opendpp-node.eu/open-source"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0 (editor)",
+  "archived": false,
+  "push": "",
+  "evidence": "Documental",
+  "cat": "Workflow & Integration",
+  "cards": [
+   17
+  ]
+ },
+ {
+  "id": 18,
+  "name": "Semantic Treehouse · DPP Vocabulary Hub",
+  "phase": "2",
+  "role": "S",
+  "kind": "WB",
+  "area": "MGIX",
+  "effort": "3",
+  "host": "3",
+  "tech": "Symfony · Angular · MariaDB · SHACL · Compose",
+  "action": "Gobernar un vocabulario entre organizaciones",
+  "desc": "Entorno colaborativo para publicar modelos, reutilizar vocabularios y generar formatos de intercambio. Dispone de validadores y servicios auxiliares.",
+  "fit": "Si varios colectivos describen retales de forma incompatible, acordar conceptos y sinónimos, enlazar materialCategoryCode y exportar el vocabulario versionado a Tracker.",
+  "risk": "La suite necesita PHP, persistencia, procesos de mensajes y validadores. Su coste se justifica al compartir gobierno con otras entidades. Para un taller basta una tabla de correspondencias.",
+  "test": "Alinear veinte denominaciones de dos grupos, marcar ambigüedades y comprobar que una modificación del glosario no altera cálculos ya guardados.",
+  "url": "https://gitlab.com/semantic-treehouse/semantic-treehouse",
+  "links": [
+   [
+    "Arquitectura",
+    "https://gitlab.com/semantic-treehouse/semantic-treehouse/-/raw/main/README.md"
+   ],
+   [
+    "Ficha CIRPASS",
+    "https://cirpass2.eu/opendpp-catalogue/semantic-treehouse-dpp-vocabulary-hub/"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Por verificar",
+  "archived": false,
+  "push": "",
+  "evidence": "Directa",
+  "cat": "Ontology",
+  "cards": [
+   18
+  ]
+ },
+ {
+  "id": 19,
+  "name": "GS1 REsolves · Resolver CE",
+  "phase": "2",
+  "role": "I",
+  "kind": "B",
+  "area": "QXP",
+  "effort": "3",
+  "host": "3",
+  "tech": "Python · proxy web · MongoDB o PostgreSQL",
+  "action": "Dirigir un código a varias vistas",
+  "desc": "Servidor que relaciona un identificador GS1 y tipo de enlace con destinos web. La edición comunitaria separa consulta, edición, proxy y persistencia.",
+  "fit": "Una marca podría mantener la misma etiqueta y dirigir a ficha pública, reparación o datos para el socio. Tracker conserva la relación con el proyecto publicado.",
+  "risk": "El ejemplo usa MongoDB. El README contempla PostgreSQL y advierte que GS1 no mantiene este código ni garantiza conformidad. Sin códigos reales la redirección local es más simple.",
+  "test": "Para un GTIN de prueba cambiar el destino de cuidados sin reimprimir. Comprobar caché, redirección al tipo correcto y retirada del destino al archivar.",
+  "url": "https://github.com/gs1/GS1_DigitalLink_Resolver_CE",
+  "links": [
+   [
+    "Revisión 46df062",
+    "https://github.com/gs1/GS1_DigitalLink_Resolver_CE/tree/46df062e1bdfd07ece99b008f6257c9fd86b203a"
+   ],
+   [
+    "Ejemplo Compose",
+    "https://github.com/gs1/GS1_DigitalLink_Resolver_CE/blob/46df062e1bdfd07ece99b008f6257c9fd86b203a/docker-compose.yml"
+   ],
+   [
+    "Estándar",
+    "https://ref.gs1.org/standards/resolver/"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-10",
+  "evidence": "Directa",
+  "cat": "Redirect",
+  "cards": [
+   19
+  ]
+ },
+ {
+  "id": 20,
+  "name": "Keycloak OID4VC · adorsys",
+  "phase": "2",
+  "role": "V",
+  "kind": "B",
+  "area": "UGOX",
+  "effort": "3",
+  "host": "2",
+  "tech": "Java · Keycloak · OID4VCI",
+  "action": "Evaluar emisión con el proveedor de identidad",
+  "desc": "La ficha de nombre irregular remite conceptualmente al trabajo de OID4VC en Keycloak. Se contrastó el fork adorsys y la evolución de la emisión en Keycloak oficial.",
+  "fit": "Un organizador podría ofrecer una constancia a quien participó en un evento. Verificar primero si la distribución ya instalada admite el flujo, en un entorno y dominio de identidad de prueba.",
+  "risk": "No se verificó la versión del proveedor RIVED ni la URL exacta de la ficha. Iniciar sesión no acredita una intervención. No sustituir el servidor por un fork para validar la idea.",
+  "test": "Con dos identidades de prueba, emitir a la correcta y comprobar caducidad y revocación en una cartera compatible. Mantener independiente el acceso habitual.",
+  "url": "https://github.com/adorsys/keycloak-oid4vc",
+  "links": [
+   [
+    "Revisión b42f9e6",
+    "https://github.com/adorsys/keycloak-oid4vc/tree/b42f9e626020fcc6e38fb5bce647d61044e0d778"
+   ],
+   [
+    "Keycloak 26.8",
+    "https://www.keycloak.org/2026/10/keycloak-2680-released"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-14",
+  "evidence": "Parcial",
+  "cat": "Verifiable Credentials",
+  "cards": [
+   20
+  ]
+ },
+ {
+  "id": 21,
+  "name": "IPFS",
+  "phase": "4",
+  "role": "D",
+  "kind": "N",
+  "area": "QXW",
+  "effort": "4",
+  "host": "4",
+  "tech": "Red P2P · CID · Kubo en Go",
+  "action": "Evaluar copias públicas distribuidas",
+  "desc": "Los objetos se identifican por contenido. Una nueva versión recibe otro identificador. Se necesita alguna entidad que conserve y sirva las copias.",
+  "fit": "Solo consideraría publicar esquemas abiertos sin datos identificables o ejemplos de referencia. Los originales de fotos y proyectos seguirían bajo el control de Tracker.",
+  "risk": "Un tercero puede conservar lo publicado. Cambiar o retirar una imagen en RIVED no borra réplicas. El estado del catálogo corresponde a una entrada, no a toda la red.",
+  "test": "Comparar la disponibilidad de un esquema público en almacenamiento convencional y en dos nodos. Sin una exigencia de distribución independiente, mantener S3.",
+  "url": "https://github.com/ipfs/ipfs",
+  "links": [
+   [
+    "Revisión ca66f9f",
+    "https://github.com/ipfs/ipfs/tree/ca66f9fe625a47e4b2b132cbc625be87e2066b01"
+   ],
+   [
+    "Implementación Kubo",
+    "https://github.com/ipfs/kubo"
+   ],
+   [
+    "Privacidad",
+    "https://docs.ipfs.tech/concepts/privacy-and-encryption/"
+   ]
+  ],
+  "state": "Inactivo",
+  "lic": "MIT",
+  "repoLic": "MIT",
+  "archived": false,
+  "push": "2025-05-01",
+  "evidence": "Directa",
+  "cat": "Storage Solution",
+  "cards": [
+   21
+  ]
+ },
+ {
+  "id": 22,
+  "name": "Universal Resolver",
+  "phase": "3",
+  "role": "I",
+  "kind": "B",
+  "area": "UX",
+  "effort": "3",
+  "host": "3",
+  "tech": "Java · HTTP · controladores DID · Docker",
+  "action": "Resolver varios tipos de identidad",
+  "desc": "Ofrece una interfaz de resolución de documentos DID y deriva cada método a un controlador. Las dependencias cambian según los métodos elegidos.",
+  "fit": "Utilizarlo detrás del verificador solo si varias entidades presentan identificadores incompatibles. Registrar resolución, fecha y motivo de error para la revisión técnica.",
+  "risk": "Un servicio externo observa qué identificadores se consultan. Operar todos los controladores ensancha el perímetro y la resolución no prueba la autorización.",
+  "test": "Comparar un DID admitido, uno desconocido y una caída del controlador. Solo probar los métodos que hayan pedido socios reales.",
+  "url": "https://github.com/decentralized-identity/universal-resolver",
+  "links": [
+   [
+    "Revisión c2670e5",
+    "https://github.com/decentralized-identity/universal-resolver/tree/c2670e57aed69f3d42d97908082d7d97c9c16857"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-29",
+  "evidence": "Directa",
+  "cat": "DID",
+  "cards": [
+   22
+  ]
+ },
+ {
+  "id": 23,
+  "name": "Veridian Wallet",
+  "phase": "4",
+  "role": "U",
+  "kind": "M",
+  "area": "UG",
+  "effort": "4",
+  "host": "5",
+  "tech": "TypeScript · móvil · KERI · ACDC · KERIA",
+  "action": "Aprender cómo delegar identidad de equipo",
+  "desc": "Cartera móvil de la Cardano Foundation con identificadores KERI, credenciales ACDC, agentes y testigos. Permite estudiar control e intercambio de identidad.",
+  "fit": "Observar cómo una asociación comparte control y transfiere responsabilidades cuando cambia la coordinación. Aplicar la lección a permisos y recuperación de cuenta.",
+  "risk": "La aplicación móvil y sus agentes añaden otro ecosistema de identidad. Las credenciales de un proveedor OpenID no se pueden dar por compatibles.",
+  "test": "Recrear el relevo de una responsable con pantallas simuladas y observar si se entienden titularidad y permisos. Sin un socio KERI, no operar la red.",
+  "url": "https://github.com/veridian-id/veridian-wallet",
+  "links": [
+   [
+    "Revisión ed015b1",
+    "https://github.com/veridian-id/veridian-wallet/tree/ed015b12142a58e5112f814bfe1c56e7d999322c"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-09-16",
+  "evidence": "Directa",
+  "cat": "Digital Wallet",
+  "cards": [
+   23
+  ]
+ },
+ {
+  "id": 24,
+  "name": "EU Digital Wallet Consortium",
+  "phase": "3",
+  "role": "U",
+  "kind": "D",
+  "area": "UGO",
+  "effort": "1",
+  "host": "0",
+  "tech": "EWC · propuestas RFC · documentación",
+  "action": "Diseñar una solicitud de datos comprensible",
+  "desc": "Repositorio de propuestas de interoperabilidad de pilotos europeos de cartera. Describe casos de uso y decisiones de flujo. No contiene una cartera instalable.",
+  "fit": "Tomar como referencia las pantallas en que una persona ve quién solicita un dato, con qué finalidad y qué puede rechazar al acreditar participación.",
+  "risk": "Los borradores del consorcio tienen fechas y estados distintos. Contrastar el flujo vigente con el emisor antes de comprometer una integración europea.",
+  "test": "Probar una invitación a evento donde se pueda denegar la solicitud. Preguntar qué recibió la entidad, quién conserva el dato y cómo volver atrás.",
+  "url": "https://github.com/EWC-consortium/eudi-wallet-rfcs",
+  "links": [
+   [
+    "Revisión 26028b7",
+    "https://github.com/EWC-consortium/eudi-wallet-rfcs/tree/26028b7adc7345a660f3883d1ac70dbc11f031c9"
+   ]
+  ],
+  "state": "Sin actividad reciente",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2025-09-29",
+  "evidence": "Directa",
+  "cat": "Digital Wallet",
+  "cards": [
+   24
+  ]
+ },
+ {
+  "id": 25,
+  "name": "Open Wallet Foundation · Askar",
+  "phase": "4",
+  "role": "D",
+  "kind": "L",
+  "area": "UX",
+  "effort": "3",
+  "host": "2",
+  "tech": "Rust · FFI · SQLite o PostgreSQL",
+  "action": "Separar la custodia de credenciales",
+  "desc": "Motor de almacenamiento cifrado y gestión de claves para agentes de identidad. Tiene envoltorios para otros lenguajes y el proyecto se encuentra en Digital Credential Frameworks.",
+  "fit": "Si RIVED llegara a custodiar credenciales de organizaciones, separar depósitos por entidad, responsables y reglas de recuperación del sistema que gestiona perfiles.",
+  "risk": "Usar PostgreSQL no resuelve la gestión del secreto que abre el depósito. No es una interfaz de cartera ni conviene mezclarlo con la base del producto.",
+  "test": "Antes de elegir SDK, recuperar un depósito de ensayo tras pérdida simulada de un equipo y verificar separación entre dos entidades.",
+  "url": "https://github.com/digital-credential-frameworks/askar",
+  "links": [
+   [
+    "Revisión cdd0a93",
+    "https://github.com/digital-credential-frameworks/askar/tree/cdd0a93fd6b26725a35ff0dbdec28e8da480ba9f"
+   ],
+   [
+    "Ficha del catálogo",
+    "https://cirpass2.eu/dpp-license-type/mit/"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0 / MIT",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-28",
+  "evidence": "Directa",
+  "cat": "Digital Wallet and Encryption Key management",
+  "cards": [
+   25
+  ]
+ },
+ {
+  "id": 26,
+  "name": "Microsoft Wallet · Entra Verified ID",
+  "phase": "4",
+  "role": "D",
+  "kind": "M",
+  "area": "UO",
+  "effort": "3",
+  "host": "5",
+  "tech": "Kotlin · Android · Microsoft Entra",
+  "action": "Conectar con una institución que use Entra",
+  "desc": "Biblioteca para recibir y presentar credenciales Verified ID dentro de una aplicación Android. El README consultado señala una vista previa privada.",
+  "fit": "Un centro formativo que ya emita credenciales podría acreditar la participación de un alumno. Tracker solo tendría que reconocer la prueba mínima acordada.",
+  "risk": "No hay cliente Android en el repositorio. La disponibilidad del servicio, sus condiciones y la integración con una institución condicionan la prueba.",
+  "test": "Solicitar al centro una credencial sintética y un verificador web funcionando. Si exige crear una aplicación nativa para comprobar asistencia, posponer.",
+  "url": "https://github.com/microsoft/entra-verifiedid-wallet-library-android",
+  "links": [
+   [
+    "Revisión 9fe44fd",
+    "https://github.com/microsoft/entra-verifiedid-wallet-library-android/tree/9fe44fd26256d198f12dda2e4dfd8537d392e428"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "MIT",
+  "repoLic": "MIT",
+  "archived": false,
+  "push": "2026-12-15",
+  "evidence": "Directa",
+  "cat": "Digital Wallet",
+  "cards": [
+   26
+  ]
+ },
+ {
+  "id": 27,
+  "name": "Sphereon DID-JWT",
+  "phase": "4",
+  "role": "D",
+  "kind": "L",
+  "area": "UX",
+  "effort": "2",
+  "host": "1",
+  "tech": "TypeScript · JavaScript · JWT · DID",
+  "action": "Entender la verificación de tokens de un socio",
+  "desc": "Biblioteca que firma o comprueba tokens usando claves obtenidas a partir de identificadores descentralizados. Existen el fork de Sphereon y un proyecto de origen.",
+  "fit": "Un adaptador de servidor podría leer una declaración de un socio conocido. Conservar su audiencia, tipo y vigencia separados de la sesión iniciada por Keycloak.",
+  "risk": "Dos fichas de nombre casi idéntico muestran tecnologías distintas. No se pudo asignar con certeza un segundo repositorio. El mecanismo de token no cubre por sí solo emisor de confianza ni revocación.",
+  "test": "Pedir al socio formato, librería y versión exactos. Comprobar un ejemplo vigente y uno caducado sin modificar el flujo de login.",
+  "url": "https://github.com/Sphereon-Opensource/did-jwt",
+  "links": [
+   [
+    "Revisión f3ae057",
+    "https://github.com/Sphereon-Opensource/did-jwt/tree/f3ae057f8de606a65e5be65e00eed4b8d5ac64ca"
+   ],
+   [
+    "Proyecto de origen",
+    "https://github.com/decentralized-identity/did-jwt"
+   ]
+  ],
+  "state": "Inactivo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2025-04-29",
+  "evidence": "Parcial",
+  "cat": "DID Resolver",
+  "cards": [
+   27,
+   55
+  ]
+ },
+ {
+  "id": 28,
+  "name": "Sphereon Web Wallet",
+  "phase": "3",
+  "role": "U",
+  "kind": "WB",
+  "area": "GOU",
+  "effort": "3",
+  "host": "3",
+  "tech": "TypeScript · agente REST · Docker",
+  "action": "Diseñar la bandeja de un colectivo",
+  "desc": "Cartera web para recibir, presentar y emitir credenciales. Permite separar un agente dedicado a API del que trabaja con la interfaz de la cartera. El autor indica estado alfa.",
+  "fit": "Inspirar una bandeja de evidencias del grupo con pendientes, recibidas, compartidas y retiradas. Separar quién administra el grupo y quién puede representar a la entidad.",
+  "risk": "Operar la aplicación introduce agentes y custodia, con una licencia a revisar. Una organización de Tracker no equivale automáticamente a una persona jurídica acreditada.",
+  "test": "Probar un prototipo donde dos responsables resuelven la misma solicitud. Evaluar si ambos entienden quién aprueba y qué verá el receptor.",
+  "url": "https://github.com/Sphereon-Opensource/web-wallet",
+  "links": [
+   [
+    "Revisión f839d45",
+    "https://github.com/Sphereon-Opensource/web-wallet/tree/f839d45fc9aedaa54bb3f3f7ffeb312853d0656d"
+   ],
+   [
+    "Licencia",
+    "https://github.com/Sphereon-Opensource/web-wallet/blob/f839d45fc9aedaa54bb3f3f7ffeb312853d0656d/LICENSE.md"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "AGPL-3.0",
+  "repoLic": "AGPL para la web · verificar cada módulo",
+  "archived": false,
+  "push": "2026-03-06",
+  "evidence": "Directa",
+  "cat": "Digital Wallet",
+  "cards": [
+   28
+  ]
+ },
+ {
+  "id": 29,
+  "name": "Sphereon Mobile Wallet",
+  "phase": "3",
+  "role": "U",
+  "kind": "M",
+  "area": "UOQ",
+  "effort": "3",
+  "host": "5",
+  "tech": "React Native · iOS · Android · credenciales",
+  "action": "Reducir pasos al escanear y compartir",
+  "desc": "Cartera de identidad móvil para almacenar y presentar credenciales. El repositorio la describe como beta e incompleta.",
+  "fit": "Estudiar el salto desde un QR en un taller hasta una solicitud de comprobante. Diseñar una vista web de previsualización, confirmación y cancelación.",
+  "risk": "Las dependencias móviles y las tiendas de aplicaciones quedan fuera del despliegue actual. Muchos visitantes solo quieren leer la historia de la pieza.",
+  "test": "Hacer que cinco personas abran una ficha sin cuenta y, de forma opcional, pidan una constancia. Registrar dónde esperan descargar o compartir.",
+  "url": "https://github.com/Sphereon-Opensource/mobile-wallet",
+  "links": [
+   [
+    "Revisión 53335f5",
+    "https://github.com/Sphereon-Opensource/mobile-wallet/tree/53335f5f0331df5c8708f3ecde1b7d1ddc7f9750"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-07-03",
+  "evidence": "Directa",
+  "cat": "Digital Wallet",
+  "cards": [
+   29
+  ]
+ },
+ {
+  "id": 30,
+  "name": "Sphereon OID4VC",
+  "phase": "2",
+  "role": "I",
+  "kind": "L",
+  "area": "UGOX",
+  "effort": "3",
+  "host": "1",
+  "tech": "TypeScript · OpenID4VCI · cliente y emisor",
+  "action": "Probar entrega de credenciales por OpenID",
+  "desc": "Módulos para oferta, emisión y recepción de credenciales. El emisor se integra en una aplicación que aporta las rutas y políticas necesarias.",
+  "fit": "Tras una contribución confirmada, un servicio Node podría ofrecer al participante una constancia. Habría que definir el destinatario, la caducidad y qué sucede si cambia el evento.",
+  "risk": "La rama revisada menciona el borrador 15 de OID4VCI. Contrastar con la versión final y la cartera objetivo. No inferir interoperabilidad por compartir TypeScript.",
+  "test": "Intercambiar una credencial ficticia con la cartera del receptor y comprobar un rechazo por incompatibilidad de versión. Elegir solo después de comparar con Keycloak.",
+  "url": "https://github.com/Sphereon-Opensource/OID4VC",
+  "links": [
+   [
+    "Revisión a6137fb",
+    "https://github.com/Sphereon-Opensource/OID4VC/tree/a6137fb4acf991b70a1979f0527743f5eb68cf4c"
+   ],
+   [
+    "OID4VCI final",
+    "https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-07-03",
+  "evidence": "Directa",
+  "cat": "Verifiable Credentials",
+  "cards": [
+   30
+  ]
+ },
+ {
+  "id": 31,
+  "name": "walt.id SSI Kit · Walt ID 2",
+  "phase": "2",
+  "role": "V",
+  "kind": "WB",
+  "area": "UGOX",
+  "effort": "3",
+  "host": "3",
+  "tech": "Kotlin · API REST · interfaz web · Docker",
+  "action": "Comparar una solución de identidad completa",
+  "desc": "Community Stack ofrece servicios de emisor, cartera y verificador, además de librerías. Permite ensayar el recorrido completo en infraestructura propia.",
+  "fit": "Alternativa a combinar varias bibliotecas para constancias de talleres que una segunda institución sí vaya a comprobar. Tracker conserva la inscripción y el proyecto.",
+  "risk": "La guía del autor exige proteger las API de gestión de los servicios de emisión y verificación de referencia. Hay más despliegues y operación de claves que en un comprobante local.",
+  "test": "En red privada de prueba, emitir, presentar y revocar una constancia. Comparar tareas operativas y compatibilidad real con el escenario Keycloak.",
+  "url": "https://github.com/walt-id/waltid-identity",
+  "links": [
+   [
+    "Revisión a5f38b2",
+    "https://github.com/walt-id/waltid-identity/tree/a5f38b21445c750452a0ead1d58793279ac8eca9"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-12-29",
+  "evidence": "Directa",
+  "cat": "Digital Wallet",
+  "cards": [
+   31
+  ]
+ },
+ {
+  "id": 32,
+  "name": "Dock Labs · Universal Wallet",
+  "phase": "4",
+  "role": "D",
+  "kind": "L",
+  "area": "UX",
+  "effort": "3",
+  "host": "1",
+  "tech": "JavaScript · JSON-LD · EDV",
+  "action": "Estudiar la separación entre cartera y almacenamiento",
+  "desc": "Biblioteca beta de cartera universal. Gestiona documentos, identificadores, credenciales y claves con interfaces de almacenamiento local o bóveda remota.",
+  "fit": "Tomar como referencia un formato de exportación que el usuario controle. Mantener el historial de prendas separado de cualquier almacén de credenciales.",
+  "risk": "Una biblioteca de cartera no resuelve recuperación, soporte ni emisión de confianza. La ficha figura inactiva y falta confirmar la licencia del código concreto.",
+  "test": "Revisar con un usuario qué necesita recuperar al cambiar de dispositivo. Si basta un ZIP de proyectos, descartar custodia de claves.",
+  "url": "https://github.com/docknetwork/universal-wallet",
+  "links": [
+   [
+    "Revisión b96564b",
+    "https://github.com/docknetwork/universal-wallet/tree/b96564b5963ffefa830e0118677ba02144fc3218"
+   ],
+   [
+    "Ficha CIRPASS",
+    "https://cirpass2.eu/opendpp-catalogue/dock-labs/"
+   ],
+   [
+    "Licencia",
+    "https://github.com/docknetwork/universal-wallet/blob/b96564b5963ffefa830e0118677ba02144fc3218/LICENSE.md"
+   ]
+  ],
+  "state": "Inactivo",
+  "lic": "MIT",
+  "repoLic": "MIT",
+  "archived": false,
+  "push": "2026-09-16",
+  "evidence": "Directa",
+  "cat": "Digital Wallet",
+  "cards": [
+   32
+  ]
+ },
+ {
+  "id": 33,
+  "name": "OpenCred",
+  "phase": "2",
+  "role": "S",
+  "kind": "WB",
+  "area": "UGO",
+  "effort": "3",
+  "host": "3",
+  "tech": "Node.js · Vue · MongoDB · Docker",
+  "action": "Verificar una acreditación al entrar a un programa",
+  "desc": "Plataforma web donde una entidad solicita una prueba específica al titular de una cartera, con presentación y decisión de compartir.",
+  "fit": "Un programa externo de talleres podría pedir la acreditación de una especialidad. Tracker recibiría un resultado temporal y dejaría la aprobación de membresía bajo control del grupo.",
+  "risk": "Verificar una credencial requiere conocer emisor y propósito. MongoDB y flujos de cartera añaden operación. Una invitación habitual no justifica este requisito.",
+  "test": "Presentar una especialidad válida y otra de emisor desconocido. Comprobar que se conserva solo el resultado necesario y que existe vía manual.",
+  "url": "https://github.com/stateofca/opencred",
+  "links": [
+   [
+    "Revisión c8345e7",
+    "https://github.com/stateofca/opencred/tree/c8345e701ad1602ac8d55fff0468175de6618ce4"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "BSD-3-Clause",
+  "repoLic": "BSD-3-Clause",
+  "archived": false,
+  "push": "2026-12-21",
+  "evidence": "Directa",
+  "cat": "Verifiable Credentials",
+  "cards": [
+   33
+  ]
+ },
+ {
+  "id": 34,
+  "name": "Digital Bazaar VC",
+  "phase": "2",
+  "role": "I",
+  "kind": "L",
+  "area": "UOGX",
+  "effort": "2",
+  "host": "1",
+  "tech": "JavaScript ESM · Node ≥18 · W3C VC",
+  "action": "Firmar una constancia de participación",
+  "desc": "Librería para emitir y verificar credenciales y presentaciones W3C. El equipo debe seleccionar suite de prueba, cargador de documentos y política de confianza.",
+  "fit": "Una entidad autorizada podría emitir una constancia de contribución asociada a un evento público. RIVED prepararía datos mínimos sin compartir la lista de participantes.",
+  "risk": "La versión de Node encaja. Siguen pendientes custodia, consentimiento, estado, verificador y autoridad. Una firma no confirma la calidad de la reparación ni el ahorro.",
+  "test": "Ensayar con identidades ficticias. Un verificador independiente debe aceptar la constancia original y rechazar la alterada. Exigir un receptor antes de operar claves.",
+  "url": "https://github.com/digitalbazaar/vc",
+  "links": [
+   [
+    "Revisión 7ddb985",
+    "https://github.com/digitalbazaar/vc/tree/7ddb985a67e42afeb24ef833a5b45ecb72d7771d"
+   ],
+   [
+    "Dependencias",
+    "https://github.com/digitalbazaar/vc/blob/7ddb985a67e42afeb24ef833a5b45ecb72d7771d/package.json"
+   ],
+   [
+    "VC 2.0",
+    "https://www.w3.org/TR/vc-data-model-2.0/"
+   ]
+  ],
+  "state": "Inactivo",
+  "lic": "BSD-3-Clause",
+  "repoLic": "BSD-3-Clause",
+  "archived": false,
+  "push": "2026-02-05",
+  "evidence": "Directa",
+  "cat": "Verifiable Credentials",
+  "cards": [
+   34
+  ]
+ },
+ {
+  "id": 35,
+  "name": "Spherity Product Pass",
+  "phase": "3",
+  "role": "T",
+  "kind": "D",
+  "area": "MGP",
+  "effort": "1",
+  "host": "0",
+  "tech": "Estudio de cadena de valor · DID · VC",
+  "action": "Adaptar el recorrido de un material entre actores",
+  "desc": "Estudio sobre asimetrías de información en la cadena de plásticos. Explora declaraciones de origen y transformaciones entre varios participantes.",
+  "fit": "Trasladar la secuencia proveedor, taller y pieza a retales textiles. Cada paso necesitaría evidencia del cedente y aceptación de quien recibe el material.",
+  "risk": "El repositorio archivado contiene un README. No se pudo verificar el demostrador Java y Docker que sugiere la captura. El esquema actual no vincula una entrada de inventario concreta a cada componente.",
+  "test": "Reconstruir en papel una entrega de retales repartida entre dos proyectos. Comprobar qué dato falta para no contar dos veces el mismo material.",
+  "url": "https://github.com/spherity/product-pass",
+  "links": [
+   [
+    "Revisión cac5174",
+    "https://github.com/spherity/product-pass/tree/cac5174362acd91d9beef50a042ace6643e2dfc7"
+   ]
+  ],
+  "state": "Inactivo",
+  "lic": "Apache-2.0",
+  "repoLic": "Por verificar",
+  "archived": true,
+  "push": "2021-05-10",
+  "evidence": "Parcial",
+  "cat": "Data Space",
+  "cards": [
+   35
+  ]
+ },
+ {
+  "id": 36,
+  "name": "W3ID",
+  "phase": "2",
+  "role": "A",
+  "kind": "B",
+  "area": "QWX",
+  "effort": "1",
+  "host": "0",
+  "tech": "HTTP · redirecciones Apache · Git",
+  "action": "Mantener estables los enlaces impresos",
+  "desc": "Servicio comunitario de URL persistentes gestionadas mediante reglas y revisiones. Es especialmente útil para vocabularios públicos de larga vida.",
+  "fit": "Adoptar el patrón con un identificador opaco bajo dominio propio que apunte al slug vigente. Reservar W3ID para referencias públicas de vocabulario si hay un responsable de mantenimiento.",
+  "risk": "No solicitar una regla pública por cada prenda. Una redirección no garantiza permanencia del destino. Definir retirada, propiedad del dominio y respuesta al borrar.",
+  "test": "Cambiar el destino de una etiqueta ya impresa. Verificar que conserva el enlace y que archivar el proyecto impide ver contenido retirado incluso desde el widget.",
+  "url": "https://github.com/perma-id/w3id.org",
+  "links": [
+   [
+    "Revisión 352c4f7",
+    "https://github.com/perma-id/w3id.org/tree/352c4f7d54449bbf00fb2e4fcbcf5194b34aaef5"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Sin indicar",
+  "repoLic": "Por verificar",
+  "archived": false,
+  "push": "2026-12-25",
+  "evidence": "Directa",
+  "cat": "ID",
+  "cards": [
+   36
+  ]
+ },
+ {
+  "id": 37,
+  "name": "TrustBloc JSON-goLD",
+  "phase": "4",
+  "role": "T",
+  "kind": "LF",
+  "area": "XM",
+  "effort": "2",
+  "host": "2",
+  "tech": "Go · JSON-LD 1.1 · RDF",
+  "action": "Comparar documentos semánticamente",
+  "desc": "Procesador de JSON-LD en Go. Expande y compacta términos y normaliza conjuntos de datos RDF. Su función es procesar datos enlazados, pese a la etiqueta de redirección del catálogo.",
+  "fit": "Serviría para contrastar la interpretación de materiales entre dos implementaciones cuando un socio entregue JSON-LD con nombres abreviados distintos.",
+  "risk": "No hay proceso Go en Tracker. Fijar los contextos y comparar significados es más importante que incorporar otro entorno de ejecución.",
+  "test": "Comparar dos documentos equivalentes y un tercero con unidad diferente. Usar una herramienta externa de prueba si el socio ya trabaja en Go.",
+  "url": "https://github.com/trustbloc/json-gold",
+  "links": [
+   [
+    "Revisión d2135d9",
+    "https://github.com/trustbloc/json-gold/tree/d2135d9f36a8afe2814164d682fdb3c8293a4560"
+   ]
+  ],
+  "state": "Inactivo",
+  "lic": "Sin indicar",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2024-12-06",
+  "evidence": "Directa",
+  "cat": "Redirect",
+  "cards": [
+   37
+  ]
+ },
+ {
+  "id": 38,
+  "name": "TrustBloc KMS Go Library",
+  "phase": "4",
+  "role": "D",
+  "kind": "L",
+  "area": "UX",
+  "effort": "3",
+  "host": "2",
+  "tech": "Go · LocalKMS · WebKMS",
+  "action": "Desacoplar firma y almacenamiento de claves",
+  "desc": "Abstrae operaciones de claves mediante una implementación local con almacenamiento aportado por el cliente o un servicio WebKMS remoto.",
+  "fit": "Si una organización delega firma, la aplicación debería referenciar la clave del emisor sin copiarla a la ficha o a un perfil. La interfaz ilustra esa separación.",
+  "risk": "Añadir una librería Go no crea custodia segura, auditoría ni recuperación. El equipo tendría que operar un servicio independiente o contratarlo.",
+  "test": "Acordar responsabilidades con un emisor y comprobar cambio de firmante sin cambiar el identificador de la organización ni perder constancias anteriores.",
+  "url": "https://github.com/trustbloc/kms-go",
+  "links": [
+   [
+    "Revisión 543c2c5",
+    "https://github.com/trustbloc/kms-go/tree/543c2c565599576f1613911f2a830a070ccd2a56"
+   ]
+  ],
+  "state": "Sin actividad reciente",
+  "lic": "Sin indicar",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2025-10-27",
+  "evidence": "Directa",
+  "cat": "Digital Wallet and Encryption Key management",
+  "cards": [
+   38
+  ]
+ },
+ {
+  "id": 39,
+  "name": "TrustBloc VC Go Library",
+  "phase": "4",
+  "role": "V",
+  "kind": "L",
+  "area": "XUO",
+  "effort": "3",
+  "host": "2",
+  "tech": "Go · VC · JSON-LD · SD-JWT",
+  "action": "Interoperar con validadores escritos en Go",
+  "desc": "Implementa modelos de credenciales, presentaciones y distintas pruebas, incluida divulgación selectiva. Se incorpora a software Go.",
+  "fit": "Puede actuar como segundo lector externo de una constancia creada en Node. Comparar si reconoce al emisor y muestra solo los atributos seleccionados.",
+  "risk": "Sin socio Go es una duplicación técnica. Acordar versión del formato y de la prueba antes de asumir que dos bibliotecas W3C se entienden.",
+  "test": "Intercambiar una credencial sintética con Digital Bazaar y otra con campos opcionales. Registrar límites concretos de compatibilidad antes de elegir servicio.",
+  "url": "https://github.com/trustbloc/vc-go",
+  "links": [
+   [
+    "Revisión c99b4c4",
+    "https://github.com/trustbloc/vc-go/tree/c99b4c46239ed48e808b22f443591ce87489cb20"
+   ]
+  ],
+  "state": "Sin actividad reciente",
+  "lic": "Sin indicar",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-01-29",
+  "evidence": "Directa",
+  "cat": "Verifiable Credentials",
+  "cards": [
+   39
+  ]
+ },
+ {
+  "id": 40,
+  "name": "TrustBloc DID Go Library",
+  "phase": "4",
+  "role": "D",
+  "kind": "L",
+  "area": "UXG",
+  "effort": "2",
+  "host": "2",
+  "tech": "Go · did:web · did:key · HTTP",
+  "action": "Resolver identidades en un servicio Go",
+  "desc": "Contiene modelos de documentos DID y adaptadores de métodos, entre ellos web y key, además de resolución HTTP.",
+  "fit": "Un integrador en Go podría localizar la identidad de la organización que firma un informe. RIVED consumiría su resultado, separado de membresías y perfiles.",
+  "risk": "Introducir un proceso Go solo para un método ya cubierto por un verificador añade mantenimiento y llamadas de red.",
+  "test": "Acordar con el receptor una matriz de métodos y errores. Si todos usan un único proveedor, evaluar primero su solución nativa.",
+  "url": "https://github.com/trustbloc/did-go",
+  "links": [
+   [
+    "Revisión 5dcd818",
+    "https://github.com/trustbloc/did-go/tree/5dcd8185dc73dc265e0d162e812820ade3e93e54"
+   ]
+  ],
+  "state": "Sin actividad reciente",
+  "lic": "Sin indicar",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2025-11-06",
+  "evidence": "Directa",
+  "cat": "DID",
+  "cards": [
+   40
+  ]
+ },
+ {
+  "id": 41,
+  "name": "TrustBloc Verifiable Credential Services · VCS",
+  "phase": "3",
+  "role": "V",
+  "kind": "B",
+  "area": "OUXG",
+  "effort": "3",
+  "host": "3",
+  "tech": "Go · API HTTP · Docker · VC",
+  "action": "Externalizar emisión y verificación",
+  "desc": "Servicios para emitir y verificar credenciales como roles diferenciados. Agrupan funciones de identidad y prueba por detrás de API.",
+  "fit": "Un servicio para varias instituciones podría recibir solicitudes idempotentes tras cerrar un taller, emitir y devolver una referencia. Tracker debería guardar solo sujeto, estado y referencia necesarios.",
+  "risk": "Hay que configurar perfiles de emisor, persistencia, estado de credenciales y custodia. Una llamada de API no transfiere responsabilidad por el dato.",
+  "test": "Comparar con walt.id un reintento de emisión y una retirada. Pedir trazabilidad de qué entidad emitió y comprobar que la repetición no duplica el comprobante.",
+  "url": "https://github.com/trustbloc/vcs",
+  "links": [
+   [
+    "Revisión 8d7de0a",
+    "https://github.com/trustbloc/vcs/tree/8d7de0ab2288773485e3e5b4be1a116ca2c0981b"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "Sin indicar",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-05-18",
+  "evidence": "Directa",
+  "cat": "Verifiable Credentials",
+  "cards": [
+   41
+  ]
+ },
+ {
+  "id": 42,
+  "name": "TrustBloc Wallet",
+  "phase": "4",
+  "role": "U",
+  "kind": "ML",
+  "area": "UOG",
+  "effort": "3",
+  "host": "5",
+  "tech": "GoMobile · Android · iOS · SDK",
+  "action": "Estudiar presentación desde una cartera",
+  "desc": "El SDK permite recibir y presentar credenciales e incluye una aplicación de ejemplo. También existe una cartera web anterior archivada. La ficha no permite distinguirlas con certeza.",
+  "fit": "Estudiar qué ve una participante cuando decide compartir solo la prueba de un curso. Usar esa experiencia para reducir información en los comprobantes de RIVED.",
+  "risk": "Confirmar si el socio usa la implementación móvil o la web histórica y si coinciden protocolos. La cartera móvil exige distribución y soporte fuera de Coolify.",
+  "test": "Pedir una demostración al socio. Si el mismo resultado se obtiene con un enlace de verificación, evitar mantener una app.",
+  "url": "https://github.com/trustbloc/wallet-sdk",
+  "links": [
+   [
+    "Revisión ea5b3fb",
+    "https://github.com/trustbloc/wallet-sdk/tree/ea5b3fbf5df70998ca3aba8831e8b60bca9fe3cd"
+   ],
+   [
+    "Web anterior",
+    "https://github.com/trustbloc/wallet"
+   ]
+  ],
+  "state": "Sin actividad reciente",
+  "lic": "Sin indicar",
+  "repoLic": "Apache-2.0",
+  "archived": false,
+  "push": "2026-02-03",
+  "evidence": "Parcial",
+  "cat": "Digital Wallet",
+  "cards": [
+   42
+  ]
+ },
+ {
+  "id": 43,
+  "name": "TrustBloc · entorno integral",
+  "phase": "4",
+  "role": "D",
+  "kind": "NWB",
+  "area": "XUOG",
+  "effort": "4",
+  "host": "4",
+  "tech": "Go · contenedores · agentes · servicios VC",
+  "action": "Estudiar un circuito completo de confianza",
+  "desc": "La ficha agrupa infraestructura con escaso detalle. El entorno de demostración identificado muestra emisor, titular y verificador, con servicios DID de apoyo.",
+  "fit": "Ayuda a dibujar el reparto de funciones entre RIVED, taller, participante e institución verificadora antes de discutir carteras o firmas.",
+  "risk": "El sandbox consultado está archivado y no se confirmó que sea el enlace exacto de la tarjeta. No presupuestar esa demostración como infraestructura mantenida.",
+  "test": "Dibujar quién puede emitir, invalidar y verificar en una alianza concreta. Si una sola entidad controla todos los pasos, usar permisos y registro internos.",
+  "url": "https://github.com/trustbloc/sandbox",
+  "links": [
+   [
+    "Revisión b267134",
+    "https://github.com/trustbloc/sandbox/tree/b267134b29437f2e4c012c7190f44b4a27c1641d"
+   ],
+   [
+    "Ficha CIRPASS",
+    "https://cirpass2.eu/opendpp-catalogue/trust-bloc/"
+   ],
+   [
+    "Organización",
+    "https://github.com/trustbloc"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "Sin indicar",
+  "repoLic": "Apache-2.0",
+  "archived": true,
+  "push": "2023-08-17",
+  "evidence": "Parcial",
+  "cat": "Other",
+  "cards": [
+   43
+  ]
+ },
+ {
+  "id": 44,
+  "name": "Digital Product Passport Ontology · DPPO",
+  "phase": "2",
+  "role": "T",
+  "kind": "DF",
+  "area": "MIRX",
+  "effort": "2",
+  "host": "0",
+  "tech": "Ontologías · SHACL · SPARQL · RDF",
+  "action": "Definir términos y preguntas comprobables",
+  "desc": "La ontología modular de Linköping separa conceptos del ciclo de vida, restricciones SHACL y preguntas de competencia expresadas en SPARQL. Es una propuesta en desarrollo.",
+  "fit": "Definir qué significa recuperar material, reparar una pieza y evitar producción. Contrastar el glosario con la ontología textil de CIRPASS-2 y usar pruebas sobre el modelo actual.",
+  "risk": "No traducir cada tabla a un grafo de forma automática. Los términos pueden cambiar y la licencia del artefacto exacto necesita confirmación.",
+  "test": "Plantear cinco preguntas, entre ellas de qué depende cada kilogramo. Si SQL y una tabla de términos las contestan, aplazar un almacén RDF.",
+  "url": "https://github.com/LiUSemWeb/DPPO",
+  "links": [
+   [
+    "Revisión dd39101",
+    "https://github.com/LiUSemWeb/DPPO/tree/dd39101cdf2bde6d1749123b6fb250c13644ddbd"
+   ],
+   [
+    "Ontología textil complementaria",
+    "https://github.com/CIRPASS-2/ontologie-textiles"
+   ]
+  ],
+  "state": "Inactivo",
+  "lic": "Apache-2.0",
+  "repoLic": "Por verificar",
+  "archived": false,
+  "push": "2026-06-30",
+  "evidence": "Directa",
+  "cat": "Ontology",
+  "cards": [
+   44
+  ]
+ },
+ {
+  "id": 45,
+  "name": "UN/CEFACT DPP · UNTP",
+  "phase": "2",
+  "role": "A",
+  "kind": "D",
+  "area": "MXPOR",
+  "effort": "2",
+  "host": "0",
+  "tech": "UNTP · JSON-LD · W3C VC 2.0",
+  "action": "Separar producto, intervención y conformidad",
+  "desc": "Especifica cómo expresar el pasaporte, las partes y las declaraciones de conformidad, junto con enlaces a sucesos de trazabilidad. El proyecto migró de GitHub a UNICC.",
+  "fit": "Modelar por separado producto, entidad que declara, lugar e intervención. Una reparación puede enlazarse a un producto ya definido en lugar de crear otro fabricante.",
+  "risk": "Un evento comunitario no es automáticamente una operación industrial. Falta identidad de artículo y de instalación, además de evidencia externa y un perfil acordado con el comprador.",
+  "test": "Dibujar una pieza transformada y más tarde reparada. Intercambiar un ejemplo con un socio y comprobar que ambos siguen una única identidad sin sumar dos prendas distintas.",
+  "url": "https://opensource.unicc.org/un/unece/uncefact/spec-untp",
+  "links": [
+   [
+    "Versión histórica",
+    "https://github.com/uncefact/spec-untp/tree/af6cd474186957ad2e8d20bff84f86236e013b2a"
+   ],
+   [
+    "Especificación UNTP",
+    "https://untp.unece.org/un-transparency-protocol.pdf#page=145"
+   ],
+   [
+    "Espejo archivado",
+    "https://github.com/uncefact/spec-untp"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "GPL-3.0",
+  "repoLic": "GPL-3.0 (repositorio anterior)",
+  "archived": true,
+  "push": "2025-11-14",
+  "evidence": "Directa",
+  "cat": "Full Digital Product Passport",
+  "cards": [
+   45
+  ]
+ },
+ {
+  "id": 46,
+  "name": "Eclipse Tractus-X · Digital Product Pass",
+  "phase": "4",
+  "role": "U",
+  "kind": "NWB",
+  "area": "XQGO",
+  "effort": "4",
+  "host": "4",
+  "tech": "Java · Vue · Catena-X · conectores EDC",
+  "action": "Examinar acceso a datos industriales",
+  "desc": "Aplicación de referencia para consultar pasaportes en una red industrial. Combina visualización, acceso entre organizaciones e infraestructura de intercambio.",
+  "fit": "Observar cómo una marca solicita datos protegidos a un proveedor y cómo distingue lo público de lo que requiere autorización. Útil para una futura vista de auditor.",
+  "risk": "El repositorio está archivado y sus autores lo declaran obsoleto. Operar conectores, identidades y acuerdos de una red no encaja en el despliegue actual.",
+  "test": "Reutilizar solo el análisis del flujo. Si llega una solicitud Catena-X, pedir al socio su conector vigente y entorno de prueba antes de estimar.",
+  "url": "https://github.com/eclipse-tractusx/digital-product-pass",
+  "links": [
+   [
+    "Revisión b3d0f2c",
+    "https://github.com/eclipse-tractusx/digital-product-pass/tree/b3d0f2c3830e6782b6124d6af526f4795dd88401"
+   ]
+  ],
+  "state": "Sin actividad reciente",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": true,
+  "push": "2025-09-18",
+  "evidence": "Directa",
+  "cat": "Full Digital Product Passport",
+  "cards": [
+   46
+  ]
+ },
+ {
+  "id": 47,
+  "name": "VCALM",
+  "phase": "3",
+  "role": "A",
+  "kind": "D",
+  "area": "XUO",
+  "effort": "2",
+  "host": "0",
+  "tech": "W3C · OpenAPI · HTTP · credenciales",
+  "action": "Evitar dependencia de un emisor concreto",
+  "desc": "Define operaciones HTTP para gestionar el ciclo de vida de credenciales, desde emisión hasta presentación y verificación. Es un contrato, sin un servidor listo para instalar.",
+  "fit": "Diseñar una interfaz común para el servicio de constancias que distinga solicitud, emisión y comprobación. Guardar identificadores externos detrás de un adaptador.",
+  "risk": "Las implementaciones de distintas fechas pueden ofrecer operaciones distintas. Revisar la versión y los métodos de estado y revocación por separado.",
+  "test": "Simular respuestas de dos emisores y un rechazo. Comprobar que sustituir el proveedor no altera la atribución de la contribución en Tracker.",
+  "url": "https://github.com/w3c/vcalm",
+  "links": [
+   [
+    "Revisión e68bea4",
+    "https://github.com/w3c/vcalm/tree/e68bea458ab228e7f470ff731f2f4c6c4f6a4442"
+   ],
+   [
+    "Implementación histórica de Energy Web",
+    "https://github.com/energywebfoundation/vc-api"
+   ],
+   [
+    "Licencia",
+    "https://github.com/w3c/vcalm/blob/e68bea458ab228e7f470ff731f2f4c6c4f6a4442/LICENSE.md"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "Sin indicar",
+  "repoLic": "Documentos W3C · software Apache-2.0",
+  "archived": false,
+  "push": "2026-12-28",
+  "evidence": "Directa",
+  "cat": "Verifiable Credentials API",
+  "cards": [
+   47
+  ]
+ },
+ {
+  "id": 48,
+  "name": "Energy Web Battery Passport VC Schema",
+  "phase": "3",
+  "role": "T",
+  "kind": "D",
+  "area": "MIX",
+  "effort": "1",
+  "host": "0",
+  "tech": "JSON Schema · JSON-LD · baterías",
+  "action": "Aprender a agrupar evidencias por tema",
+  "desc": "Conjunto de esquemas de credenciales de baterías. Separa composición, circularidad, identificación, rendimiento, cadena de suministro y otros bloques.",
+  "fit": "Aplicar la organización por bloques a textiles para que el taller declare reparación y el proveedor composición. Asignar responsable, unidad, fuente y vigencia a cada bloque.",
+  "risk": "Los atributos de batería y sus obligaciones no aplican automáticamente a prendas. Conviene estudiar la estructura sin importar su plantilla ni su puntuación.",
+  "test": "Clasificar doce datos del formulario entre autor, taller y proveedor. Detectar preguntas que aparecen ante quien no puede responderlas.",
+  "url": "https://github.com/energywebfoundation/battery-passport-vc-schema",
+  "links": [
+   [
+    "Revisión 8e337ee",
+    "https://github.com/energywebfoundation/battery-passport-vc-schema/tree/8e337ee17c6ffc345b73e71203b795b3e0146fb3"
+   ],
+   [
+    "Ficha CIRPASS",
+    "https://cirpass2.eu/opendpp-catalogue/energy-web-battery-passport-vc-schema/"
+   ]
+  ],
+  "state": "Activo",
+  "lic": "GPL-3.0",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-07-21",
+  "evidence": "Directa",
+  "cat": "Verified Compute",
+  "cards": [
+   48
+  ]
+ },
+ {
+  "id": 49,
+  "name": "Node-RED Energy Web X",
+  "phase": "4",
+  "role": "T",
+  "kind": "FN",
+  "area": "IXO",
+  "effort": "4",
+  "host": "4",
+  "tech": "Node-RED · TypeScript · EWX",
+  "action": "Examinar validación de resultados distribuidos",
+  "desc": "Extensión de Node-RED para enviar resultados a Energy Web X y observar consenso entre operadores. Algunas operaciones de estado aparecen en desarrollo.",
+  "fit": "Aprender a diferenciar ejecuciones coincidentes, discrepancias y ausencia de resultados al recalcular informes de eventos. Probar primero la misma idea con pruebas deterministas locales.",
+  "risk": "El complemento requiere el entorno EWX. El consenso sobre una salida no corrige pesos erróneos ni valida las hipótesis ambientales.",
+  "test": "Reproducir el cálculo en dos ejecuciones con los mismos factores. Si una comparación local explica las diferencias, no usar nodos externos.",
+  "url": "https://github.com/energywebfoundation/node-red-contrib-energywebx",
+  "links": [
+   [
+    "Revisión 2633c65",
+    "https://github.com/energywebfoundation/node-red-contrib-energywebx/tree/2633c6541163938ed7be5ff582ca3dc54e67c528"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "Sin indicar",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-04-20",
+  "evidence": "Directa",
+  "cat": "Workflow & Integration",
+  "cards": [
+   49
+  ]
+ },
+ {
+  "id": 50,
+  "name": "Energy Web DID Auth Proxy",
+  "phase": "4",
+  "role": "D",
+  "kind": "B",
+  "area": "XUG",
+  "effort": "3",
+  "host": "3",
+  "tech": "Nginx · servidor de autorización · Docker",
+  "action": "Proteger una API para una red externa",
+  "desc": "Combina proxy Nginx y un servicio de autorización para comprobar tokens con roles de Energy Web antes de remitir la solicitud a otro backend.",
+  "fit": "Solo encajaría delante de una API de intercambio restringida si el socio exige sus identificadores. Mantener el login web y las reglas de pertenencia en RIVED.",
+  "risk": "Añadiría otra capa junto a Traefik y Keycloak, otra configuración de confianza y un punto de fallo. Un rol externo no autoriza a leer todos los proyectos de un grupo.",
+  "test": "Verificar en un entorno aislado que un socio válido ve solo el lote autorizado y que perder acceso bloquea la siguiente lectura.",
+  "url": "https://github.com/energywebfoundation/did-auth-proxy",
+  "links": [
+   [
+    "Revisión 6ff5cc5",
+    "https://github.com/energywebfoundation/did-auth-proxy/tree/6ff5cc54cede787c9daffa11b1b0394c710c028a"
+   ],
+   [
+    "Arquitectura",
+    "https://github.com/energywebfoundation/did-auth-proxy/blob/6ff5cc54cede787c9daffa11b1b0394c710c028a/Readme.md"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "Sin indicar",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-12-29",
+  "evidence": "Directa",
+  "cat": "Authentication & Authorization",
+  "cards": [
+   50
+  ]
+ },
+ {
+  "id": 51,
+  "name": "Energy Web Passport DID Auth",
+  "phase": "4",
+  "role": "D",
+  "kind": "L",
+  "area": "UXG",
+  "effort": "3",
+  "host": "4",
+  "tech": "TypeScript · Passport.js · Ethereum · SSI Hub",
+  "action": "Entender autorización por roles de otra red",
+  "desc": "Estrategia de autenticación para Passport.js que comprueba credenciales y roles vinculados al entorno de identidad de Energy Web. Passport se refiere aquí al middleware de Node.",
+  "fit": "Serviría para traducir una autorización externa a una capacidad limitada de aportar datos. La sesión de usuario y el rol de grupo existentes seguirían siendo independientes.",
+  "risk": "Next.js no utiliza ese middleware en la arquitectura revisada. La red, los registros de identidad y el emisor siguen siendo requisitos aunque el código sea TypeScript.",
+  "test": "Solo con contraparte EWX, comparar rol externo vencido, rol vigente y membresía RIVED retirada. Denegar el acceso cuando falte la autorización local.",
+  "url": "https://github.com/energywebfoundation/passport-did-auth",
+  "links": [
+   [
+    "Revisión 719a6e3",
+    "https://github.com/energywebfoundation/passport-did-auth/tree/719a6e3c378a53dc232ee26594545c82c222b6f0"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "GPL-3.0",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-12-23",
+  "evidence": "Directa",
+  "cat": "Authentication & Authorization",
+  "cards": [
+   51
+  ]
+ },
+ {
+  "id": 52,
+  "name": "Energy Web DDHUB Message Broker",
+  "phase": "4",
+  "role": "D",
+  "kind": "NB",
+  "area": "XGO",
+  "effort": "4",
+  "host": "4",
+  "tech": "Java · Quarkus · NATS JetStream · MongoDB",
+  "action": "Evaluar mensajería entre organizaciones",
+  "desc": "El broker EWDS administra temas y entrega mensajes a participantes de canales con credenciales, mediante una capa de autenticación y pasarelas.",
+  "fit": "Una federación con tráfico continuo podría distribuir cambios de estado de lotes a varias marcas sin replicar perfiles o bases de datos completas.",
+  "risk": "Implica persistencia, colas, roles de red y operación de otros servicios. La captura dice MIT e inactivo. El repositorio consultado marca GPL-3.0 y muestra actividad posterior.",
+  "test": "Medir primero volumen, receptores y garantías necesarias. Comparar un envío repetido y una desconexión con una cola de salida en PostgreSQL antes de operar el broker.",
+  "url": "https://github.com/energywebfoundation/ddhub-message-broker",
+  "links": [
+   [
+    "Revisión 93a6626",
+    "https://github.com/energywebfoundation/ddhub-message-broker/tree/93a66262ccca67c6d1281cfd3459ac12bfcb9ab7"
+   ],
+   [
+    "Licencia en catálogo",
+    "https://cirpass2.eu/dpp-license-type/mit/"
+   ],
+   [
+    "Licencia",
+    "https://github.com/energywebfoundation/ddhub-message-broker/blob/93a66262ccca67c6d1281cfd3459ac12bfcb9ab7/LICENSE"
+   ]
+  ],
+  "state": "Inactivo",
+  "lic": "MIT",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-12-14",
+  "evidence": "Directa",
+  "cat": "Message Broker",
+  "cards": [
+   52
+  ]
+ },
+ {
+  "id": 53,
+  "name": "Energy Web DDHUB Gateway",
+  "phase": "4",
+  "role": "D",
+  "kind": "NBW",
+  "area": "XGO",
+  "effort": "4",
+  "host": "4",
+  "tech": "NestJS · PostgreSQL · programador · EWDS",
+  "action": "Conectar a un canal de datos ya operativo",
+  "desc": "Pasarela que administra identidad y canales, intercambia mensajes con el broker y mantiene tareas de sincronización. Necesita autenticación y servicios de identidad externos.",
+  "fit": "Si una alianza ya usa EWDS, transformar un evento de publicación aprobado en un mensaje del canal del socio y conservar la confirmación de entrega.",
+  "risk": "La pasarela sola no constituye una red. Comparte lenguaje y motor de datos, pero necesita servicios adicionales. Hay una diferencia entre MIT en catálogo y GPL-3.0 en el repositorio.",
+  "test": "Exigir acceso al entorno de ensayo de la alianza y comprobar reconexión, deduplicación y retirada de un socio antes de estimar producción.",
+  "url": "https://github.com/energywebfoundation/ddhub-client-gateway",
+  "links": [
+   [
+    "Revisión 06b113b",
+    "https://github.com/energywebfoundation/ddhub-client-gateway/tree/06b113bec86832d1f160ab29a09bf9c6b5a79978"
+   ],
+   [
+    "Licencia en catálogo",
+    "https://cirpass2.eu/dpp-license-type/mit/"
+   ],
+   [
+    "Licencia",
+    "https://github.com/energywebfoundation/ddhub-client-gateway/blob/06b113bec86832d1f160ab29a09bf9c6b5a79978/LICENSE"
+   ]
+  ],
+  "state": "Sin actividad reciente",
+  "lic": "MIT",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-12-10",
+  "evidence": "Directa",
+  "cat": "Data Exchange Gateway",
+  "cards": [
+   53
+  ]
+ },
+ {
+  "id": 54,
+  "name": "Energy Web Verified Compute Cloud · VCC",
+  "phase": "4",
+  "role": "T",
+  "kind": "NF",
+  "area": "IXO",
+  "effort": "4",
+  "host": "4",
+  "tech": "EWX · operadores distribuidos · Node-RED",
+  "action": "Contrastar cómo verificar un cálculo",
+  "desc": "Servicio de cómputo distribuido donde operadores ejecutan cargas y acuerdan resultados. Se consultó el cliente de escritorio y el nodo ejecutor asociado. Son partes del sistema.",
+  "fit": "La idea útil es permitir a un tercero repetir el cálculo de un evento a partir de entradas, reglas y versiones congeladas. Empezar por un justificante local exportable.",
+  "risk": "No se identificó un único repositorio de toda la nube. El consenso exige operadores y red. Verificar aritmética no demuestra que la materia se hubiera desechado.",
+  "test": "Dar un expediente ficticio a otra entidad. Pedirle que reproduzca la cifra sin contactar a RIVED. Solo estudiar VCC si exige ejecución independiente continua.",
+  "url": "https://github.com/energywebfoundation/ewx-vcc-runtime-app",
+  "links": [
+   [
+    "Revisión c3a40ca",
+    "https://github.com/energywebfoundation/ewx-vcc-runtime-app/tree/c3a40cae8835016aec1534b90ba2897e0d829b7c"
+   ],
+   [
+    "Nodo de ejecución",
+    "https://github.com/energywebfoundation/ewx-worker-node-server"
+   ],
+   [
+    "Revisión del nodo",
+    "https://github.com/energywebfoundation/ewx-worker-node-server/tree/d3add2200d9e291ea20c7e52620ec3b9b9ddf418"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "Sin indicar",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-10-22",
+  "evidence": "Parcial",
+  "cat": "Verified Compute",
+  "cards": [
+   54
+  ]
+ },
+ {
+  "id": 56,
+  "name": "Energy Web Switchboard",
+  "phase": "3",
+  "role": "U",
+  "kind": "WN",
+  "area": "GUO",
+  "effort": "4",
+  "host": "4",
+  "tech": "Angular · TypeScript · identidades EWX",
+  "action": "Diseñar la delegación de responsabilidades",
+  "desc": "Aplicación web para administrar identidades, activos y controles de acceso con roles y credenciales en Energy Web.",
+  "fit": "Estudiar las vistas de solicitud, aprobación y retirada de un rol. Aplicarlas al relevo de gestores de eventos y a una posible facultad de validar evidencias.",
+  "risk": "Un miembro de grupo, un gestor de evento y un emisor autorizado son funciones distintas. Instalar la aplicación añadiría una red que Tracker no necesita para representarlas.",
+  "test": "Prototipar una matriz de tres roles por tres acciones. Comprobar que retirar a un responsable elimina su capacidad de publicar evidencias pendientes.",
+  "url": "https://github.com/energywebfoundation/switchboard-dapp",
+  "links": [
+   [
+    "Revisión e7739a0",
+    "https://github.com/energywebfoundation/switchboard-dapp/tree/e7739a09fb0d4e3b9e4b33abe85c80624cddb598"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "Sin indicar",
+  "repoLic": "GPL-3.0",
+  "archived": false,
+  "push": "2026-12-18",
+  "evidence": "Directa",
+  "cat": "Identity & Access Management",
+  "cards": [
+   56
+  ]
+ },
+ {
+  "id": 57,
+  "name": "Energy Web SSI-HUB",
+  "phase": "4",
+  "role": "D",
+  "kind": "NB",
+  "area": "GUX",
+  "effort": "4",
+  "host": "4",
+  "tech": "NestJS · TypeScript · Docker · contratos EWX",
+  "action": "Coordinar solicitudes de credenciales en red",
+  "desc": "Servicio multiusuario que intermedia solicitudes y emisión de credenciales, y mantiene información de contratos e identidades para acelerar consultas.",
+  "fit": "Un consorcio que ya opere Energy Web podría identificar al taller emisor. Tracker consultaría su estado institucional y mantendría permisos locales por proyecto.",
+  "risk": "Requiere identidades de red, actualización de datos y separación por entidad. Una caché desactualizada puede conservar un rol que ya no procede.",
+  "test": "Si el socio proporciona un entorno, ensayar dos talleres con el mismo gestor y retirar un rol. Medir cuándo deja de autorizarse el acceso.",
+  "url": "https://github.com/energywebfoundation/ssi-hub",
+  "links": [
+   [
+    "Revisión 7545e9a",
+    "https://github.com/energywebfoundation/ssi-hub/tree/7545e9ad659c278040d5a2715c62667efffe61cb"
+   ]
+  ],
+  "state": "Sin etiqueta",
+  "lic": "Sin indicar",
+  "repoLic": "Por verificar",
+  "archived": false,
+  "push": "2026-12-28",
+  "evidence": "Directa",
+  "cat": "Identity & Access Management",
+  "cards": [
+   57
+  ]
+ },
+ {
+  "id": 58,
+  "name": "DIDKit",
+  "phase": "4",
+  "role": "D",
+  "kind": "LF",
+  "area": "XU",
+  "effort": "3",
+  "host": "2",
+  "tech": "Rust · CLI · bindings · DID y VC",
+  "action": "Identificar riesgos de una dependencia archivada",
+  "desc": "Herramientas de identidad y credenciales para varios lenguajes. SpruceID archivó los enlaces de DIDKit y remite a su biblioteca ssi y otros proyectos móviles.",
+  "fit": "Útil si un colaborador trae un archivo histórico generado con DIDKit. Conservar ejemplos de compatibilidad para leerlos y documentar una migración.",
+  "risk": "No añadir binarios sin mantenimiento al servicio de producción. La alternativa propuesta por el autor exige su propia evaluación y pruebas de formato.",
+  "test": "Si hay documentos heredados, comprobar una muestra sintética con un lector mantenido. Sin formatos heredados, descartar la dependencia.",
+  "url": "https://github.com/spruceid/didkit",
+  "links": [
+   [
+    "Revisión 57a3b45",
+    "https://github.com/spruceid/didkit/tree/57a3b45111f8b1003ef1a50cf7cf21c81cd59cb1"
+   ],
+   [
+    "Alternativa del autor",
+    "https://github.com/spruceid/ssi"
+   ]
+  ],
+  "state": "Sin actividad reciente",
+  "lic": "Apache-2.0",
+  "repoLic": "Apache-2.0",
+  "archived": true,
+  "push": "2025-07-10",
+  "evidence": "Directa",
+  "cat": "DID",
+  "cards": [
+   58
+  ]
+ }
+]
+</script>
+<script id="dictionary" type="application/json">
+[
+ [
+  "productIdentifier",
+  "GTIN del artículo",
+  "B",
+  "El ID interno y el slug no son un GTIN. Debe facilitarlo el titular del código.",
+  "structured",
+  "eudpp:hasUniqueProductIdentifier"
+ ],
+ [
+  "modelNumber",
+  "Referencia de modelo",
+  "N",
+  "Pedir al fabricante el código de diseño común a varias unidades, si lo utiliza.",
+  "none",
+  ""
+ ],
+ [
+  "batchLotNumber",
+  "Identificador de lote",
+  "B",
+  "Un proyecto puede agrupar piezas distintas. Definir primero el criterio del lote con el taller.",
+  "none",
+  ""
+ ],
+ [
+  "serialNumber",
+  "Serie individual",
+  "B",
+  "unitsProduced es un recuento. Crear identidad persistente por objeto solo si se sigue cada pieza.",
+  "none",
+  ""
+ ],
+ [
+  "manufacturerName",
+  "Fabricante",
+  "B",
+  "El autor del proyecto o el propietario del grupo no acreditan quién fabrica legalmente.",
+  "exact",
+  "eudpp:actorName"
+ ],
+ [
+  "manufacturerAddress",
+  "Domicilio del fabricante",
+  "N",
+  "Obtener la dirección empresarial verificada, separada del perfil personal.",
+  "none",
+  ""
+ ],
+ [
+  "importerName",
+  "Importador",
+  "N",
+  "Lo facilita el operador económico cuando exista importación.",
+  "exact",
+  "eudpp:actorName"
+ ],
+ [
+  "importerAddress",
+  "Domicilio de importación",
+  "N",
+  "Pedir una dirección de negocio con fuente y fecha de vigencia.",
+  "none",
+  ""
+ ],
+ [
+  "euResponsiblePerson",
+  "Responsable en la UE",
+  "N",
+  "Registrar la designación y su alcance. No asignar el rol a un administrador de RIVED.",
+  "none",
+  ""
+ ],
+ [
+  "productName",
+  "Denominación de la pieza",
+  "A",
+  "ProductProduction.name sirve de propuesta si el título describe un único producto.",
+  "exact",
+  "eudpp:productName"
+ ],
+ [
+  "productCategory",
+  "Tipo de artículo",
+  "A",
+  "Contrastar ProductProduction.category con el vocabulario de destino. Una reparación puede agrupar varias piezas.",
+  "none",
+  ""
+ ],
+ [
+  "productDescription",
+  "Descripción de producto",
+  "A",
+  "Revisar ProductProduction.description. Es opcional y puede describir la actividad o incluir datos privados.",
+  "exact",
+  "eudpp:description"
+ ],
+ [
+  "fiberComposition",
+  "Fibras y proporciones",
+  "B",
+  "La categoría y el porcentaje usado del material no especifican fibras. Solicitar etiqueta o análisis y validar el total.",
+  "structured",
+  "tx-core:hasFibreCompositionComponent"
+ ],
+ [
+  "recycledContentPercentage",
+  "Fracción reciclada",
+  "B",
+  "Reutilizar tela no acredita contenido reciclado en la fibra. Exigir procedencia y base de masa.",
+  "structured",
+  "tx-rec:RecycledContent"
+ ],
+ [
+  "careInstructions",
+  "Cuidados",
+  "T",
+  "Preguntar al taller qué cuidados recomienda tras la transformación.",
+  "structured",
+  "tx-proc:hasCareInstruction"
+ ],
+ [
+  "substancesOfConcern",
+  "Sustancias",
+  "E",
+  "Solicitar declaración de sustancias o análisis con fecha y ámbito de aplicación.",
+  "structured",
+  "eudpp:containsSubstanceOfConcern"
+ ],
+ [
+  "certifications",
+  "Certificados",
+  "E",
+  "Obtener emisor, alcance, evidencia y fecha de validez. Una foto no basta.",
+  "none",
+  ""
+ ],
+ [
+  "countryOfManufacture",
+  "País de fabricación",
+  "B",
+  "La ubicación del perfil o del encuentro no demuestra el país de fabricación.",
+  "none",
+  ""
+ ],
+ [
+  "carbonFootprint",
+  "Huella de carbono",
+  "B",
+  "estimatedCo2KgProduction estima emisiones evitadas. La huella requiere inventario y límites propios.",
+  "structured",
+  "eudpp:CarbonFootprint"
+ ],
+ [
+  "environmentalFootprintScore",
+  "Puntuación PEF",
+  "E",
+  "Requiere evaluación ambiental multicriterio con método y categorías documentados.",
+  "structured",
+  "eudpp:EnvironmentalFootprintScore"
+ ],
+ [
+  "recyclabilityScore",
+  "Índice de reciclabilidad",
+  "E",
+  "Obtener una evaluación del artículo acabado y del método de separación.",
+  "structured",
+  "tx-rec:hasRecyclabilityScore"
+ ],
+ [
+  "recyclabilityLabel",
+  "Clase de reciclabilidad",
+  "E",
+  "Solo con sistema de clasificación y evidencia aplicables a esa prenda.",
+  "structured",
+  "tx-rec:hasRecyclabilityLabel"
+ ],
+ [
+  "monoMaterialPercentage",
+  "Fracción monomaterial",
+  "E",
+  "Derivarla de una composición completa y comprobada, incluyendo accesorios cuando corresponda.",
+  "none",
+  ""
+ ],
+ [
+  "expectedLifespan",
+  "Duración prevista",
+  "E",
+  "Hacen falta hipótesis de uso y evidencia de duración. La fecha del proyecto no basta.",
+  "structured",
+  "tx-ind:LifetimeOfProduct"
+ ],
+ [
+  "durabilityPillingResistance",
+  "Formación de bolitas",
+  "E",
+  "Informe de ensayo de pilling y escala utilizada.",
+  "structured",
+  "tx-dur:PillingResistance"
+ ],
+ [
+  "durabilityAbrasionResistance",
+  "Abrasión",
+  "E",
+  "Pedir ensayo y ciclos medidos por material o producto.",
+  "structured",
+  "tx-dur:AbrasionResistance"
+ ],
+ [
+  "durabilityColorFastnessWashing",
+  "Color tras el lavado",
+  "E",
+  "Resultados de solidez con condiciones y método de prueba.",
+  "structured",
+  "tx-dur:ColourFastness"
+ ],
+ [
+  "durabilityColorFastnessLight",
+  "Resistencia a la luz",
+  "E",
+  "Solicitar resultado de exposición y escala.",
+  "structured",
+  "tx-dur:ColourFastness"
+ ],
+ [
+  "durabilityDimensionalStability",
+  "Encogimiento",
+  "E",
+  "Registrar cambio dimensional bajo un protocolo de lavado.",
+  "structured",
+  "tx-dur:DimensionalStability"
+ ],
+ [
+  "durabilityTearStrength",
+  "Desgarro",
+  "E",
+  "Exigir ensayo de resistencia y unidad.",
+  "none",
+  ""
+ ],
+ [
+  "repairInstructions",
+  "Guía de reparación",
+  "T",
+  "repairSummary describe trabajo pasado. Pedir una instrucción repetible y revisar antes de publicar.",
+  "structured",
+  "tx-rep:hasRepairGuidance"
+ ],
+ [
+  "sparePartsAvailability",
+  "Disponibilidad de repuestos",
+  "T",
+  "Pedir al taller qué puede reponer, plazo y canal.",
+  "none",
+  ""
+ ],
+ [
+  "disassemblyInstructions",
+  "Guía de desmontaje",
+  "T",
+  "Añadir pasos, herramientas y límites de desmontaje.",
+  "none",
+  ""
+ ],
+ [
+  "recyclingInstructions",
+  "Guía de reciclaje",
+  "T",
+  "Documentar instrucciones por material y destino disponible.",
+  "none",
+  ""
+ ],
+ [
+  "collectionPointsUrl",
+  "Puntos de devolución",
+  "T",
+  "Validar una URL operativa por territorio. El enlace de grupo por sí solo no lo acredita.",
+  "none",
+  ""
+ ],
+ [
+  "takeBackProgram",
+  "Programa de retorno",
+  "T",
+  "Confirmar responsable, alcance, fechas y mecanismo de devolución.",
+  "none",
+  ""
+ ],
+ [
+  "microplasticsRelease",
+  "Emisión de microplásticos",
+  "E",
+  "Necesita método y resultado de ensayo. Evitar inferir desde la categoría.",
+  "structured",
+  "eudpp:MicroplasticRelease"
+ ],
+ [
+  "microplasticsSheddingRate",
+  "Tasa de desprendimiento",
+  "E",
+  "Medir cantidad por unidad y ciclo en laboratorio.",
+  "structured",
+  "eudpp:MicroplasticRelease"
+ ],
+ [
+  "supplyChainTraceability",
+  "Cadena de suministro",
+  "B",
+  "ProductGroup atribuye crédito. Faltan vínculos de lote, entrega, recepción y consumo.",
+  "none",
+  ""
+ ],
+ [
+  "weavingCountry",
+  "País de tejido",
+  "N",
+  "Solicitar al proveedor instalación y país de esa etapa.",
+  "none",
+  ""
+ ],
+ [
+  "dyeingCountry",
+  "País de tintura",
+  "N",
+  "Confirmar procedencia de la tintura, no la del taller de reparación.",
+  "none",
+  ""
+ ],
+ [
+  "assemblyCountry",
+  "Lugar de confección",
+  "N",
+  "Vincular al centro que confeccionó la prenda concreta.",
+  "none",
+  ""
+ ],
+ [
+  "dyeingMethod",
+  "Procedimiento de tintura",
+  "N",
+  "Obtener declaración de proceso de la instalación.",
+  "none",
+  ""
+ ],
+ [
+  "finishingProcesses",
+  "Acabados",
+  "N",
+  "Recoger tratamientos por lote con el proveedor.",
+  "structured",
+  "tx-proc:FinishingProcess"
+ ],
+ [
+  "waterConsumptionLiters",
+  "Agua consumida",
+  "B",
+  "estimatedWaterLProduction mide agua evitada estimada. No indica el consumo real del proceso.",
+  "structured",
+  "eudpp:WaterConsumptionResult"
+ ],
+ [
+  "energyConsumptionKwh",
+  "Energía del proceso",
+  "E",
+  "Solicitar consumo asignado y unidad funcional. El tiempo de reparación no mide kWh.",
+  "structured",
+  "eudpp:EnergyConsumptionResult"
+ ],
+ [
+  "transportDistanceKm",
+  "Recorrido logístico",
+  "N",
+  "Pedir trayectos y distancias. No deducirlos de dos ubicaciones públicas.",
+  "none",
+  ""
+ ],
+ [
+  "transportMode",
+  "Medio de transporte",
+  "N",
+  "Registrar modo por trayecto con la parte logística.",
+  "none",
+  ""
+ ],
+ [
+  "laborConditionsCertification",
+  "Certificación laboral",
+  "E",
+  "Necesita acreditación de la instalación. Participar en un grupo no demuestra condiciones laborales.",
+  "none",
+  ""
+ ],
+ [
+  "animalWelfareStatus",
+  "Bienestar animal",
+  "E",
+  "Si corresponde, pedir declaración independiente sobre origen y prácticas.",
+  "none",
+  ""
+ ],
+ [
+  "packagingRecycledContentPct",
+  "Reciclado en el embalaje",
+  "N",
+  "Pedir ficha del envase y su masa, separadas de los materiales textiles.",
+  "none",
+  ""
+ ],
+ [
+  "packagingRecyclability",
+  "Reciclabilidad del embalaje",
+  "N",
+  "Registrar tipo y vía de recogida del envase.",
+  "none",
+  ""
+ ],
+ [
+  "ecoScoreValue",
+  "Valor Eco-Score",
+  "E",
+  "Obtener resultado con método, versión y territorio.",
+  "none",
+  ""
+ ],
+ [
+  "ecoScoreGrade",
+  "Clase Eco-Score",
+  "E",
+  "Solo clasificar con escala válida y valor de origen.",
+  "none",
+  ""
+ ],
+ [
+  "pefClimateChange",
+  "PEF de cambio climático",
+  "B",
+  "No convertir emisiones evitadas de Tracker en impacto climático de ciclo de vida.",
+  "none",
+  ""
+ ],
+ [
+  "pefWaterUse",
+  "PEF de uso de agua",
+  "B",
+  "Litros estimados evitados no equivalen a impactos ponderados de uso de agua.",
+  "none",
+  ""
+ ],
+ [
+  "pefEutrophication",
+  "PEF de eutrofización",
+  "E",
+  "Hace falta inventario de emisiones y caracterización.",
+  "none",
+  ""
+ ],
+ [
+  "pefResourceDepletion",
+  "PEF de recursos",
+  "E",
+  "Pedir impactos por categoría de recurso con método PEF.",
+  "none",
+  ""
+ ],
+ [
+  "durabilityBonusMalus",
+  "Ajuste por durabilidad",
+  "E",
+  "Aplicar solo con un método que reconozca pruebas de durabilidad.",
+  "none",
+  ""
+ ],
+ [
+  "microfiberReleaseCoefficient",
+  "Coeficiente de microfibras",
+  "E",
+  "Requiere un coeficiente con fuente y ámbito que coincidan con el artículo.",
+  "none",
+  ""
+ ]
+]
+</script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const all=q=>[...document.querySelectorAll(q)];
+const records=JSON.parse($('#records').textContent);
+const fields=JSON.parse($('#dictionary').textContent);
+const project=id=>records.find(row=>row.id===Number(id));
+const phases=['Todos','Probar ahora','Con socio','Referencia','Posponer'];
+const colors=['any','now','partner','learn','wait'];
+const roles={I:'Integración',A:'Adaptar modelo',U:'Referencia UX',T:'Método o algoritmo',S:'Producto paralelo',V:'Alternativa',D:'Sin adopción'};
+const kinds={W:'Web',B:'Backend',D:'Esquema o guía',L:'Biblioteca',F:'Procesamiento',M:'Móvil',N:'Red distribuida'};
+const areas={P:'Proyectos',R:'Reparación',M:'Materiales',I:'Impacto',Q:'Ficha y QR',U:'Personas e identidad',G:'Grupos',O:'Eventos y organizaciones',W:'Widgets',X:'Intercambio y API'};
+const levels=['','Baja','Media','Alta','Muy alta'];
+const days=['','1–3 días','4–10 días','11–25 días','Más de 25 días'];
+const estimates=['','Análisis de datos o maqueta local.','Adaptador o prototipo con pruebas.','Servicio con estado o procesos de identidad.','Red de terceros y coordinación operativa.'];
+const hosts=['Sin instalar','Web o Node','Servicio aislado','Varios servicios','Red externa','Cliente móvil'];
+const cost=[
+ ['Reutilizar ideas o ficheros declarativos.','Revisar la versión y los derechos de uso. Portar solo la lógica útil y comprobar ejemplos.','Viable hoy para estudiar y diseñar.'],
+ ['Integrar en la interfaz o ejecutar en el lado servidor.','Verificar dependencias, Node 22, memoria, procesamiento y límites por petición.','Buen encaje técnico. La madurez y el uso se juzgan por separado.'],
+ ['Añadir una herramienta de pruebas o un servicio privado.','Fijar la imagen y arquitectura, cuota CPU/RAM, acceso restringido y, si aplica, base propia.','Probar fuera de producción y medir.'],
+ ['Operar varios contenedores, bases o agentes.','Configurar volúmenes, secretos por servicio, restauración, supervisión y actualización coordinada.','Presupuestar entorno separado antes de adoptar.'],
+ ['Intercambiar datos o cálculos con nodos y terceros.','Acordar red, identidad, operadores, disponibilidad y responsabilidad sobre los datos.','Un servidor por sí solo no resuelve la dependencia.'],
+ ['Integrarse con una cartera o aplicación móvil.','Versión compatible, distribución, pruebas en dispositivos y recuperación de cuenta.','Hetzner puede alojar el backend. El cliente requiere otro canal.']
+];
+const paths={
+ print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ arrow:'M4 12h16m-6-6 6 6-6 6',chev:'M9 5l7 7-7 7',
+ compare:'M3 4h7v16H3zM14 4h7v16h-7z',
+ search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.2 5.3L22 21',
+ tune:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z',
+ close:'M5 5l14 14M19 5 5 19',out:'M6 18 18 6M7 6h11v11',
+ W:'M3 4h18v16H3zM3 9h18M6 6.5h.2M9 6.5h.2M6.5 13h7M6.5 16h10',
+ L:'M8 7l-6 5 6 5m8-10 6 5-6 5M14 4l-4 16',
+ F:'M3 5h18M3 12h18M3 19h18M8 3v4m9 3v4m-7 3v4',
+ B:'M3 3h18v7H3zM3 14h18v7H3zM6.5 6.5H7m-.5 11H7',
+ N:'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4m-7 4v-4h14v4',
+ M:'M6 2h12v20H6zM10 5h4M11 19h2',
+ D:'M5 2h10l4 4v16H5zM14 2v5h5M8.5 11h7m-7 4h7m-7 4h4',
+ check:'M4 12l5 5L20 6',plus:'M4 12h16M12 4v16'
+};
+function icon(k){return `<svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`}
+all('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
+const list=(codes,dict)=>[...codes].map(c=>dict[c]).join(' · ');
+const ascii=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-_–./]/g,' ');
+const tokens=s=>ascii(s).trim().split(/\s+/).filter(Boolean);
+const idx=r=>r.cards.map(n=>String(n).padStart(2,'0')).join(' y ');
+const unique=k=>Array.from(new Set(records.map(r=>r[k]))).sort().map(v=>[v,v]);
+const object=arr=>Object.fromEntries(arr.map((name,i)=>[i,name]).filter(([,n])=>n));
+function options(key,values,heading){
+ const pairs=Array.isArray(values)?values:Object.entries(values);
+ $('#'+key).innerHTML=`<option value="">${heading}</option>`+pairs.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+}
+options('area',areas,'Área de Tracker');options('kind',kinds,'Tipo técnico');options('role',roles,'Tipo de uso');
+options('effort',object(levels),'Todas');options('host',object(hosts),'Todos');options('state',unique('state'),'Todos');
+options('cat',unique('cat'),'Todas');options('lic',unique('lic'),'Todas');options('evidence',unique('evidence'),'Todas');
+const priorities=[15,7,12,8,16,6,36,1,2,13,10,45,11,34,20,30,31,33,18,44,19];
+const rank=r=>priorities.includes(r.id)?priorities.indexOf(r.id):100*Number(r.phase)+r.id;
+const sorters={priority:(a,b)=>rank(a)-rank(b),source:(a,b)=>a.id-b.id,name:(a,b)=>a.name.localeCompare(b.name,'es'),effort:(a,b)=>a.effort-b.effort||rank(a)-rank(b),host:(a,b)=>a.host-b.host||rank(a)-rank(b)};
+const filters=['area','kind','role','effort','host','state','lic','evidence','cat'];
+const searchable=new Map(records.map(r=>[r.id,ascii([idx(r),r.name,r.action,r.desc,r.fit,r.risk,r.test,r.tech,r.url,r.cat,r.lic,r.repoLic,r.archived?'archivado':'',roles[r.role],list(r.kind,kinds),list(r.area,areas),hosts[r.host],r.id===27?'Spehereon':r.id===20?'Keicloack':''].join(' '))]));
+let phase='0', visible=[], selected=new Set();
+function badge(r){return `<span class="badge ${colors[r.phase]}">${phases[r.phase]}</span>`}
+function effort(r){return `<span class="level"><i aria-hidden="true">${[1,2,3,4].map(v=>`<i class="${v<=Number(r.effort)?'on':''}"></i>`).join('')}</i>${levels[r.effort]}</span>`}
+function item(r){
+ const area=$('#area').value,kind=$('#kind').value;
+ const names=[...new Set([area,...r.area].filter(Boolean))].map(c=>areas[c]);
+ return `<tr data-row="${r.id}">
+ <td><input type="checkbox" aria-label="Comparar ${r.name}" value="${r.id}" ${selected.has(r.id)?'checked':''}></td>
+ <th scope="row"><div class="rowLabel"><span class="tile">${icon(kind||r.kind[0])}</span><div><button data-id="${r.id}" class="rowTitle">${r.name}</button><small>${r.action}</small></div></div></th>
+ <td>${badge(r)}<small>${roles[r.role]}</small></td>
+ <td><span class="mob">Área</span>${names[0]}<small>${names.slice(1,2).join('')}${names.length>2?' +'+(names.length-2):''}</small></td>
+ <td class="tech"><span class="mob">Tecnología</span>${kinds[kind||r.kind[0]]}<small>${r.tech.split(' · ').slice(0,2).join(' · ')}</small></td>
+ <td><span class="mob">Complejidad</span>${effort(r)}</td>
+ <td><span class="mob">Despliegue</span>${hosts[r.host]}</td><td>${icon("chev")}</td></tr>`;
+}
+function render(){
+ const values=Object.fromEntries(filters.map(k=>[k,$('#'+k).value]));
+ filters.forEach(k=>$('#'+k).classList.toggle('changed',!!values[k]));
+ const words=tokens($('#search').value);
+ const pool=records.filter(r=>words.every(w=>searchable.get(r.id).includes(w))&&filters.every(k=>!values[k]||(['area','kind'].includes(k)?r[k].includes(values[k]):r[k]===values[k])));
+ visible=pool.filter(r=>phase==='0'||r.phase===phase).sort(sorters[$('#order').value]);
+ all('#phases button').forEach((el,i)=>{
+  el.setAttribute('aria-pressed',el.dataset.p===phase);
+  el.querySelector('b').textContent=i===0?pool.length:pool.filter(r=>r.phase===String(i)).length;
+ });
+ $('#found').textContent=`${visible.length} de ${records.length} análisis`;
+ const adv=filters.slice(3).filter(k=>values[k]).length;
+ $('#extraNumber').textContent=adv?' ('+adv+')':'';
+ $('#clear').hidden=!$('#search').value&&phase==='0'&&!Object.values(values).some(Boolean);
+ $('#export').disabled=!visible.length;$('#noRows').hidden=!!visible.length;
+ $('#items').innerHTML=visible.map(item).join('');
+ syncSelection();
+}
+$('#phases').innerHTML=phases.map((p,i)=>`<button data-p="${i}" class="${colors[i]}">${i?'<i></i>':''}${p}<b></b></button>`).join('');
+$('#phases').onclick=e=>{const b=e.target.closest('button');if(b){phase=b.dataset.p===phase?'0':b.dataset.p;render()}};
+function reset(v={},p='0'){
+ $('#search').value='';filters.forEach(k=>$('#'+k).value=v[k]||'');phase=p;$('#order').value='priority';render();
+}
+$('#clear').onclick=()=>{reset();$('#search').focus()};
+$('#noRows button').onclick=$('#clear').onclick;
+$('#search').oninput=render;[...filters,'order'].forEach(k=>$('#'+k).onchange=render);
+function more(show){$('#extra').hidden=!show;$('#more').setAttribute('aria-expanded',show)}
+$('#more').onclick=()=>more($('#extra').hidden);
+function syncSelection(){
+ $('#selection').hidden=!selected.size;
+ $('#selection').innerHTML=`<strong>${selected.size}/3</strong>`+[...selected].map(i=>`<button class="remove" data-remove="${i}" aria-label="Quitar ${project(i).name}">${project(i).name} ${icon('close')}</button>`).join('')+`<button id="emptySel" class="textbtn">Quitar selección</button>`;
+ $('#compare').disabled=selected.size<2;
+ $('#cmpLabel').textContent=`Comparar (${selected.size})`;
+ all('#items input').forEach(c=>{c.checked=selected.has(Number(c.value));c.disabled=selected.size>=3&&!c.checked;c.closest('tr').classList.toggle('picked',c.checked)});
+}
+function toggle(id){if(selected.has(id))selected.delete(id);else if(selected.size<3)selected.add(id);syncSelection()}
+$('#selection').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.remove)toggle(Number(b.dataset.remove));else{selected.clear();syncSelection()}($('#selection button')||$('#search')).focus()};
+$('#items').onchange=e=>toggle(Number(e.target.value));
+function reference(id){return `<button data-id="${id}" class="ref">${project(id).name} ${icon('out')}</button>`}
+all('[data-refs]').forEach(o=>o.innerHTML=o.dataset.refs.split(' ').map(reference).join(''));
+const dialog=$('#detail');
+function sourceLink(url,label){return `<a target="_blank" rel="noopener noreferrer" href="${url}">${label} ${icon('out')}</a>`}
+function links(r){return [[r.url,r.id===17?'Repositorio histórico':r.id===43?'Demo relacionada':'Repositorio'],...r.links.map(([n,u])=>[u,n])].map(([u,n])=>sourceLink(u,n)).join(' ')}
+function detailOpen(title,info,content,wide=false){
+ dialog.classList.toggle('wide',wide);$('#modalMeta').textContent=info;
+ $('#modalBody').innerHTML=`<h2 id="modalHeading">${title}</h2>`+content;
+ mobileTables(dialog);
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;$('#close').focus({preventScroll:true});
+}
+function detail(r){
+ const historical=r.id===45?'espejo histórico':r.id===43?'demo relacionada':'repositorio';
+ const facts=[['Área de Tracker',list(r.area,areas)],['Tipo de solución',list(r.kind,kinds)],['Categoría CIRPASS-2',r.cat],['Tecnologías',r.tech],['Prueba estimada',levels[r.effort]+' · '+days[r.effort]+'-persona'],['Despliegue',hosts[r.host]+' · '+cost[r.host][2]],['Estado en captura',r.state],['Licencia en captura',r.lic],['Licencia de referencia',r.repoLic],['Evidencia',r.evidence+(r.push?' · último envío al '+historical+' el '+r.push:'')+(r.archived?' · '+historical+' archivado':'')]];
+ const dif=r.lic!==r.repoLic;
+ detailOpen(r.name,'CIRPASS-2   /   '+(r.cards.length===2?'Fichas ':'Ficha ')+idx(r),`
+ <div class="tags">${badge(r)}<b>${roles[r.role]}</b></div>
+ <p class="em">${r.action}</p><p>${r.desc}</p>
+ <h3>Cómo se conecta con Tracker</h3><p>${r.fit}</p><h3>Qué limita su uso</h3><p>${r.risk}</p>
+ <aside class="note"><b>Prueba para decidir</b><p>${r.test}</p></aside>
+ <h3>Viabilidad técnica</h3><dl class="facts">${facts.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+ ${dif?'<p class="hint">La información de licencia está incompleta o difiere entre fuentes. Revisar la distribución exacta antes de reutilizar código.</p>':''}
+ <h3>Fuentes de la ficha</h3><div class="links">${links(r)}</div>
+ <div class="buttons bottom"><button id="addCompare" class="primary" ${selected.size===3&&!selected.has(r.id)?'disabled':''}>${selected.has(r.id)?'Quitar de comparación':selected.size===3?'Comparación completa':'Añadir a comparación'}</button><button id="backDetail">Cerrar ficha</button></div>`);
+ $('#backDetail').onclick=()=>dialog.close();
+ $('#addCompare').onclick=()=>{toggle(r.id);dialog.close()};
+}
+$('#compare').onclick=()=>{
+ const rows=[...selected].map(project);
+ const attrs=[['Decisión',r=>badge(r)+' '+roles[r.role]],['Objetivo',r=>r.action],['Uso de datos',r=>r.fit],['Límites',r=>r.risk],['Prueba',r=>r.test],['Tecnología',r=>r.tech],['Esfuerzo',r=>levels[r.effort]+' · '+days[r.effort]+'-persona'],['Infraestructura',r=>hosts[r.host]+' · '+cost[r.host][2]],['Licencia de referencia',r=>r.repoLic],['Evidencia',r=>r.evidence+' · '+sourceLink(r.url,'Fuente')]];
+ detailOpen('Comparar proyectos',rows.length+' análisis seleccionados',`<div class="scroll"><table class="matrix compareTable"><thead><tr><th>Dimensión</th>${rows.map(r=>`<th>${r.name}</th>`).join('')}</tr></thead><tbody>${attrs.map(([a,fn])=>`<tr><th>${a}</th>${rows.map(r=>`<td>${fn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,true);
+};
+$('#close').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-id]');
+ if(trigger){detail(project(trigger.dataset.id));return}
+ const row=e.target.closest('[data-row]');
+ if(row&&!e.target.closest('input,button')&&!window.getSelection().toString()){row.querySelector('button').focus({preventScroll:true});detail(project(row.dataset.row))}
+});
+// Native modal and keyboard behavior https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
+// Local download https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static
+function csv(name,lines){
+ const cell=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const file=new Blob(['\ufeff'+lines.map(line=>line.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('#export').onclick=()=>csv('tracker-cirpass-seleccion',[['Fichas','Proyecto','Prioridad','Uso','Aplicación','Área','Tipo','Categoría CIRPASS-2','Tecnologías','Complejidad','Días-persona estimados','Despliegue','Descripción','Conexión','Riesgo','Prueba','Captura','Licencia declarada','Licencia de referencia','Evidencia','Último envío','Referencia archivada','Repositorio','Enlaces'],...visible.map(r=>[idx(r),r.name,phases[r.phase],roles[r.role],r.action,list(r.area,areas),list(r.kind,kinds),r.cat,r.tech,levels[r.effort],days[r.effort],hosts[r.host],r.desc,r.fit,r.risk,r.test,r.state,r.lic,r.repoLic,r.evidence,r.push,r.archived?'Sí':'Sin señal de archivo',r.url,r.links.map(l=>l[1]).join(' ')])]);
+const focusExamples={P:[15,7,12],R:[12,6,45],M:[8,16,44],I:[6,44,48],Q:[12,36,10],U:[20,34,30],G:[16,18,33],O:[7,34,31],W:[12,36],X:[7,16,2]};
+const rowButtons=(a,p)=>{
+ const n=records.filter(r=>r.area.includes(a)&&(!p||r.phase===String(p))).length;
+ return n?`<button class="heat ${colors[p]}" data-area="${a}" data-prio="${p}" aria-label="${areas[a]}, ${phases[p]}, ${n} resultados">${n}</button>`:'<span class="hint">0</span>';
+};
+$('#areaTable').innerHTML+=`<thead><tr><th>Área del producto</th>${phases.map(p=>`<th>${p}</th>`).join('')}<th>Ejemplos</th></tr></thead><tbody>${Object.entries(areas).map(([k,v])=>`<tr><th>${v}</th>${phases.map((_,p)=>`<td>${rowButtons(k,p)}</td>`).join('')}<td>${focusExamples[k].map(reference).join(' ')}</td></tr>`).join('')}</tbody>`;
+$('#deployRows').innerHTML=hosts.map((v,k)=>`<tr><th>${v}<small><button class="textbtn" data-host="${k}">Ver ${records.filter(r=>r.host===String(k)).length} análisis →</button></small></th>${cost[k].map(t=>`<td>${t}</td>`).join('')}</tr>`).join('');
+$('#effortScale').innerHTML=levels.map((n,i)=>i?`<article>${effort({effort:i})}<h4>${days[i]}-persona</h4>${estimates[i]}</article>`:'').join('');
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-area],[data-host]');if(!target)return;
+ const d=target.dataset;more(d.host!==undefined);
+ reset(d.area?{area:d.area}:{host:d.host},d.prio||'0');location.hash='explorar';
+});
+const fstates={A:'Proponer y revisar',B:'Bloquear inferencia',T:'Preguntar al taller',N:'Pedir a la cadena',E:'Exigir evidencia'};
+const onto={exact:'Exacta',structured:'Estructurada',none:'Sin término'};
+options('mapStatus',Object.entries(fstates).map(([k,v])=>[k,v+' ('+fields.filter(f=>f[2]===k).length+')']),'Todas las situaciones');
+options('ont',onto,'Cualquier relación');
+let activeFields=[];
+function renderFields(){
+ const status=$('#mapStatus').value,match=$('#ont').value,query=tokens($('#fieldSearch').value);
+ activeFields=fields.filter(f=>(!status||f[2]===status)&&(!match||f[4]===match)&&query.every(w=>ascii(f.join(' ')).includes(w)));
+ $('#fieldRows').innerHTML=activeFields.map(([key,title,s,why,m,term])=>`<tr><th>${title}<small><code>${key}</code></small></th><td><span class="flag state${s}">${fstates[s]}</span></td><td>${why}</td><td>${onto[m]}<small>${term}</small></td></tr>`).join('');
+ mobileTables($('#textil'));
+ $('#fcount').textContent=activeFields.length+' de 60 campos';$('#noFields').hidden=!!activeFields.length;$('#fieldExport').disabled=!activeFields.length;
+}
+$('#fieldSearch').oninput=renderFields;$('#mapStatus').onchange=renderFields;$('#ont').onchange=renderFields;
+$('#resetFields').onclick=()=>{$('#fieldSearch').value=$('#mapStatus').value=$('#ont').value='';renderFields()};
+$('#fieldExport').onclick=()=>csv('tracker-cruce-textil',[['Campo','Clave','Situación','Criterio','Alineación CIRPASS según TracePass','Término','Referencia'],...activeFields.map(([k,n,s,d,m,t])=>[n,k,fstates[s],d,onto[m],t,project(15).links[1][1]])]);
+$('#sourceRows').innerHTML=records.map(r=>`<tr><td>${idx(r)}</td><th>${reference(r.id)}</th><td class="links">${links(r)}</td><td>${r.evidence}${r.archived?'<small>Referencia archivada</small>':''}</td></tr>`).join('');
+all('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+all('.scroll').forEach(div=>{div.tabIndex=0;div.setAttribute('role','region');div.setAttribute('aria-label','Tabla desplazable de '+div.closest('section').getAttribute('aria-label'))});
+function route(focus=false){
+ const key=location.hash.slice(1);
+ const id=key==='ejemplo'?'mapa':all('.page').some(s=>s.id===key)?key:'explorar';
+ all('.page').forEach(s=>s.hidden=s.id!==id);
+ all('nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const current=$('nav [aria-current]');
+ if(current){const nav=$('nav');nav.scrollLeft=Math.max(0,current.offsetLeft-nav.offsetLeft-14)}
+ if(focus){const target=key==='ejemplo'?$('#ejemplo'):$('#content');target.focus({preventScroll:true})}
+ if(key==='ejemplo')$('#ejemplo').scrollIntoView();else window.scrollTo(0,0);
+}
+all('a[href="#content"]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#content').focus({preventScroll:true});window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();route(true)});
+$('#print').onclick=()=>window.print();
+function mobileTables(root){
+ for(const table of root.querySelectorAll('table.matrix')){
+  if(!table.tHead)continue;
+  const labels=[...table.tHead.rows[0].cells].map(c=>c.textContent.trim());
+  for(const row of table.tBodies[0].rows){
+   for(const cell of row.cells)cell.dataset.caption=labels[cell.cellIndex];
+  }
+ }
+}
+const sim=all('.simInputs input');
+const number=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2});
+function simulate(){
+ const out=$('#saved');
+ if(sim.some(i=>i.value===''||!i.validity.valid)){
+  out.textContent='Introduce valores no negativos dentro de los límites. Usa números enteros para los informes y hasta un decimal para las horas.';return;
+ }
+ const [n,before,after,overhead]=sim.map(i=>i.valueAsNumber);
+ const total=Math.round((n*(before-after)-overhead)*100)/100;
+ out.textContent=(total===0?'Sin ahorro neto':number.format(Math.abs(total))+' h '+(total<0?'adicionales':'ahorradas'))+' al mes · '+number.format(n*before)+' h actuales frente a '+number.format(n*after+overhead)+' h con soporte incluido.';
+}
+sim.forEach(i=>i.oninput=simulate);
+$('#defaults').onclick=()=>{sim.forEach(i=>i.value=i.defaultValue);simulate()};
+simulate();
+render();renderFields();mobileTables(document);route();
+
+</script>
+<!-- Fuentes tipográficas incluidas.
+Copyright 2018 The Manrope Project Authors (https://github.com/sharanda/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body></html>
