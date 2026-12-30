@@ -1,0 +1,10 @@
+{
+  "titulo": "Del taller al escaneo",
+  "resumen": "Crea el expediente de una pieza, decide qué compartir y genera un QR. Escanéalo con el móvil para leer su historia.",
+  "tipo": "Prototipo",
+  "fecha": "2026-12-30",
+  "temas": ["Talleres", "Trazabilidad", "Experiencia de uso"],
+  "claves": ["MVP", "interactivo", "etiqueta", "transformación", "reparación", "bolsos", "denim", "camisetas", "Mara", "Julián", "impacto", "expediente digital", "imprimir", "ZIP", "privacidad"],
+  "portada": "portada.svg",
+  "recursos": [{"texto":"QR de muestra · PNG","ruta":"bolsos-qr.png"}]
+}

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import '../docs/etiqueta-qr/modelo.js'
-import '../docs/etiqueta-qr/expediente.js'
-import '../docs/etiqueta-qr/vendor.js'
+import '../docs/exploraciones/etiqueta-qr/modelo.js'
+import '../docs/exploraciones/etiqueta-qr/expediente.js'
+import '../docs/exploraciones/etiqueta-qr/vendor.js'
 
 const { ejemplo } = globalThis.Pieza
 const texto = bytes => new TextDecoder().decode(bytes)

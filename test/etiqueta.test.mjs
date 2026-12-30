@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import '../docs/etiqueta-qr/modelo.js'
+import '../docs/exploraciones/etiqueta-qr/modelo.js'
 
 const { ejemplo, validar, cifras, enlace, leer } = globalThis.Pieza
 const abrir = d => leer(new URL(enlace(d)).hash)

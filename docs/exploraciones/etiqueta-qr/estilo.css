@@ -1,5 +1,5 @@
-@font-face{font-family:Manrope;font-weight:300 800;src:url("../assets/fonts/Manrope.ttf") format("truetype");font-display:swap}
-@font-face{font-family:SpaceGrotesk;font-weight:300 700;src:url("../assets/fonts/SpaceGrotesk.ttf") format("truetype");font-display:swap}
+@font-face{font-family:Manrope;font-weight:300 800;src:url("../../assets/fonts/Manrope.ttf") format("truetype");font-display:swap}
+@font-face{font-family:SpaceGrotesk;font-weight:300 700;src:url("../../assets/fonts/SpaceGrotesk.ttf") format("truetype");font-display:swap}
 :root{
  --tinta:#241f22;--suave:#665e62;--borde:#dfd9d6;--campo:#b1a7a5;--fondo:#fff;--vino:#a60e48;--oscuro:#810b38;
  --rosa:#fff1f5;--verde:#216447;--titulo:SpaceGrotesk,Arial,sans-serif;--cuerpo:Manrope,Arial,sans-serif

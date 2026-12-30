@@ -2,7 +2,7 @@ import { build } from 'esbuild'
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-const carpeta = fileURLToPath(new URL('../../docs/etiqueta-qr/',import.meta.url))
+const carpeta = fileURLToPath(new URL('../../docs/exploraciones/etiqueta-qr/',import.meta.url))
 const licencias = ['qrcode/license','dijkstrajs/LICENSE.md','fflate/LICENSE']
 const creditos = await Promise.all(licencias.map(async ruta => {
   const marca = ruta.split('/')[0]

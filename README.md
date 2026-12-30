@@ -6,15 +6,27 @@ Biblioteca pública de investigación y descubrimiento de producto para Tracker.
 
 ## Primera línea de investigación
 
-¿Qué necesita un taller para contar la historia de una pieza y entregar datos útiles a una tienda? El recorrido empieza en el análisis de soluciones, continúa con una propuesta de piloto y termina con escenas para contrastar con usuarios.
+¿Qué necesita un taller para contar la historia de una pieza y entregar datos útiles a una tienda? El recorrido empieza en el análisis de soluciones, continúa con una propuesta de piloto y ofrece escenas y un prototipo para contrastar con usuarios.
 
 | Exploración | Qué encontrarás | Materiales |
 | --- | --- | --- |
 | [Pasaportes digitales de producto](https://adriandgn.github.io/tracker-explore/exploraciones/pasaportes-digitales/) | 58 fichas de CIRPASS-2 agrupadas en 56 análisis, 6 proyectos prioritarios y una revisión de compatibilidad. | [Comparativa en CSV](docs/exploraciones/pasaportes-digitales/alternativas.csv) |
 | [Un QR por proyecto](https://adriandgn.github.io/tracker-explore/exploraciones/qr-expediente/) | Flujo propuesto, necesidades de datos y dos expedientes de muestra comprobados con el perfil genérico de Minespider. | [Kit para el piloto](docs/exploraciones/qr-expediente/kit-piloto.zip) |
 | [Del taller a la tienda](https://adriandgn.github.io/tracker-explore/exploraciones/historias-del-taller/) | 10 historias y 30 viñetas. Las siete primeras representan el MVP y las tres últimas exploran ampliaciones. | [Guiones](docs/exploraciones/historias-del-taller/guiones.md) · [PDF](docs/exploraciones/historias-del-taller/storyboards.pdf) · [Láminas](docs/exploraciones/historias-del-taller/laminas) · [Ilustraciones](docs/exploraciones/historias-del-taller/imagenes) |
+| [Del taller al escaneo](https://adriandgn.github.io/tracker-explore/exploraciones/etiqueta-qr/) | Prototipo interactivo. Edita un proyecto, elige qué publicar, genera su etiqueta y escanea la historia. | [QR de los bolsos](docs/exploraciones/etiqueta-qr/bolsos-qr.png) · [Historia de ejemplo](https://adriandgn.github.io/tracker-explore/exploraciones/etiqueta-qr/#p1.WyJiIix7fV0) |
 
-Los personajes y los datos de las muestras son ficticios. El QR de prueba del kit abre la metodología de Tracker. Las ilustraciones representan hipótesis de uso y sus códigos son decorativos. El expediente es una propuesta de producto y la validación del paquete no acredita conformidad regulatoria.
+Los personajes y los datos de las muestras son ficticios. El QR del kit de la propuesta inicial abre la metodología de Tracker. El QR del prototipo abre la historia de la pieza. Las ilustraciones representan hipótesis de uso y sus códigos son decorativos. El expediente es una propuesta de producto y la validación del paquete no acredita conformidad regulatoria.
+
+## Probar la etiqueta y el expediente
+
+1. Abre [el prototipo](https://adriandgn.github.io/tracker-explore/exploraciones/etiqueta-qr/) y elige los bolsos de denim o las camisetas reparadas. Cambia la historia o las cantidades y pulsa **Crear expediente**.
+2. Revisa las cifras por pieza y del proyecto. Configura la firma y los datos de impacto. En la vista previa puedes comprobar el resultado antes de generar la etiqueta.
+3. Pulsa **Generar QR**. Puedes descargar el código en PNG, imprimir una etiqueta por pieza, copiar la dirección o descargar el expediente. Abre `resources/ficha.html` dentro del ZIP descomprimido para conservar la ficha sin conexión.
+4. Escanea el QR con la cámara de otro móvil. **Simular escaneo** abre la misma historia en el navegador. El botón para volver al taller solo se muestra durante la simulación o la vista previa.
+
+Cada QR representa un proyecto entero. Los datos públicos se incluyen en el [fragmento de la URL](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment). Quien reciba el enlace puede copiar o modificar los datos. No hay cuentas ni registro central. Al cambiar una historia hay que imprimir el nuevo código. Las etiquetas anteriores conservan la versión que se compartió. Usa exclusivamente datos ficticios.
+
+El ZIP es una copia independiente para el taller. Incluye las cifras aunque se oculten en el QR. El tiempo de reparación nunca se incorpora al enlace. Para reproducir las comprobaciones y conocer las bibliotecas, consulta las [notas del prototipo](scripts/etiqueta/README.md).
 
 ## Añadir una exploración
 
