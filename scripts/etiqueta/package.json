@@ -1,0 +1,11 @@
+{
+  "name": "tracker-explore-etiqueta",
+  "private": true,
+  "packageManager": "npm@11.13.0",
+  "scripts": { "build": "node empaquetar.mjs" },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "qrcode": "1.5.4"
+  }
+}
