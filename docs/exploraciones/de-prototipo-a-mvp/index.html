@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Plan para llevar la etiqueta y el expediente de proyecto a Tracker V2. Arquitectura, reutilización, esfuerzo, permisos y piloto.">
+  <title>Del prototipo a Tracker V2 · Plan de implementación</title>
+  <link rel="icon" href="../../assets/marca.svg">
+  <link rel="stylesheet" href="plan.css">
+</head>
+<body id="inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="ancho">
+    <a class="marca" href="../../index.html"><img src="../../assets/marca.svg" alt="" width="32" height="32">Tracker <span>Explore</span></a>
+    <a class="alProto" href="../etiqueta-qr/index.html">Probar el prototipo <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="contenido">
+    <div class="ancho presentacion">
+      <div>
+        <p class="rotulo">Tracker V2 &ensp;/&ensp; Plan de implementación</p>
+        <h1>Actualizar la historia <span>sin reimprimir el QR</span></h1>
+        <p class="bajada">Cada proyecto recibe una dirección fija. Al escanearla, el visitante ve la última historia publicada. La tienda conserva el expediente tal como lo recibió.</p>
+        <p class="alcance"><b>10–18 días-persona</b><span>4 entregas</span><span>1 tabla nueva</span></p>
+        <div class="descargas">
+          <a class="boton" href="plan-trabajo.csv" download>Descargar 10 tareas <span>CSV ↓</span></a>
+          <a href="decision-qr.md" download>Decisión técnica <span>MD ↓</span></a>
+        </div>
+        <p class="nota">Propuesta para el piloto · 30 dic 2026 · Pendiente de implementación</p>
+      </div>
+      <fieldset class="ejemplo">
+        <legend class="sr">Elige un momento y compara la misma etiqueta con el expediente original</legend>
+        <div class="encabezado">
+          <span class="rotulo">Prueba el cambio</span><span class="codigo">/q/…7KM4</span>
+        </div>
+        <div class="pieza">
+          <img src="../etiqueta-qr/b-2.svg" width="106" height="94" alt="Bolso de denim con el bolsillo de un vaquero">
+          <div><h2>Tres bolsos de denim</h2><p>Un proyecto · La misma etiqueta</p></div>
+        </div>
+        <div class="situaciones">
+          <input type="radio" name="momento" id="original"><label for="original">Original</label>
+          <input type="radio" name="momento" id="edicion"><label for="edicion">En edición</label>
+          <input type="radio" name="momento" id="correccion" checked><label for="correccion">Corrección</label>
+          <input type="radio" name="momento" id="archivo"><label for="archivo">Archivo</label>
+          <input type="radio" name="momento" id="regreso"><label for="regreso">Republicar</label>
+          <div class="comparador">
+            <div class="lectura" aria-live="polite" aria-atomic="true">
+              <span>Al escanear</span>
+              <div class="resultado e0"><strong>0,90 kg</strong>300 g por bolso</div>
+              <div class="resultado e1"><strong>0,90 kg</strong>Versión publicada</div>
+              <div class="resultado e2"><strong>0,84 kg</strong>280 g por bolso</div>
+              <div class="resultado e3"><strong>404</strong>Sin ficha pública</div>
+              <div class="resultado e4"><strong>0,84 kg</strong>Vuelve a estar visible</div>
+            </div>
+            <div class="copia"><span>ZIP original</span><strong>0,90 kg</strong>Copia del día 1</div>
+          </div>
+          <div class="explicacion" aria-live="polite">
+            <p class="e0">Mara publica tres bolsos y entrega una copia a la tienda. La cifra representa el textil reutilizado en todo el proyecto.</p>
+            <p class="e1">Mara corrige el peso a 280 g en el editor. Mientras no confirme el cambio, la etiqueta conserva la publicación anterior.</p>
+            <p class="e2">Mara publica la corrección. La misma etiqueta ya muestra 3 × 280 g de textil reutilizado. El ZIP anterior sigue intacto.</p>
+            <p class="e3">Al archivar, Tracker deja de mostrar la historia. El código queda reservado. Restaurar como borrador todavía no lo reactiva.</p>
+            <p class="e4">Mara confirma que quiere volver a publicar. Todas las etiquetas impresas vuelven a abrir la historia corregida.</p>
+          </div>
+        </div>
+        <small>Simulación con cifras ficticias y código abreviado. Selecciona un estado.</small>
+      </fieldset>
+    </div>
+    <nav aria-label="Secciones del plan"><div class="ancho">
+      <a href="#enlace">El QR</a><a href="#reutilizar">Qué reutilizar</a><a href="#entregas">10 tareas</a><a href="#contrato">Datos y API</a><a href="#piloto">Piloto</a><a href="#fuentes">Evidencia</a>
+    </div></nav>
+    <section class="ancho bloque" id="enlace">
+      <div class="titulo"><span>01</span><h2>Qué queda impreso y qué puede cambiar</h2></div>
+      <p class="entrada">La primera prueba consiste en imprimir una etiqueta, corregir la historia en Tracker y leer la nueva versión desde otro teléfono con la misma etiqueta.</p>
+      <ol class="ruta">
+        <li><b>Etiqueta física</b><code>https://…/q/{code}</code><p>El QR contiene una URL HTTPS en el dominio de Tracker. Se imprime el mismo código en las tres piezas. El nombre, el peso y las fotos se quedan en Tracker.</p></li>
+        <li><b>Consulta en el servidor</b><code>code → productId</code><p>En cada escaneo, Tracker busca el proyecto por su identificador estable y comprueba que esté publicado. Si procede, redirige con un <strong>307 temporal</strong> al destino vigente.</p></li>
+        <li><b>Lectura sin cuenta</b><code>/p/{slug}/etiqueta</code><p>La ficha vuelve a comprobar la publicación y aplica las preferencias del taller. El botón de compartir copia la URL corta, incluso si cambia el nombre de la ruta.</p></li>
+      </ol>
+      <div class="dos">
+        <div>
+          <h3>Del prototipo al producto</h3>
+          <p>El prototipo incluye una copia en <code>#p1</code>. Ese fragmento se interpreta en el navegador. Los códigos de prueba seguirán abriendo la demostración. Al pasar al piloto habrá que aprobar el proyecto y hacer <strong>una primera impresión de producción</strong>.</p>
+          <p>El texto, las fotos o el cálculo podrán cambiar después sin volver a imprimir. Mantener el dominio, el certificado y la tabla de correspondencias forma parte del servicio.</p>
+        </div>
+        <div>
+          <h3>Por qué añadir una vista de etiqueta</h3>
+          <p>La <a href="../qr-expediente/index.html#qr">primera propuesta</a> llevaba a la ficha general <code>/p/{slug}</code>. Hoy esa página puede mostrar perfil, grupos, impacto y tiempo de reparación. El prototipo permite ocultar firma y cifras.</p>
+          <p>Propongo una vista específica que comparta componentes y filtre los datos en el servidor. Las opciones afectan a <strong>todas las etiquetas de ese proyecto</strong>. La ficha general conserva su propia visibilidad.</p>
+        </div>
+      </div>
+      <aside class="clave"><strong>Una pieza que vuelve al taller.</strong> Con un QR común se puede identificar el proyecto de los tres bolsos. Para saber cuál volvió y registrar su siguiente arreglo haría falta una identidad por unidad. Mientras tanto, registrar la reparación como otro proyecto.</aside>
+      <h3>Cuando cambia el proyecto</h3>
+      <div class="tabla"><table class="adaptable">
+        <caption class="sr">Reglas para decidir qué ve una persona al escanear</caption>
+        <thead><tr><th>Acción del taller</th><th>Al escanear la etiqueta original</th><th>Regla del producto</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Primer borrador</th><td data-t="Escaneo">Todavía no hay etiqueta.</td><td data-t="Regla">Explicar «Publica para crear la etiqueta». La vista previa nunca da de alta un código.</td></tr>
+          <tr><th scope="row">Edición pendiente</th><td data-t="Escaneo">Se ve la última publicación mientras el proyecto permanezca público.</td><td data-t="Regla">Excluir los pasos de trabajo del editor. Si el proyecto en sí pasa a borrador, cortar el acceso.</td></tr>
+          <tr><th scope="row">Publicar una corrección</th><td data-t="Escaneo">El mismo QR abre la versión corregida, incluso si cambia el <i>slug</i>.</td><td data-t="Regla">Leer de nuevo la publicación y la política. Un archivo descargado conserva sus datos y fecha originales.</td></tr>
+          <tr><th scope="row">Archivar o restaurar</th><td data-t="Escaneo">404 genérico en ambos casos.</td><td data-t="Regla">Al restaurar se vuelve a borrador. Mantener la referencia reservada sin devolver datos de la pieza.</td></tr>
+          <tr><th scope="row">Volver a publicar</th><td data-t="Escaneo">Vuelve a funcionar el papel existente.</td><td data-t="Regla">Avisar al titular antes de confirmar. Recuperar las preferencias anteriores y comprobarlas de nuevo.</td></tr>
+          <tr><th scope="row">Duplicar o eliminar</th><td data-t="Escaneo">El duplicado es independiente. El original borrado da 404 definitivo.</td><td data-t="Regla">Asignar al duplicado otro código cuando se solicite. Reservar el código retirado para que nunca apunte a otra pieza.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="ancho bloque" id="reutilizar">
+      <div class="titulo"><span>02</span><h2>Qué se puede reutilizar en Tracker V2</h2></div>
+      <p class="entrada">El punto de partida es el proyecto que el taller ya publica. Para la etiqueta bastan una revisión y dos opciones de visibilidad. El taller evita repetir la carga de materiales y fotografías.</p>
+      <div class="tabla"><table class="adaptable mapa">
+        <caption class="sr">Inventario de funciones presentes en Tracker V2 y trabajo que falta</caption>
+        <thead><tr><th>Área</th><th>Comprobado en Tracker V2</th><th>Trabajo para el MVP</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Creación y acceso<span class="estado">Adaptar</span></th><td data-t="Disponible">El resultado publicado ya muestra <b>Your project is ready to share</b>. <b>My projects</b> tiene un menú por proyecto. El servidor dispone de <code>productId</code> en ambos recorridos.</td><td data-t="Cambio">Añadir la acción <b>Label &amp; record</b> en ambas entradas. Pasar el ID desde el resultado a <code>PublishedProjectContent</code>. Llevar al mismo panel de revisión. Mantener los formularios existentes para corregir datos.</td></tr>
+          <tr><th scope="row">Publicación<span class="estado base">Reutilizar</span></th><td data-t="Disponible"><code>ProductProduction</code> conserva identidad, propietario, estado, nombre, unidades, fecha y descripción. <code>publishedAt</code> registra la primera publicación. El editor usa <code>ProjectWorkflowCase</code> y comprueba <code>baseUpdatedAt</code>.</td><td data-t="Cambio">Leer la fila publicada. Mantener separado el borrador del asistente. Usar una versión de revisión que incluya también relaciones y permisos. La fecha de primera publicación no identifica la última edición.</td></tr>
+          <tr><th scope="row">Historia y fotos<span class="estado">Adaptar</span></th><td data-t="Disponible"><code>buildPublicProjectPhotos</code> agrupa las fotos de materiales, proceso, resultado y estado previo a la reparación. Ya existen <code>ProductGallery</code> y <code>RepairGallery</code>.</td><td data-t="Cambio">Para transformación, mostrar material, proceso y pieza terminada. Para reparación, antes, intervención y después. Omitir etapas ausentes. Si un proyecto histórico carece de foto, mantener el relato legible.</td></tr>
+          <tr><th scope="row">Pesos e impacto<span class="estado base">Reutilizar</span></th><td data-t="Disponible"><code>ProductComponent</code>, <code>ProductRepairDetail</code> y <code>ProductImpactSnapshot</code> guardan entradas y resultados. <code>ProductImpact</code> ya presenta cifras por pieza, totales y método.</td><td data-t="Cambio">Cargar versión, factores y supuestos asociados a la última captura de cálculo. Distinguir peso declarado, valor de catálogo y estimación. No recalcular con los valores fijos de la demo.</td></tr>
+          <tr><th scope="row">Permisos y créditos<span class="estado">Adaptar</span></th><td data-t="Disponible">La sesión permite comprobar la titularidad y bloquear el acceso en modo de suplantación. La página actual incluye datos de perfil, grupo y reparación que exceden la lectura mínima.</td><td data-t="Cambio">Aplicar controles en cada operación privada. Guardar firma e impacto por proyecto. Enviar al visitante solo los campos aprobados, incluidos metadatos y datos de hidratación. Excluir perfiles completos, enlaces sociales, grupos y tiempo de taller del QR.</td></tr>
+          <tr><th scope="row">Identidad impresa<span class="estado nuevo">Construir</span></th><td data-t="Disponible"><code>publicProjectPath</code> arma la ruta por nombre y <code>getRequiredAppOrigin()</code> da el origen configurado. El prototipo permite probar impresión y lectura.</td><td data-t="Cambio">Crear <code>ProjectLabel</code>, reserva única y resolución dinámica. Reutilizar los criterios de impresión de la demo, reemplazando el contenido de su QR. Probar despliegues y cambios de ruta.</td></tr>
+          <tr><th scope="row">Expediente<span class="estado nuevo">Construir</span></th><td data-t="Disponible">El <a href="../etiqueta-qr/index.html">prototipo</a> y el <a href="../qr-expediente/kit-piloto.zip">kit</a> ofrecen muestras. En Tracker, una edición puede sobrescribir el cálculo de la misma metodología.</td><td data-t="Cambio">Construir la captura en servidor y validar el ZIP antes de entregarlo. La tabla de cálculos no es un historial de expedientes. Usar las muestras como pruebas, sin trasladar el almacenamiento de pestaña ni la identidad aleatoria de cada demo.</td></tr>
+          <tr><th scope="row">Operación<span class="estado">Adaptar</span></th><td data-t="Disponible">Next.js 16.4.6, Node 22 previsto por Railpack, PostgreSQL, Prisma 6.19.3, Coolify y Hetzner. Ya hay normalización de rutas de analítica.</td><td data-t="Cambio">Mantener la aplicación y la base actuales. Medir carga de exportación antes de plantear un proceso aparte. Enmascarar las nuevas rutas en analítica y registros del servidor y del proxy.</td></tr>
+        </tbody>
+      </table></div>
+      <details class="lecturaTecnica">
+        <summary>Mapa técnico para quien implemente el cambio</summary>
+        <dl class="pares">
+          <dt>Entrada del taller</dt><dd><code>app/(app)/add/result-page.tsx</code>, <code>published-project-content.tsx</code> y <code>app/(app)/productions/production-actions.tsx</code>. Conservar las descargas sociales existentes.</dd>
+          <dt>Publicación</dt><dd><code>lib/data/product-productions.ts</code>, <code>repair-projects.ts</code> y <code>publication-state.ts</code>. Probar edición en ambos asistentes, publicación inicial y republicación. La edición estándar puede conservar el <i>slug</i>. Hay lógica que puede reconstruirlo en borradores.</dd>
+          <dt>Lectura pública</dt><dd><code>app/(public)/p/[slug]/page.tsx</code>, <code>lib/projects/public-photos.ts</code> y <code>components/public/product-detail/</code>. Extraer selección y presentación comunes sin importar la página completa en la vista del QR.</dd>
+          <dt>Datos y permisos</dt><dd><code>prisma/schema.prisma</code>, <code>lib/data/current-user.ts</code>, <code>serializable-transaction.ts</code>, <code>product-impact.ts</code> y <code>lib/analytics/events.ts</code>. Ampliar pruebas antes de tocar los flujos de publicación.</dd>
+        </dl>
+      </details>
+    </section>
+    <section class="ancho bloque" id="entregas">
+      <div class="titulo"><span>03</span><h2>Plan de trabajo en cuatro entregas</h2></div>
+      <div class="esfuerzo">
+        <div><strong>10–18</strong><span>días-persona</span></div>
+        <p>La propuesta inicial reservaba <b>8–15 días</b> para el piloto técnico. Se suman <b>1–1,5 días</b> para aplicar la visibilidad de la etiqueta y <b>1–1,5 días</b> para el lanzamiento limitado y el ensayo de reversión. Son rangos orientativos para un equipo familiarizado con Tracker.</p>
+      </div>
+      <p class="nota">Abre una tarea para ver el responsable sugerido, las dependencias y la prueba de aceptación. Las entregas B y C pueden avanzar en paralelo después de T04. Los días de esfuerzo se suman, aunque compartan calendario.</p>
+      <div class="fase">
+        <div class="nombreFase">
+          <span class="rotulo">Entrega A · 3–5,5 días</span>
+          <h3>Probar el QR tras una edición</h3>
+          <p>Usar un QR de prueba generado localmente. Un segundo dispositivo debe leer la corrección antes de diseñar la tirada final.</p>
+        </div>
+        <div class="lista">
+          <details class="trabajo" id="T01">
+            <summary><span class="ident">T01</span><b>Acordar qué verá cada persona</b><span class="dias">0,5–1 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Producto y diseño · Puede empezar ahora</p>
+              <p>Fijar el dominio y revisar tres salidas con un taller. Definir qué información puede ver cada lector, quién descarga y cómo avisar al republicar.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>Dos ejemplos aprobados, una transformación y una reparación. La maqueta explica que ocultar datos en la etiqueta no los retira de la ficha general.</p>
+            </div>
+          </details>
+          <details class="trabajo" id="T02">
+            <summary><span class="ident">T02</span><b>Reservar una referencia por proyecto</b><span class="dias">1–2 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Datos y backend · Requiere <a href="#T01">T01</a></p>
+              <p>Migrar ProjectLabel en Prisma. Emitir el código en servidor bajo demanda, con unicidad e idempotencia. Proteger la operación por titularidad y publicación.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>Dos peticiones simultáneas devuelven un único código. Al borrar se conserva la referencia sin proyecto. El duplicado nunca hereda el original.</p>
+            </div>
+          </details>
+          <details class="trabajo" id="T03">
+            <summary><span class="ident">T03</span><b>Resolver el QR y leer la publicación</b><span class="dias">1,5–2,5 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Backend y frontend · Requiere <a href="#T02">T02</a></p>
+              <p>Crear el resolvedor temporal y la lectura móvil con campos mínimos. Reutilizar fotos y relato. Exigir publicación vigente en ambos saltos y excluir la caché.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>La misma URL devuelve el relato corregido después de publicar. Un borrador en curso no se filtra. Archivar da 404 y republicar reactiva el mismo papel.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="nombreFase">
+          <span class="rotulo">Entrega B · 2,5–4,5 días</span>
+          <h3>Entregar la etiqueta al taller</h3>
+          <p>El titular revisa, corrige, elige la visibilidad e imprime sin duplicar la carga.</p>
+        </div>
+        <div class="lista">
+          <details class="trabajo" id="T04">
+            <summary><span class="ident">T04</span><b>Revisar el expediente desde Tracker</b><span class="dias">1–2 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Frontend y backend · Requiere <a href="#T03">T03</a></p>
+              <p>Añadir la acción al resultado publicado y a Mis proyectos. Crear la vista previa del titular con versión, procedencia de datos, cifras y acceso a edición.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>Se llega por los dos accesos sin repetir el formulario. Una segunda pestaña que modifica los pesos obliga a revisar de nuevo.</p>
+            </div>
+          </details>
+          <details class="trabajo" id="T05">
+            <summary><span class="ident">T05</span><b>Imprimir y recuperar la etiqueta</b><span class="dias">0,5–1 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Frontend · Requiere <a href="#T04">T04</a></p>
+              <p>Crear PNG y SVG locales, vista de impresión y enlace corto legible. Distinguir entorno de prueba y limitar la tirada para proyectos grandes.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>Las tres etiquetas abren el mismo proyecto. Descargar mañana o copiar el enlace conserva la URL y un título largo no invade el margen blanco.</p>
+            </div>
+          </details>
+          <details class="trabajo" id="T06">
+            <summary><span class="ident">T06</span><b>Aplicar los controles de visibilidad</b><span class="dias">1–1,5 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Backend y privacidad · Requiere <a href="#T04">T04</a></p>
+              <p>Guardar firma e impacto por proyecto. Aplicar los permisos en servidor a la vista, sus metadatos y datos enviados. Reutilizar la misma selección en la vista previa.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>Probar las cuatro combinaciones. Un visitante sin sesión solo recibe los campos habilitados. Cambiar una opción no exige reimprimir.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="nombreFase">
+          <span class="rotulo">Entrega C · 2–4 días</span>
+          <h3>Entregar la copia a la tienda</h3>
+          <p>La ficha se puede abrir sin conexión y los datos coinciden con la captura.</p>
+        </div>
+        <div class="lista">
+          <details class="trabajo" id="T07">
+            <summary><span class="ident">T07</span><b>Fijar la copia y el cálculo original</b><span class="dias">1–2 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Datos y backend · Requiere <a href="#T04">T04</a></p>
+              <p>Mapear materiales y reparación al modelo de exportación. Leer una captura coherente y generar ficha HTML y JSON con la metodología asociada.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>Ficha y datos coinciden por pieza y proyecto. Si falta el peso o el cálculo se omite la cifra. El cambio de método no modifica una copia anterior.</p>
+            </div>
+          </details>
+          <details class="trabajo" id="T08">
+            <summary><span class="ident">T08</span><b>Empaquetar y validar la descarga</b><span class="dias">1–2 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Backend · Requiere <a href="#T07">T07</a></p>
+              <p>Aislar el empaquetador de Minespider, validar la copia completa y entregarla al titular. Mantener la ficha legible y limpiar temporales al fallar.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>La tienda abre la ficha sin red. La prueba detecta un archivo modificado y un fallo de escritura no entrega un ZIP parcial ni genera otro código.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="nombreFase">
+          <span class="rotulo">Entrega D · 2,5–4 días</span>
+          <h3>Abrir el piloto de forma controlada</h3>
+          <p>La lectura sobrevive a un despliegue. El equipo puede detener emisiones y recuperar el servicio.</p>
+        </div>
+        <div class="lista">
+          <details class="trabajo" id="T09">
+            <summary><span class="ident">T09</span><b>Probar el ciclo en preproducción</b><span class="dias">1,5–2,5 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Calidad y operaciones · Requiere <a href="#T05">T05</a>, <a href="#T06">T06</a>, <a href="#T08">T08</a></p>
+              <p>Ejecutar pruebas de permisos, concurrencia, dispositivos, actualización, fotografías, pérdida del servicio, despliegue y restauración en un entorno aislado.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>Ningún acceso indebido. Se recupera el mismo código tras restaurar sin reactivar registros retirados. La carga simultánea no interrumpe el lector.</p>
+            </div>
+          </details>
+          <details class="trabajo" id="T10">
+            <summary><span class="ident">T10</span><b>Abrir el piloto y ensayar la reversión</b><span class="dias">1–1,5 d</span></summary>
+            <div class="detalle">
+              <p class="quien">Operaciones y producto · Requiere <a href="#T09">T09</a></p>
+              <p>Activar solo al grupo piloto en el dominio definitivo. Medir sin identificadores. Ensayar el apagado de altas y exportaciones sin romper la lectura.</p>
+              <p><b>Se acepta cuando</b></p>
+              <p>Se verifican la primera tirada real, las alertas y el procedimiento de recuperación. El equipo tiene fecha para revisar resultados después de 14 días.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="descargas">
+        <a class="boton" href="plan-trabajo.csv" download>Descargar plan de trabajo <span>CSV ↓</span></a>
+        <p class="nota">La estimación excluye captación, 14 días de seguimiento, integraciones comerciales y certificación.</p>
+      </div>
+    </section>
+    <section class="ancho bloque" id="contrato">
+      <div class="titulo"><span>04</span><h2>Datos y operaciones que faltan</h2></div>
+      <p class="entrada">Separar tres cosas que cambian a ritmos distintos. El código identifica el proyecto, la vista previa identifica lo que se aprobó y la copia identifica lo entregado a la tienda.</p>
+      <div class="trio">
+        <div><b>Identidad estable</b><code>ProjectLabel.code</code><p>16 bytes aleatorios del servidor en Base64URL. Clave única de 22 caracteres. Relación opcional y única con <code>productId</code>. Al eliminar, <code>SetNull</code> reserva el código. Nunca reasignarlo.</p></div>
+        <div><b>Revisión de la salida</b><code>previewVersion</code><p>El servidor compara publicación, selección visible, relaciones, cálculo y método antes de cada salida. Ante un cambio pertinente, devuelve 409 y muestra qué revisar. La hora de descarga queda fuera de esta comparación.</p></div>
+        <div><b>Copia independiente</b><code>snapshotId · capturedAt</code><p>Asignar una identidad y hora UTC por captura y otro identificador al paquete. Usar la URL corta como <code>passportId</code>. Generar la ficha y el JSON desde la misma lectura coherente.</p></div>
+      </div>
+      <h3>Contrato propuesto para el servidor</h3>
+      <p>Las rutas privadas comparten el prefijo <code>/api/productions/{productId}</code>. El lector público funciona sin cuenta. Son rutas previstas para Tracker V2.</p>
+      <div class="tabla"><table class="adaptable api">
+        <caption class="sr">Operaciones del servidor, precondiciones y resultados</caption>
+        <thead><tr><th>Operación</th><th>Condición y resultado esperado</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>GET /sharing</code></th><td data-t="Privada">200 con las dos vistas previas, campos excluidos, preferencias vigentes, advertencias, versión y URL si ya existe. Leer sin crear una etiqueta.</td></tr>
+          <tr><th scope="row"><code>PUT /label</code></th><td data-t="Privada">Recibe <code>previewVersion</code>, <code>showCredit</code> y <code>showImpact</code>. Crea una vez (201) o recupera y actualiza la misma referencia (200). Devuelve URL estable, unidades y versión vigente para las descargas. Preparar también si solo se solicita un expediente.</td></tr>
+          <tr><th scope="row"><code>GET /label?format=png</code></th><td data-t="Privada">PNG o SVG con el origen de producción configurado. Verificar la versión revisada mediante <code>X-Preview-Version</code>. Escapar textos, conservar contraste, margen blanco y dirección legible. Reimprimir usa el mismo código.</td></tr>
+          <tr><th scope="row"><code>GET /record?format=zip</code></th><td data-t="Privada">ZIP o HTML adjunto con la misma comprobación de versión. Validar antes de responder, entregar al titular y limpiar temporales. Si falla, permitir reintentar sin cambiar la etiqueta.</td></tr>
+          <tr><th scope="row"><code>GET /q/{code}</code></th><td data-t="Pública">Buscar una etiqueta vinculada a un proyecto <code>PUBLISHED</code>. Responder 307 con destino interno construido por el servidor. Código inválido, desconocido o retirado devuelve el mismo 404 genérico. Interrupción temporal de la base de datos devuelve 503.</td></tr>
+          <tr><th scope="row"><code>GET /p/{slug}/etiqueta</code></th><td data-t="Pública">200 con el relato y los campos autorizados. Comprobar de nuevo la publicación, la asociación y la política incluso en acceso directo. Si se archivó durante el salto, responder sin contenido del proyecto.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">En todas las respuestas, incluidos errores y redirecciones, exigir <code>Cache-Control: no-store</code>. Evitar redirecciones 301 o 308 al destino variable. Comprobar las cabeceras reales con el proxy delante. La actualización se observa en una nueva petición, sin modificar una pestaña abierta o un archivo ya descargado.</p>
+      <details class="lecturaTecnica">
+        <summary>Cómo evitar duplicados, acceso indebido y versiones mezcladas</summary>
+        <ol class="reglas">
+          <li><b>Autorizar en cada petición.</b> Usar <code>requireCurrentUserContext({blockImpersonation: true})</code>, filtrar por titular y publicación, y proteger la escritura frente a solicitudes de otros orígenes. Miembros de grupos y visitantes solo disponen de la vista pública.</li>
+          <li><b>Guardar preferencias con la etiqueta.</b> Al publicar una corrección, avisar de que llegará a todos los QR impresos. Revisar también el texto libre y las fotografías, donde podría aparecer una firma aunque se oculte el crédito. Firma e impacto empiezan desactivados. Persistir la elección explícita, su revisión y las fechas. Para un expediente sin etiqueta física, advertir que se reservará una URL e indicar los datos visibles antes de confirmar.</li>
+          <li><b>Emitir una sola vez.</b> Reutilizar <code>runSerializableTransaction</code>. Ante un conflicto de unicidad por proyecto, releer fuera de la transacción fallida. Devolver el mismo código si las entradas equivalen y 409 si difieren. Solo una colisión con un código ajeno permite generar otro. Acotar reintentos y probar ambas carreras.</li>
+          <li><b>Fijar la versión.</b> Normalizar decimales, tiempos y orden de fotos y componentes. Separar la versión del contenido y la revisión de preferencias para reconocer reintentos idénticos. Comparar y capturar en una transacción corta. Empaquetar fuera de ella y volver a comprobar autorización y vigencia antes de servir los bytes.</li>
+          <li><b>Dar una salida clara.</b> Sesión ausente, 401. Suplantación bloqueada, 403. Recurso ajeno o inexistente, 404. Cambio de publicación o vista previa, 409. Formato inválido, 400. Fallo temporal, 503. Descartar archivos incompletos y no devolver datos privados en mensajes o registros.</li>
+        </ol>
+      </details>
+      <details class="lecturaTecnica">
+        <summary>Qué recibe la tienda y qué se excluye</summary>
+        <dl class="pares">
+          <dt>Lectura humana</dt><dd><code>resources/ficha.html</code> autónomo, sin scripts ni recursos externos. Nombre, intervención, alcance, fecha del trabajo, publicación, fecha de copia, cifras por pieza y totales. El taller puede entregar solo este resumen.</dd>
+          <dt>Datos estructurados</dt><dd><code>dpp.json</code> con la intervención, unidades, procedencia de los pesos, supuestos, resultados, versión de cálculo y factores disponibles. Incluir el tiempo total de reparación si lo hay y advertirlo. Excluir relato libre, perfil, grupos, fotos, cuentas, IDs internos y borradores.</dd>
+          <dt>Integridad</dt><dd>Probar <code>@minespider/dpp-package 0.1.5</code> detrás de un adaptador en Node. Verificar su instalación reproducible en el despliegue. Generar con <code>exportPackage</code> y validar en modo estricto con <code>validatePackage</code> para <code>core 0.1.0</code>. Revisar <code>manifest.json</code>, recursos y huellas. Dejar vacíos los eventos y relaciones sin evidencia. Si no se puede validar, ofrecer el HTML por separado.</dd>
+          <dt>Dos pesos distintos</dt><dd>En la transformación de muestra, cada bolso aprovecha 300 g y pesa 340 g terminado. El primero explica el textil reutilizado. El segundo es la base ilustrativa de producción evitada. En reparación se usa el peso conservado por prenda. Recuperar el cálculo histórico guardado, con fecha y supuestos. Si su base no se puede justificar, omitir la estimación y explicar el motivo.</dd>
+          <dt>Alcance</dt><dd>La validación del archivo comprueba su estructura e integridad. La autoría, la composición de fibras, la procedencia comercial y el cumplimiento normativo requieren otras evidencias. No añadir GTIN, series por unidad ni historial comercial al piloto.</dd>
+        </dl>
+      </details>
+    </section>
+    <section class="ancho bloque" id="piloto">
+      <div class="titulo"><span>05</span><h2>Cómo decidir si se puede lanzar</h2></div>
+      <p class="entrada">Cinco talleres, diez proyectos publicados, cinco visitantes y dos entidades receptoras. Incluir transformaciones y reparaciones. Comparar el flujo con la forma actual de compartir datos.</p>
+      <h3>Antes de imprimir la primera tirada</h3>
+      <ol class="reglas piloto">
+        <li><b>Probar en un entorno aislado.</b> Crear una transformación y una reparación. Usar Vitest para permisos y cálculo, PostgreSQL para las carreras y Playwright para el recorrido sin sesión. Probar dos pestañas, un cambio de nombre de ruta, un archivo entre los dos saltos y una descarga mientras se editan los pesos.</li>
+        <li><b>Desplegar primero el lector.</b> Preparar una migración aditiva compatible con la versión anterior. Emitir con el origen HTTPS fijado en configuración y rechazar la impresión definitiva en preproducción. Revisar la copia de seguridad y el paso <code>prisma migrate deploy</code> del arranque. Validar con Coolify en Hetzner, sin exponer códigos de prueba como etiquetas finales. Comprobar dominio HTTPS, origen configurado y redirección después de reiniciar.</li>
+        <li><b>Medir antes de aumentar el tráfico.</b> Ensayar 1, 5 y 10 exportaciones simultáneas junto a la lectura y a la generación de medios. Registrar memoria, espacio temporal, errores y latencia p95. Como objetivo inicial, el 95 % de las resoluciones debe tardar menos de 500 ms y la prueba debe terminar sin errores de aplicación. Si la exportación degrada la lectura, limitar su concurrencia antes de ampliar el piloto.</li>
+        <li><b>Activar por etapas.</b> Habilitar primero a un taller y verificar el primer impreso en el dominio definitivo. Después ampliar al resto. Usar el generador local con contraste negro sobre blanco, cuatro módulos libres y tamaños de prueba de 40 y 50 mm. Probar cartulina y tela, dos móviles y distinta iluminación.</li>
+      </ol>
+      <h3>Criterios propuestos para avanzar</h3>
+      <div class="tabla"><table class="adaptable">
+        <caption class="sr">Indicadores, método y decisión para cada riesgo del piloto</caption>
+        <thead><tr><th>Qué se mide</th><th>Umbral del piloto</th><th>Si falla</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Continuidad y permisos</th><td data-t="Umbral">10 de 10 proyectos muestran la corrección al reescanear tras un despliegue. Cero lecturas de borradores y cero descargas ajenas.</td><td data-t="Acción">Detener la expansión. Si hay exposición, suspender la lectura afectada hasta corregirla y repetir las pruebas.</td></tr>
+          <tr><th scope="row">Lectura física</th><td data-t="Umbral">Al menos 29 de 30 escaneos correctos entre iOS y Android.</td><td data-t="Acción">Revisar margen, tamaño y soporte. Si la tela se pliega, probar cartulina antes de cambiar la aplicación.</td></tr>
+          <tr><th scope="row">Uso en el taller</th><td data-t="Umbral">4 de 5 descargan la primera etiqueta en menos de dos minutos desde la publicación. 3 de 5 vuelven a usarla en 14 días.</td><td data-t="Acción">Observar la recuperación desde Mis proyectos y eliminar pasos de revisión redundantes.</td></tr>
+          <tr><th scope="row">Comprensión</th><td data-t="Umbral">4 de 5 visitantes explican la intervención, distinguen pieza y proyecto e identifican qué cifras son estimadas.</td><td data-t="Acción">Revisar el orden de fotos, unidades y explicaciones del cálculo antes de añadir más campos.</td></tr>
+          <tr><th scope="row">Utilidad del expediente</th><td data-t="Umbral">Ambas entidades localizan fecha, alcance y método sin ayuda. Una incorpora el JSON sin transcribirlo.</td><td data-t="Acción">Si solo usan el resumen, priorizar el HTML imprimible. Si ambas necesitan identificar una unidad, investigar numeración por pieza.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="dos">
+        <div><h3>Medición mínima</h3><p>Contar emisiones, reimpresiones, descargas completadas y resoluciones por resultado. Normalizar <code>/q/[code]</code> y las rutas privadas antes de enviar analítica. Excluir nombres, códigos reales y contenido del expediente de los registros.</p>
+        <p>Un acceso al enlace puede proceder de una vista previa automática. Medir la lectura física mediante observación y registrar el segundo uso con cada taller en la sesión de seguimiento.</p></div>
+        <div><h3>Si hay que retroceder</h3><p>Separar las activaciones de emisión, lectura y exportación. Si falla el ZIP, mantener la historia y la ficha. Si falla una actualización, congelar las altas, recuperar el último lector seguro y conservar la tabla y el dominio.</p>
+        <p>Ensayar la restauración de la base sin revivir códigos retirados. Probar una etiqueta anterior y otra archivada después de cada despliegue. Una caída temporal debe poder distinguirse de una retirada definitiva.</p></div>
+      </div>
+    </section>
+    <section class="ancho bloque" id="fuentes">
+      <div class="titulo"><span>06</span><h2>Qué se verificó y qué queda pendiente</h2></div>
+      <div class="dos">
+        <div>
+          <h3>Comprobado en el código</h3>
+          <p>Revisión de Tracker V2 <code>9b41a73</code> y del <a href="../etiqueta-qr/index.html">prototipo publicado</a>. Pasaron <b>142 pruebas existentes en 9 archivos</b> de Tracker V2. Cubren proyectos, reparaciones, publicación, concurrencia, impacto, permisos, fotos, ficha pública y acciones del taller.</p>
+          <p>Se contrastaron los modelos y servicios, el asistente de publicación, la vista pública y las guías de despliegue. El plan usa datos ficticios. No se consultaron cuentas ni bases de producción.</p>
+        </div>
+        <div>
+          <h3>Pendiente de validación</h3>
+          <p>El resolvedor, la nueva vista con permisos, la migración y la entrega del ZIP desde Tracker son propuestas. Las pruebas actuales todavía no cubren estos cambios. También faltan la impresión física, la carga real de Hetzner y las sesiones con talleres y tiendas.</p>
+          <p>Antes de abrir el piloto, ampliar la suite en una base aislada y ejecutar <code>npm run verify</code>, <code>npm run test:e2e:public</code> y los recorridos autenticados nuevos.</p>
+        </div>
+      </div>
+      <details class="lecturaTecnica">
+        <summary>Fuentes de producto y referencias técnicas</summary>
+        <ul class="fuentes">
+          <li><a href="../qr-expediente/index.html">Propuesta de MVP</a>, <a href="../historias-del-taller/index.html">historias del taller</a> y <a href="../pasaportes-digitales/index.html">estudio de alternativas</a>. Alcance, ejemplos, estimación inicial y criterios de uso.</li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment">Fragmentos de URL</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/307">redirección 307</a> y <a href="https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.5">RFC 9111, directiva no-store</a>. Comportamiento del enlace y las cachés.</li>
+          <li><a href="https://nextjs.org/docs/app/getting-started/route-handlers">Controladores de rutas en Next.js</a>. Contrastar contra la documentación local de la versión 16.4.6 y verificar respuestas detrás del proxy.</li>
+          <li><a href="https://www.prisma.io/docs/orm/v6/prisma-schema/data-model/relations/referential-actions#setnull">Relaciones opcionales en Prisma 6</a> y <a href="https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions">transacciones y reintentos</a>. Reserva del código y concurrencia.</li>
+          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">Guía de autorización de OWASP</a>. Comprobación de permisos por solicitud.</li>
+          <li><a href="https://github.com/soldair/node-qrcode/tree/v1.5.4">Generación de QR</a> y <a href="https://gitlab.com/minespider/dpp-package.minespider.com">formato portátil de Minespider</a>. Candidatos para etiqueta y exportación.</li>
+        </ul>
+      </details>
+      <aside class="clave"><strong>Primera decisión de producto.</strong> Aprobar la prueba de continuidad de la entrega A y la visibilidad de la etiqueta. Si el mismo QR abre la corrección y deja de mostrar el proyecto al archivarlo, avanzar con impresión y expedientes.</aside>
+    </section>
+  </main>
+  <footer class="ancho"><a href="../../index.html">← Tracker Explore</a><a href="#inicio">Volver arriba ↑</a></footer>
+</body>
+</html>

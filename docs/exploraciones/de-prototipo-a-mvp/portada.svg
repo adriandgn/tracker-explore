@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330">
+  <title>Una etiqueta enlazada a dos versiones del expediente</title>
+  <defs>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#bfd3da"/></pattern>
+    <pattern id="tela" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#7296ac" opacity=".55"/></pattern>
+    <g id="hoja"><rect width="171" height="217" rx="8" fill="#fffbf6" stroke="#294559" stroke-width="3"/><path d="M25 51H145M25 158H145M25 177H128M25 196H100" fill="none" stroke="#52758b" stroke-width="5"/><path d="M25 29H92" stroke="#a20d49" stroke-width="11"/></g>
+  </defs>
+  <rect width="720" height="330" fill="#e1edf0"/><rect width="720" height="330" fill="url(#grid)"/>
+  <g transform="translate(130 50) rotate(-12 90 100)">
+    <path d="M0 56 52 0H121L172 56V217Q172 230 159 230H13Q0 230 0 217Z" fill="#194b67"/>
+    <path d="M0 56 52 0H121L172 56V217Q172 230 159 230H13Q0 230 0 217Z" fill="url(#tela)"/>
+    <path d="M10 60 57 10H117L162 60V220H10Z" fill="none" stroke="#efbc7c" stroke-dasharray="6 4" stroke-width="2.5"/>
+    <circle cx="86" cy="33" r="13" fill="#f3d9b4"/><circle cx="86" cy="33" r="7" fill="#0b3049"/>
+    <path d="M86 33C54-72 129-135 160-142M86 33Q26-45 100-144" fill="none" stroke="#a17648" stroke-width="5"/>
+    <g fill="none" stroke="#fffaf4" stroke-width="10" stroke-linecap="round"><path d="m88 143-15 15a24 24 0 0 1-34-34l22-22a24 24 0 0 1 32 0m-9 24 15-15a24 24 0 0 1 34 34l-22 22a24 24 0 0 1-32 0"/></g>
+  </g>
+  <path d="M304 169H395m-22-20 22 20-22 20" fill="none" stroke="#a20d49" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#hoja" transform="translate(435 33) rotate(11 85 105)"/>
+  <g transform="translate(412 63) rotate(-4 85 105)"><use href="#hoja"/>
+    <path d="M25 72H145V136H25Z" fill="#e3efe8"/>
+    <path d="M40 118H67V89H93V115H128" stroke="#297055" stroke-width="5" fill="none"/>
+    <circle cx="128" cy="115" r="9" fill="#a20d49"/>
+  </g>
+</svg>

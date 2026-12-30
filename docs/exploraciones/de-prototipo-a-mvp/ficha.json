@@ -1,0 +1,10 @@
+{
+  "titulo": "Del prototipo a Tracker V2",
+  "resumen": "¿Cómo se actualiza una historia sin reimprimir el QR? Revisa qué aprovechar de Tracker, qué construir y cómo probarlo en el taller.",
+  "tipo": "Plan",
+  "fecha": "2026-12-30",
+  "temas": ["Arquitectura", "Trazabilidad", "Talleres"],
+  "claves": ["implementación", "MVP", "etiqueta permanente", "expediente digital", "borrador", "publicación", "bolsos", "reparación", "privacidad", "despliegue", "PostgreSQL", "Prisma", "Next.js", "Hetzner", "Coolify", "documentación", "plan de trabajo", "ZIP", "coste", "días"],
+  "portada": "portada.svg",
+  "recursos": [{"texto":"10 tareas · CSV","ruta":"plan-trabajo.csv"}, {"texto":"Decisión · MD","ruta":"decision-qr.md"}]
+}
