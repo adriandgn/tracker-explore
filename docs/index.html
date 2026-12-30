@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Tracker Explore · Exploraciones de producto</title>
+  <meta name="description" content="Estudios, propuestas y pruebas de producto para Tracker. Explora la investigación, los prototipos y las hipótesis de cada proyecto.">
+  <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/explore.css">
+  <script defer src="assets/buscar.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar a la colección</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/marca.svg" alt="" width="34" height="34">Tracker <span>Explore</span></a>
+    <nav aria-label="Repositorio">
+      <a href="https://github.com/adriandgn/tracker-explore#añadir-una-exploración">Cómo contribuir</a>
+      <a class="github" href="https://github.com/adriandgn/tracker-explore">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="contenido">
+    <div class="intro">
+      <h1>Exploraciones de producto</h1>
+      <p>Investigaciones, propuestas y pruebas para decidir qué construir en Tracker.</p>
+    </div>
+    <form id="filtros" role="search" hidden>
+      <div class="campo">
+        <label for="buscar">Buscar en la colección</label>
+        <div class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="buscar" placeholder="Título, concepto o persona" autocomplete="off">
+        </div>
+      </div>
+      <div class="campo"><label for="tipo">Formato</label><select id="tipo"><option value="">Todos los formatos</option></select></div>
+      <div class="campo"><label for="tema">Tema</label><select id="tema"><option value="">Todos los temas</option></select></div>
+      <button id="reiniciar" type="reset">Limpiar filtros</button>
+    </form>
+    <div class="resumen"><p id="cuenta" role="status" aria-live="polite"></p><span>Más recientes primero</span></div>
+    <div id="resultados">
+<article data-claves="Mara Inés Julián Vera Nadia Lidia Aina Nuria Bruno storyboards reparación bolsos camisetas costura QR informes privacidad fotos pieza feria láminas guiones tela antes y después PDF UX impacto">
+  <a class="portada" href="exploraciones/historias-del-taller/index.html" aria-label="Abrir Del taller a la tienda" tabindex="-1"><img src="exploraciones/historias-del-taller/laminas/02-feria.jpg" alt=""></a>
+  <div class="texto">
+    <div class="meta"><span class="tipo">Storyboard</span><time datetime="2026-12-30">30 dic 2026</time></div>
+    <h2><a href="exploraciones/historias-del-taller/index.html">Del taller a la tienda <span aria-hidden="true">↗</span></a></h2>
+    <p>¿Qué cambia para quien crea, repara o compra una pieza? Diez historias ilustradas con el momento del cambio y qué observar en cada prueba.</p>
+    <ul class="temas" aria-label="Temas"><li>Experiencia de uso</li><li>Talleres</li><li>Trazabilidad</li></ul>
+    <div class="recursos"><a href="exploraciones/historias-del-taller/storyboards.pdf">10 historias · PDF <span aria-hidden="true">↗</span></a> <a href="exploraciones/historias-del-taller/guiones.md">Guion editable <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article>
+<article data-claves="OpenDPP catálogo DPP TracePass TracePath THREAD DPP-core Minespider Transpareo GS1 arquitectura pasaporte trazabilidad datos textiles reutilización sustentabilidad QR CIRPASS 2">
+  <a class="portada" href="exploraciones/pasaportes-digitales/index.html" aria-label="Abrir Pasaportes digitales de producto" tabindex="-1"><img src="exploraciones/pasaportes-digitales/portada.svg" alt=""></a>
+  <div class="texto">
+    <div class="meta"><span class="tipo">Estudio</span><time datetime="2026-12-29">29 dic 2026</time></div>
+    <h2><a href="exploraciones/pasaportes-digitales/index.html">Pasaportes digitales de producto <span aria-hidden="true">↗</span></a></h2>
+    <p>¿Qué puede aprovechar Tracker de los proyectos de CIRPASS-2? Compara 56 alternativas por utilidad, tecnología y esfuerzo de integración.</p>
+    <ul class="temas" aria-label="Temas"><li>Circularidad</li><li>Interoperabilidad</li></ul>
+    <div class="recursos"><a href="exploraciones/pasaportes-digitales/alternativas.csv">56 alternativas · CSV <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article>
+<article data-claves="etiquetas MVP ZIP bolsos camisetas Minespider expediente digital pasaportes digitales DPP piloto datos impacto producto reparaciones upcycling kit kilos tejidos CO₂e">
+  <a class="portada" href="exploraciones/qr-expediente/index.html" aria-label="Abrir Un QR por proyecto" tabindex="-1"><img src="exploraciones/qr-expediente/portada.svg" alt=""></a>
+  <div class="texto">
+    <div class="meta"><span class="tipo">Propuesta</span><time datetime="2026-12-29">29 dic 2026</time></div>
+    <h2><a href="exploraciones/qr-expediente/index.html">Un QR por proyecto <span aria-hidden="true">↗</span></a></h2>
+    <p>¿Cómo compartir la historia de una pieza? El piloto propone una etiqueta y un expediente descargable para transformación y reparación.</p>
+    <ul class="temas" aria-label="Temas"><li>Circularidad</li><li>Talleres</li><li>Trazabilidad</li></ul>
+    <div class="recursos"><a href="exploraciones/qr-expediente/kit-piloto.zip">Kit de prueba · ZIP <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article>
+    </div>
+    <div id="vacio" hidden><h2>Sin coincidencias</h2><p>Prueba con menos palabras o quita un filtro.</p></div>
+  </main>
+  <footer class="wrap"><span>Tracker Explore</span><a href="https://github.com/adriandgn/tracker-explore/archive/refs/heads/main.zip">Descargar la colección en ZIP ↓</a></footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "titulo": "Del taller a la tienda",
+  "resumen": "¿Qué cambia para quien crea, repara o compra una pieza? Diez historias ilustradas con el momento del cambio y qué observar en cada prueba.",
+  "tipo": "Storyboard",
+  "fecha": "2026-12-30",
+  "temas": [
+    "Experiencia de uso",
+    "Talleres",
+    "Trazabilidad"
+  ],
+  "claves": [
+    "Mara",
+    "Inés",
+    "Julián",
+    "Vera",
+    "Nadia",
+    "Lidia",
+    "Aina",
+    "Nuria",
+    "Bruno",
+    "storyboards",
+    "reparación",
+    "bolsos",
+    "camisetas",
+    "costura",
+    "QR",
+    "informes",
+    "privacidad",
+    "fotos",
+    "pieza",
+    "feria",
+    "láminas",
+    "guiones",
+    "tela",
+    "antes y después",
+    "PDF",
+    "UX",
+    "impacto"
+  ],
+  "portada": "laminas/02-feria.jpg",
+  "recursos": [
+    {
+      "texto": "10 historias · PDF",
+      "ruta": "storyboards.pdf"
+    },
+    {
+      "texto": "Guion editable",
+      "ruta": "guiones.md"
+    }
+  ]
+}

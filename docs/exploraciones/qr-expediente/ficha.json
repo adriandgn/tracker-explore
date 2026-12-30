@@ -1,0 +1,39 @@
+{
+  "titulo": "Un QR por proyecto",
+  "resumen": "¿Cómo compartir la historia de una pieza? El piloto propone una etiqueta y un expediente descargable para transformación y reparación.",
+  "tipo": "Propuesta",
+  "fecha": "2026-12-29",
+  "temas": [
+    "Circularidad",
+    "Talleres",
+    "Trazabilidad"
+  ],
+  "claves": [
+    "etiquetas",
+    "MVP",
+    "ZIP",
+    "bolsos",
+    "camisetas",
+    "Minespider",
+    "expediente digital",
+    "pasaportes digitales",
+    "DPP",
+    "piloto",
+    "datos",
+    "impacto",
+    "producto",
+    "reparaciones",
+    "upcycling",
+    "kit",
+    "kilos",
+    "tejidos",
+    "CO₂e"
+  ],
+  "portada": "portada.svg",
+  "recursos": [
+    {
+      "texto": "Kit de prueba · ZIP",
+      "ruta": "kit-piloto.zip"
+    }
+  ]
+}

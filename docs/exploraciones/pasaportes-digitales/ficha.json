@@ -1,0 +1,37 @@
+{
+  "titulo": "Pasaportes digitales de producto",
+  "resumen": "¿Qué puede aprovechar Tracker de los proyectos de CIRPASS-2? Compara 56 alternativas por utilidad, tecnología y esfuerzo de integración.",
+  "tipo": "Estudio",
+  "fecha": "2026-12-29",
+  "temas": [
+    "Circularidad",
+    "Interoperabilidad"
+  ],
+  "claves": [
+    "OpenDPP",
+    "catálogo",
+    "DPP",
+    "TracePass",
+    "TracePath",
+    "THREAD",
+    "DPP-core",
+    "Minespider",
+    "Transpareo",
+    "GS1",
+    "arquitectura",
+    "pasaporte",
+    "trazabilidad",
+    "datos textiles",
+    "reutilización",
+    "sustentabilidad",
+    "QR",
+    "CIRPASS 2"
+  ],
+  "portada": "portada.svg",
+  "recursos": [
+    {
+      "texto": "56 alternativas · CSV",
+      "ruta": "alternativas.csv"
+    }
+  ]
+}
