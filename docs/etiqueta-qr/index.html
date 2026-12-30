@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Etiqueta y expediente · Tracker Explore</title>
+  <link rel="icon" href="../assets/marca.svg">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="modelo.js"></script>
+  <script defer src="vendor.js"></script>
+  <script defer src="expediente.js"></script>
+  <script defer src="etiqueta.js"></script>
+  <script defer src="taller.js"></script>
+</head>
+<body>
+  <svg class="iconos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="avanzar" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="volver" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1.1.6-1.5 1-1.5 2M12 17v.1"/></symbol>
+    <symbol id="recargar" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="tijeras" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3.5"/><circle cx="6" cy="18" r="3.5"/><path d="M8.5 8.5 21 21M8.5 15.5 21 3"/></symbol>
+    <symbol id="aguja" viewBox="0 0 24 24"><path d="M3 21 16 4q3-3.5 5-1t-2 5Z M17 7l1.5-1.5M19 6Q6-1 4 5t8 9q9 3 8 7"/></symbol>
+    <symbol id="mas" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="ver" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 4h3m4-8v1m0 7h-1"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zm11-3h.1"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4M7 12l-2 2a4 4 0 0 0 6 6l4-4a4 4 0 0 0 0-6M17 12l2-2a4 4 0 0 0-6-6L9 8a4 4 0 0 0 0 6"/></symbol>
+    <symbol id="hilo" viewBox="0 0 24 24"><path d="M5 3h14m-14 17h14M7 3v17M17 3v17M7 9l10-4M7 13l10-4M7 17l10-4M17 16q5 1 5 5"/></symbol>
+  </svg>
+  <header>
+    <div class="limite barra">
+      <a class="marca" href="../index.html"><img src="../assets/marca.svg" alt="" width="31" height="31">Tracker <span>Explore</span></a>
+      <span class="demo">Prototipo</span>
+      <div class="utiles">
+        <button id="atrasLector" hidden><svg aria-hidden="true"><use href="#volver"/></svg> Volver al taller</button>
+        <button id="reiniciar" hidden aria-label="Reiniciar"><svg aria-hidden="true"><use href="#recargar"/></svg><span>Reiniciar</span></button>
+        <button id="instrucciones" aria-label="Cómo probarlo"><svg aria-hidden="true"><use href="#ayuda"/></svg><span>Cómo probarlo</span></button>
+      </div>
+    </div>
+  </header>
+  <noscript>Activa JavaScript para crear el expediente o leer la historia.</noscript>
+  <main class="limite">
+    <nav id="pasos" aria-label="Crear una etiqueta" hidden>
+      <ol>
+        <li><button data-paso="proyecto"><i>1</i>Proyecto</button></li>
+        <li><button data-paso="revision"><i>2</i>Expediente</button></li>
+        <li><button data-paso="etiqueta"><i>3</i>Etiqueta QR</button></li>
+      </ol>
+    </nav>
+    <div class="escena" id="escena">
+      <figure id="galeria" hidden>
+        <div class="lienzo">
+          <div class="metafoto"><span id="material"></span><span id="numero"></span></div>
+          <img id="ilustracion" width="700" height="620" alt="">
+          <div class="selector" role="group" aria-label="Etapas de la pieza">
+            <button data-foto="0">Antes</button>
+            <button data-foto="1">Proceso</button>
+            <button data-foto="2">Resultado</button>
+          </div>
+        </div>
+        <figcaption id="leyenda" aria-live="polite"></figcaption>
+      </figure>
+
+      <section id="proyecto" hidden>
+        <h1 tabindex="-1">Crea el expediente</h1>
+        <p class="intro">Elige un proyecto de ejemplo y adapta su historia.</p>
+        <form id="formulario">
+          <fieldset class="casos">
+            <legend class="sr">Proyecto de ejemplo</legend>
+            <label><input type="radio" name="tipo" value="b" checked><svg aria-hidden="true"><use href="#tijeras"/></svg>Transformación</label>
+            <label><input type="radio" name="tipo" value="r"><svg aria-hidden="true"><use href="#aguja"/></svg>Reparación</label>
+          </fieldset>
+          <label>Nombre del proyecto<input id="titulo" required maxlength="48" autocomplete="off"></label>
+          <div class="par">
+            <label>Piezas<input id="unidades" type="number" inputmode="numeric" min="1" max="99" required></label>
+            <label>Fecha del trabajo<input id="fecha" type="date" min="1900-01-01" max="9999-12-31" required></label>
+          </div>
+          <label><span class="fila">Historia de la pieza <span id="conteo"></span></span>
+            <textarea id="historia" required rows="3" maxlength="160" aria-describedby="conteo"></textarea>
+          </label>
+          <details id="tejido">
+            <summary><svg aria-hidden="true"><use href="#hilo"/></svg>Materiales y pesos<svg aria-hidden="true"><use href="#mas"/></svg></summary>
+            <div class="par">
+              <label><span id="nombrePeso">Vaquero por bolso (g)</span><input id="peso" type="number" inputmode="numeric" min="1" max="10000" placeholder="Sin dato"></label>
+              <label id="campoFinal">Bolso terminado (g)<input id="final" type="number" inputmode="numeric" min="1" max="10000" placeholder="Sin dato"></label>
+              <label id="campoTiempo" hidden>Tiempo total (min)<input id="minutos" type="number" inputmode="numeric" min="1" max="1440" placeholder="Opcional"></label>
+            </div>
+            <p class="nota" id="origen"></p>
+          </details>
+          <p role="alert" id="errorFormulario" hidden></p>
+          <button type="submit" class="principal" id="crear">Crear expediente <svg aria-hidden="true"><use href="#avanzar"/></svg></button>
+          <small>Usa datos ficticios. El borrador se conserva en esta pestaña.</small>
+        </form>
+      </section>
+
+      <section id="revision" hidden>
+        <h1 tabindex="-1">Revisa el expediente</h1>
+        <div class="fila proyectoDatos">
+          <div><h2 id="nombreRevision"></h2><p class="nota" id="detalleRevision"></p></div>
+          <button id="editar" class="texto">Editar</button>
+        </div>
+        <table>
+          <caption class="sr">Resultados del proyecto</caption>
+          <thead><tr><th>Indicador</th><th>Por pieza</th><th>Proyecto</th></tr></thead>
+          <tbody id="tabla"></tbody>
+        </table>
+        <p class="nota" id="notaImpacto"></p>
+        <fieldset class="privacidad">
+          <legend>¿Qué verá quien escanee el QR?</legend>
+          <p class="nota">La pieza, su historia, la fecha y la cantidad siempre son visibles. Revisa que el texto no incluya datos personales.</p>
+          <label><input id="credito" type="checkbox"><span id="firma"></span></label>
+          <label><input id="mostrarImpacto" type="checkbox">Mostrar pesos y estimaciones disponibles</label>
+        </fieldset>
+        <button id="vista" class="texto"><svg aria-hidden="true"><use href="#ver"/></svg> Vista previa de la historia</button>
+        <p class="nota aviso">Cualquiera con el enlace podrá leer esta versión. Si la cambias, necesitarás otro QR. El anterior seguirá funcionando.</p>
+        <button id="generar" class="principal"><svg aria-hidden="true"><use href="#qr"/></svg> Generar QR</button>
+        <p role="alert" id="errorQR" hidden></p>
+      </section>
+
+      <div id="soporte" class="lienzo" hidden>
+        <div class="tarjeta">
+          <div class="agujero"></div>
+          <span class="sello">Tracker / Muestra</span>
+          <strong id="etiquetaTitulo"></strong>
+          <img id="codigo" alt="Código QR de la historia pública" width="360" height="360">
+          <span>Escanea para ver mi historia</span>
+        </div>
+      </div>
+      <section id="etiqueta" hidden>
+        <h1 tabindex="-1">Tu etiqueta está lista</h1>
+        <p class="intro" id="alcance"></p>
+        <p class="nota">Apunta la cámara de otro móvil al QR o prueba la lectura aquí mismo.</p>
+        <button class="principal" id="simular"><svg aria-hidden="true"><use href="#scan"/></svg>Simular escaneo</button>
+        <div class="acciones">
+          <button id="png"><svg aria-hidden="true"><use href="#download"/></svg>Descargar QR <span>PNG</span></button>
+          <button id="imprimir"><svg aria-hidden="true"><use href="#print"/></svg>Imprimir etiquetas <span id="cantidad"></span></button>
+          <button id="copiar"><svg aria-hidden="true"><use href="#link"/></svg>Copiar enlace de la historia</button>
+        </div>
+        <details id="privado" open>
+          <summary>Expediente del taller<svg aria-hidden="true"><use href="#mas"/></svg></summary>
+          <p class="nota">Esta copia incluye título, fecha, cantidades, pesos, cálculos y tiempo de reparación disponible, incluso si ocultaste las cifras en el QR. El relato y la firma quedan fuera.</p>
+          <button id="zip" class="borde"><svg aria-hidden="true"><use href="#download"/></svg>Descargar expediente · ZIP</button>
+          <p class="nota">Descomprime el ZIP y abre <b>resources/ficha.html</b> para leerlo sin conexión.</p>
+        </details>
+        <button id="regresar" class="texto"><svg aria-hidden="true"><use href="#volver"/></svg>Volver a la revisión</button>
+      </section>
+      <!-- LECTOR -->
+      <section id="error" hidden>
+        <h1 tabindex="-1">Historia no disponible</h1>
+        <p class="intro">El enlace parece incompleto. Escanea de nuevo el código o pide otra copia al taller.</p>
+        <a class="texto" href="../index.html">Volver a Tracker Explore</a>
+      </section>
+    </div>
+    <p id="aviso" role="status"></p>
+    <label id="alternativa" hidden>Selecciona y copia el enlace<input id="url" readonly></label>
+  </main>
+  <dialog id="guia" aria-labelledby="titGuia">
+    <h2 id="titGuia">Prueba el recorrido</h2>
+    <ol>
+      <li><b>En el taller.</b> Elige una transformación o una reparación, edita el ejemplo y crea el expediente.</li>
+      <li><b>Antes de imprimir.</b> Decide qué datos compartir. Genera un solo QR para todo el proyecto y guarda el ZIP para el taller.</li>
+      <li><b>En la feria.</b> Escanea la etiqueta con la cámara del móvil o pulsa «Simular escaneo» para abrir la misma historia.</li>
+    </ol>
+    <p>Es una demostración sin cuentas. El QR contiene una copia de la historia. Quien tenga el enlace puede leerla o reenviarla. Los cambios requieren otra etiqueta.</p>
+    <a class="texto" href="../exploraciones/qr-expediente/index.html">Leer la propuesta del MVP</a>
+    <form method="dialog"><button class="principal">Entendido</button></form>
+  </dialog>
+  <dialog id="reset" aria-labelledby="titReset">
+    <h2 id="titReset">¿Volver a los ejemplos originales?</h2>
+    <p>Se borrarán los cambios de esta pestaña. Las etiquetas que ya compartiste seguirán funcionando.</p>
+    <form method="dialog" class="fila"><button class="borde">Cancelar</button><button class="principal" value="borrar">Reiniciar</button></form>
+  </dialog>
+  <div id="copias" aria-hidden="true"></div>
+</body>
+</html>

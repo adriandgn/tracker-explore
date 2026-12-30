@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620">
+<defs>
+<pattern id="twill" width="6" height="6" patternUnits="userSpaceOnUse">
+ <path d="M-1 1L1-1M-1 7L7-1M5 7L7 5" stroke="#fff" opacity=".22" stroke-width="1.7"/>
+ <path d="M0 4L4 0M6 4L4 6" stroke="#061733" stroke-width="1" opacity=".2"/>
+</pattern>
+<pattern id="knit" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 1L2 5L4 1" stroke="#fcf6d3" opacity=".32" fill="none"/></pattern>
+<pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#a66c49" opacity=".16" fill="none"/></pattern>
+<filter id="shadow" x="-35%" y="-30%" width="180%" height="175%">
+ <feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="#3d2517" flood-opacity=".22"/>
+ <feDropShadow dx="13" dy="20" stdDeviation="13" flood-color="#784124" flood-opacity=".23"/>
+</filter>
+<linearGradient id="navy" x2="1" y2=".2">
+ <stop stop-color="#102c48"/><stop offset=".18" stop-color="#325b79"/><stop offset=".6" stop-color="#204362"/><stop offset=".93" stop-color="#234662"/><stop offset="1" stop-color="#0f293c"/>
+</linearGradient>
+<linearGradient id="light" x2="1" y2=".05">
+ <stop stop-color="#3a6e93"/><stop offset=".2" stop-color="#6899b9"/><stop offset=".92" stop-color="#5481a1"/><stop offset="1" stop-color="#345e80"/>
+</linearGradient>
+<linearGradient id="shirt" x2="1" y2=".18">
+ <stop stop-color="#41847a"/><stop offset=".25" stop-color="#93b8a0"/><stop offset=".58" stop-color="#acc8ac"/><stop offset="1" stop-color="#629984"/>
+</linearGradient>
+<linearGradient id="pin"><stop stop-color="#4c4a4b"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="#514548"/></linearGradient>
+<g id="rivet"><circle cy="1" r="6" fill="#452f24"/><circle r="5" fill="#e9973a"/><circle cy="-1" r="3" fill="#ffce76"/></g>
+<g id="pocket">
+ <path d="M-95 4H94L89 148L0 184L-89 149Z" fill="#132f4d" opacity=".44" transform="translate(2 5)"/>
+ <path d="M-95 4H94L89 148L0 184L-89 149Z" fill="url(#navy)" stroke="#0f293c" stroke-width="3"/>
+ <path d="M-95 4H94L89 148L0 184L-89 149Z" fill="url(#twill)"/>
+ <path d="M-96 2H96V23H-96Z" fill="#315777"/>
+ <path d="M-96 2H96V23H-96Z" fill="url(#twill)"/>
+ <g fill="none" stroke="#f8b662" stroke-width="2.1" stroke-dasharray="6 3.2" stroke-linejoin="round">
+ <path d="M-88 8H88L83 143L0 177L-82 143Z M-95 18H96"/>
+ <path d="M-82 24L-77 138L0 170L77 138L82 24"/>
+ <path d="M-85 67Q-39 62 0 101Q42 60 85 67M-85 75Q-40 70 0 111Q40 70 85 75" stroke-width="3.3"/>
+ </g>
+ <use href="#rivet" x="-86" y="12"/><use href="#rivet" x="85" y="12"/>
+ <path fill="#aa123e" d="M93 25H112V68H93Z"/><path d="M100 31V61M105 31V61" stroke="#fcddd5" stroke-dasharray="4 3"/>
+</g></defs>
+<rect width="700" height="620" fill="#f3e5d7"/><rect width="700" height="620" fill="url(#grid)"/><g transform="translate(77 42) scale(.83)"><g transform="translate(350 220) rotate(-8)" filter="url(#shadow)">
+<path id="strap" d="M-90 62V-46C-90-218 90-218 90-46V62" fill="none"/>
+<use href="#strap" stroke="#182f44" stroke-width="32" transform="translate(13 -13)"/>
+<path d="M-199 18L-163-14Q31 3 193-10L223 292L180 341H-168L-205 310Z" fill="#102c43"/>
+<path d="M-198 12Q18 20 192-6L217 296L177 342L-174 348L-209 308Z" fill="url(#navy)" stroke="#142d41" stroke-width="3"/>
+<path d="M-198 12L-48 13L-64 345L-180 344L-209 306Z" fill="url(#light)"/>
+<path d="M85 7L192-6L218 295L178 341H97Z" fill="#41749b"/>
+<path d="M-204 245L-64 257L-58 344H-177L-209 306Z" fill="#416d8a"/>
+<path d="M92 147L200 128L216 295L178 341H97Z" fill="url(#light)"/>
+<path d="M-198 12Q18 20 192-6L217 296L177 342L-174 348L-209 308Z" fill="url(#twill)"/>
+<path d="M-198 17Q30 27 192 0L195 40Q-35 62-200 51Z" fill="#234365"/>
+<path d="M-198 17Q30 27 192 0L195 40Q-35 62-200 51Z" fill="url(#twill)"/>
+<g fill="none" stroke="#e8b06a" stroke-dasharray="6 3" stroke-width="2">
+<path d="M-198 23Q12 32 189 5M-198 44Q12 58 193 33M-199 50Q10 65 193 39M-48 51L-64 340M85 49L97 341M91 46L103 342M-55 51L-71 342M-204 240L-62 252M92 142L203 123"/>
+<path d="M-198 55L-202 302L-173 336L173 332L207 294L191 42"/>
+</g>
+<path d="M-206 304L-145 292L-178 344M179 342L151 302L215 295" fill="#142942" opacity=".5"/>
+<g transform="rotate(-2)">
+<use href="#strap" stroke="#0a2b47" stroke-width="36"/>
+<use href="#strap" stroke="#376082" stroke-width="31"/>
+<use href="#strap" stroke="url(#twill)" stroke-width="32"/>
+<g fill="none" stroke="#eeb76c" stroke-width="2" stroke-dasharray="5 3">
+<path d="M-102 59V-46C-102-238 102-238 102-46V59"/>
+<path d="M-78 59V-46C-78-198 78-198 78-46V59"/>
+<path d="M-102 58L-78 26H-102L-78 58ZM78 58L102 26H78L102 58Z"/>
+</g></g><use href="#pocket" transform="translate(0 100) rotate(-3) scale(1.09)"/>
+</g></g>
+</svg>

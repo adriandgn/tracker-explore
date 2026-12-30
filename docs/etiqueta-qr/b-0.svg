@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620">
+<defs>
+<pattern id="twill" width="6" height="6" patternUnits="userSpaceOnUse">
+ <path d="M-1 1L1-1M-1 7L7-1M5 7L7 5" stroke="#fff" opacity=".22" stroke-width="1.7"/>
+ <path d="M0 4L4 0M6 4L4 6" stroke="#061733" stroke-width="1" opacity=".2"/>
+</pattern>
+<pattern id="knit" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 1L2 5L4 1" stroke="#fcf6d3" opacity=".32" fill="none"/></pattern>
+<pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#a66c49" opacity=".16" fill="none"/></pattern>
+<filter id="shadow" x="-35%" y="-30%" width="180%" height="175%">
+ <feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="#3d2517" flood-opacity=".22"/>
+ <feDropShadow dx="13" dy="20" stdDeviation="13" flood-color="#784124" flood-opacity=".23"/>
+</filter>
+<linearGradient id="navy" x2="1" y2=".2">
+ <stop stop-color="#102c48"/><stop offset=".18" stop-color="#325b79"/><stop offset=".6" stop-color="#204362"/><stop offset=".93" stop-color="#234662"/><stop offset="1" stop-color="#0f293c"/>
+</linearGradient>
+<linearGradient id="light" x2="1" y2=".05">
+ <stop stop-color="#3a6e93"/><stop offset=".2" stop-color="#6899b9"/><stop offset=".92" stop-color="#5481a1"/><stop offset="1" stop-color="#345e80"/>
+</linearGradient>
+<linearGradient id="shirt" x2="1" y2=".18">
+ <stop stop-color="#41847a"/><stop offset=".25" stop-color="#93b8a0"/><stop offset=".58" stop-color="#acc8ac"/><stop offset="1" stop-color="#629984"/>
+</linearGradient>
+<linearGradient id="pin"><stop stop-color="#4c4a4b"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="#514548"/></linearGradient>
+<g id="rivet"><circle cy="1" r="6" fill="#452f24"/><circle r="5" fill="#e9973a"/><circle cy="-1" r="3" fill="#ffce76"/></g>
+<g id="pocket">
+ <path d="M-95 4H94L89 148L0 184L-89 149Z" fill="#132f4d" opacity=".44" transform="translate(2 5)"/>
+ <path d="M-95 4H94L89 148L0 184L-89 149Z" fill="url(#navy)" stroke="#0f293c" stroke-width="3"/>
+ <path d="M-95 4H94L89 148L0 184L-89 149Z" fill="url(#twill)"/>
+ <path d="M-96 2H96V23H-96Z" fill="#315777"/>
+ <path d="M-96 2H96V23H-96Z" fill="url(#twill)"/>
+ <g fill="none" stroke="#f8b662" stroke-width="2.1" stroke-dasharray="6 3.2" stroke-linejoin="round">
+ <path d="M-88 8H88L83 143L0 177L-82 143Z M-95 18H96"/>
+ <path d="M-82 24L-77 138L0 170L77 138L82 24"/>
+ <path d="M-85 67Q-39 62 0 101Q42 60 85 67M-85 75Q-40 70 0 111Q40 70 85 75" stroke-width="3.3"/>
+ </g>
+ <use href="#rivet" x="-86" y="12"/><use href="#rivet" x="85" y="12"/>
+ <path fill="#aa123e" d="M93 25H112V68H93Z"/><path d="M100 31V61M105 31V61" stroke="#fcddd5" stroke-dasharray="4 3"/>
+</g></defs>
+<g transform="translate(342 75) rotate(7)" filter="url(#shadow)">
+<path d="M-190 0Q0 22 179 0L205 281L147 427L-174 481L-192 445Z" fill="url(#navy)"/>
+<path d="M-190 0L32 10L47 443L-174 481L-192 445Z" fill="url(#light)"/>
+<path d="M-190 0Q0 22 179 0L205 281L147 427L-174 481L-192 445Z" fill="url(#twill)"/>
+<path d="M-190 0Q0 22 179 0L184 50Q0 70-190 50Z" fill="#345576"/>
+<path d="M-190 0Q0 22 179 0L184 50Q0 70-190 50Z" fill="url(#twill)"/>
+<g stroke="#f3bd76" stroke-width="2.3" stroke-dasharray="5 3" fill="none">
+<path d="M-190 5Q0 27 179 5M-190 45Q0 68 184 45M-190 75L36 122L188 79M-190 81L36 128L188 85M31 59L46 439M24 59L39 444M-186 378L156 313M-186 389L155 324"/>
+<path fill="#254e72" d="M-125-3H-98V73H-125ZM15 1H42V79H15ZM133-5H157V70H133Z"/>
+</g>
+<path fill="#cb8353" d="M54 9L125 5L127 47L56 52Z"/><path stroke="#e6c594" fill="none" stroke-width="3" stroke-dasharray="3" d="M60 14L119 10L121 42L61 47Z"/>
+<use href="#pocket" transform="translate(-79 138) rotate(4) scale(.93)"/>
+<use href="#pocket" transform="translate(116 135) rotate(-10) scale(.68)"/>
+<path d="M-151 414l70-12m-57 17l48-7m-45 19l43-8m151-59l44-9" stroke="#e1dfc5" fill="none" stroke-width="5"/>
+</g>
+</svg>
