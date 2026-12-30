@@ -106,10 +106,9 @@
     })
   }
   const ir = paso => { location.hash = paso }
-  function verHistoria(desde) {
-    const hash = new URL(Pieza.enlace(ficha[tipo])).hash
-    retorno = {desde,hash}
-    ir(hash)
+  function verHistoria() {
+    retorno = new URL(Pieza.enlace(ficha[tipo])).hash
+    ir(retorno)
   }
   function render() {
     let paso = location.hash.slice(1) || 'proyecto'
@@ -134,9 +133,18 @@
         $('copias').replaceChildren()
       }
       if (paso === 'revision') revisar(ficha[tipo])
+      // Evita dejar la URL en un paso todavía inaccesible en esta pestaña.
+      if (location.hash && location.hash !== '#'+paso) history.replaceState(null,'','#'+paso)
     } else {
       paso = 'error'
-      // LECTURA
+      let publico
+      try { publico = Pieza.leer(location.hash) } catch { /* Enlace incompleto o desconocido. */ }
+      if (publico) {
+        paso = 'lectura'
+        galeria(publico.tipo,2)
+        Historia.mostrar(publico,location.hash)
+        $('atrasLector').hidden = retorno !== location.hash
+      }
     }
     $('escena').dataset.paso = paso
     progreso(paso)
@@ -188,11 +196,11 @@
   $('editar').onclick = () => ir('proyecto')
   $('credito').onchange = $('mostrarImpacto').onchange = opciones
   $('generar').onclick = () => { listo = true; guardar(); ir('etiqueta') }
-  $('vista').onclick = () => verHistoria('revision')
+  $('vista').onclick = verHistoria
   $('regresar').onclick = () => ir('revision')
   $('copiar').onclick = () => Etiqueta.copiar(destino)
   $('zip').onclick = () => Etiqueta.zip(ficha[tipo])
-  $('simular').onclick = () => verHistoria('etiqueta')
+  $('simular').onclick = verHistoria
   $('atrasLector').onclick = () => history.back()
   $('instrucciones').onclick = () => $('guia').showModal()
   $('reiniciar').onclick = () => { $('reset').returnValue=''; $('reset').showModal() }

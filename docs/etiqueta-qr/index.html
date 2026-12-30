@@ -12,6 +12,7 @@
   <script defer src="vendor.js"></script>
   <script defer src="expediente.js"></script>
   <script defer src="etiqueta.js"></script>
+  <script defer src="historia.js"></script>
   <script defer src="taller.js"></script>
 </head>
 <body>
@@ -149,7 +150,30 @@
         </details>
         <button id="regresar" class="texto"><svg aria-hidden="true"><use href="#volver"/></svg>Volver a la revisión</button>
       </section>
-      <!-- LECTOR -->
+      <section id="lectura" hidden>
+        <p class="rotulo" id="categoria"></p>
+        <h1 tabindex="-1" id="tituloPublico"></h1>
+        <p class="datoPublico"><span id="autoria"></span><span id="fechaPublica"></span></p>
+        <p id="relato"></p>
+        <p class="nota" id="lote"></p>
+        <div id="impacto">
+          <h2>Materiales e impacto</h2>
+          <div class="unidades" role="group" aria-label="Alcance de las cifras">
+            <button id="individual" aria-pressed="true">Por pieza</button>
+            <button id="total" aria-pressed="false">Proyecto</button>
+          </div>
+          <dl id="valores" aria-live="polite"></dl>
+          <p class="nota" id="estimaciones"></p>
+          <details id="metodo">
+            <summary>Cómo se calcula<svg aria-hidden="true"><use href="#mas"/></svg></summary>
+            <p class="nota" id="fundamento"></p>
+            <p class="nota" id="pesos"></p>
+            <p class="nota" id="factores"></p>
+          </details>
+        </div>
+        <button id="compartir" class="texto"><svg aria-hidden="true"><use href="#link"/></svg> Copiar enlace de la historia</button>
+        <p class="nota">Historia de demostración con datos de ejemplo.</p>
+      </section>
       <section id="error" hidden>
         <h1 tabindex="-1">Historia no disponible</h1>
         <p class="intro">El enlace parece incompleto. Escanea de nuevo el código o pide otra copia al taller.</p>
